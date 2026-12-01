@@ -248,7 +248,7 @@ each series, including series 1, are in the series READMEs. OpenRouter models ne
 
 | Medium | Link |
 |---|---|
-| – | not published yet |
+| LinkedIn post | [Post](https://www.linkedin.com/posts/stefan-schmidbauer_ist-das-beste-modell-f%C3%BCr-einen-ki-agenten-share-7533560817129103361-HQMf/) |
 
 ## Related work
 
