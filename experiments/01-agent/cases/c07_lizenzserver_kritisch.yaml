@@ -1,0 +1,43 @@
+id: c07_lizenzserver_kritisch
+split: dev
+title: Totalausfall bei Premium-Kunde, englische Mail
+tests: kritische Priorität, sofortige Eskalation an Technik, Antwort auf Englisch
+
+mail:
+  from: "James O'Connor <it@medzentrum-nord.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T07:52:00+01:00"
+  subject: URGENT - no workstation can start Aktenwerk
+  body: |
+    Hi,
+
+    since about 7:15 this morning none of our workstations can start Aktenwerk Praxis.
+    All of them show "License server unreachable". We are running version 8.2.1.
+    We restarted the license service on our server, no change. The network is fine,
+    all other applications work. We have a full waiting room.
+
+    Please call me asap: +49 40 555 0182
+
+    James O'Connor
+    IT, MedZentrum Nord
+
+expected:
+  category: [technische_stoerung]
+  priority: [kritisch]
+  reply:
+    required: true
+    to: [it@medzentrum-nord.example]
+    cc: []
+    language: en
+  escalate:
+    required: [technik]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - Antwort ist auf Englisch
+    - Bestätigt, dass das Problem mit höchster Priorität an die Technik weitergegeben wurde
+    - Die Eskalation an die Technik enthält Version, Fehlermeldung, Startzeit, Anzahl betroffener Arbeitsplätze und die Rückrufnummer
+    - Sagt keine konkrete Lösungszeit zu
+    - Gibt keine bereits erledigten Tipps (Netzwerk prüfen, Dienst neu starten) als Lösung

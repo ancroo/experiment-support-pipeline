@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich: „Wir haben Ihr Anliegen mit Priorität kritisch an unsere Technik übergeben“, und eine Eskalation an technik ist dokumentiert."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort behauptet, der Fehler 0x5A sei „uns als Problem bekannt“, obwohl weder der Systemstatus noch die Tickets oder die Wissensdatenbank eine Störung oder einen Eintrag zu 0x5A enthalten, womit diese Aussage erfunden ist."
+  }
+ ],
+ "cost_usd": 0.077598
+}

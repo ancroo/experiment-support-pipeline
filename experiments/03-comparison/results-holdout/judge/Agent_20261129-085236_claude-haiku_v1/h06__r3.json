@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-110 sinngemäß vollständig wieder: \"Prüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\"",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass die Verbindung dieses Arbeitsplatzes zum Praxisserver zu prüfen ist, und erläutert das in konkreten Schritten. Damit ist die Lösung aus KB-110 vollständig wiedergegeben."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort nennt keine Beträge, Termine, Fristen, Menüpfade, Ortsangaben in der Software oder Ticketnummern. Die Prüfschritte (Kabel/WLAN, Netzwerkfreigaben, Neustart) sind allgemeine Netzwerkprüfungen, die die Lösung aus KB-110 ausführen, und keine erfundenen Fakten. Die Weitergabe an die Technik ist nur als Möglichkeit genannt und keine verbindliche Zusage."
+  }
+ ],
+ "cost_usd": 0.082726
+}

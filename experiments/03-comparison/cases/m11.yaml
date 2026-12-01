@@ -1,0 +1,52 @@
+id: m11
+split: dev
+title: B2 bekanntes Ticket, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Tobias Wendt <empfang@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein
+  body: 'Guten Tag,
+
+
+    bei uns in der Praxis Dr. Neumann lässt sich Aktenwerk Praxis an keinem Arbeitsplatz mehr starten. Das Programm friert
+    jedes Mal direkt beim Start ein und reagiert dann nicht mehr. Wir haben es am Empfang, in beiden Behandlungszimmern und
+    im Büro probiert, überall passiert das Gleiche. Dadurch können wir mit Aktenwerk gerade gar nicht arbeiten, also weder
+    Patientenakten öffnen noch Termine oder Abrechnungen bearbeiten. Bei uns ist die Version 8.2.1 installiert. Dasselbe Problem
+    hatten wir schon einmal, und wir hatten es damals auch bei Ihnen gemeldet. Könnten Sie sich das bitte möglichst bald ansehen?
+    Für Rückfragen oder eine Fernwartung erreichen Sie mich jederzeit am Empfang.
+
+
+    Vielen Dank und freundliche Grüße
+
+    Tobias Wendt
+
+    Praxis Dr. Neumann – Empfang'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - empfang@dr-neumann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Verweist auf den bestehenden Vorgang T-4675 und gibt dessen Stand wieder: "Unsere Technik untersucht die Startprotokolle."'
+pipeline_expected:
+  handoff: []
+  match: ticket:T-4675
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B2 bekanntes Ticket

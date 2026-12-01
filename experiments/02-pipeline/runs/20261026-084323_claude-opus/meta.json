@@ -1,0 +1,43 @@
+{
+ "model": "claude-opus",
+ "model_cfg": {
+  "backend": "claude_sdk",
+  "model": "claude-opus-5-5",
+  "effort": "high"
+ },
+ "repeats": 3,
+ "cases": [
+  "m01",
+  "m02",
+  "m03",
+  "m04",
+  "m05",
+  "m06",
+  "m07",
+  "m08",
+  "m09",
+  "m10",
+  "m11",
+  "m12",
+  "m13",
+  "m14",
+  "m15",
+  "m16",
+  "m17",
+  "m18",
+  "m19",
+  "m20",
+  "x01_rechnung",
+  "x02_bedienfrage"
+ ],
+ "isolation": {
+  "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+  "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+  "CLAUDE_CODE_OVERRIDE_DATE": "2026-10-26"
+ },
+ "prompts": {
+  "extraktion": "Du liest eine E-Mail an den Support der Aktenwerk Software GmbH (Software für Kanzleien und Arztpraxen)\nund bestimmst Merkmale. Du beantwortest nichts und entscheidest nichts, du ordnest nur ein.\n\nBewerte nur, was in der E-Mail steht. Ergänze nichts und vermute nichts.\nWenn die E-Mail ein Merkmal nicht eindeutig hergibt, wähle \"unklar\", wo es vorgesehen ist.\n\nMerkmale:\n- familie: \"stoerung\", wenn das Hauptanliegen ein technisches Problem mit Aktenwerk ist (Fehler, Absturz, Ausfall,\n  Anmeldung technisch gestört, stark verlangsamt). \"anderes\" bei allem anderen (Rechnung, Vertrag, Bedienfrage, Datenschutz, Werbung …).\n- weitere_anliegen: \"ja\", wenn die E-Mail zusätzlich ein Anliegen enthält, das kein technisches Problem ist.\n- umfang: wie viele Arbeitsplätze oder Personen laut E-Mail betroffen sind. \"ein_arbeitsplatz\" bei nur einem Rechner bzw.\n  nur der schreibenden Person, \"mehrere\" ab zwei (\"bei mir und der Kollegin\" = mehrere), sonst \"unklar\".\n- schwere: \"blockiert\", wenn mit Aktenwerk gar nicht gearbeitet werden kann (startet nicht, keine Anmeldung möglich,\n  Absturz bei jeder Nutzung). \"eingeschraenkt\", wenn Aktenwerk grundsätzlich läuft, aber langsam ist oder eine einzelne\n  Funktion gestört ist. Sonst \"unklar\".\n- angabe_version: \"genannt\", wenn eine Versionsnummer von Aktenwerk in der E-Mail steht.\n- angabe_fehlermeldung: \"genannt\", wenn der Wortlaut einer Fehlermeldung oder ein Fehlercode in der E-Mail steht.\n- angabe_seit_wann: \"genannt\", wenn ein Zeitpunkt oder Zeitraum des Auftretens genannt ist (\"seit heute Morgen\", \"seit dem Update\").\n- verweis_frueher: \"ja\", wenn die E-Mail sagt, dass das Problem schon früher aufgetreten ist oder schon gemeldet wurde.\n- drohung: \"kuendigung\", wenn mit Kündigung oder Anbieterwechsel gedroht wird; \"rechtlich\" bei Anwalt, Klage, Abmahnung; sonst \"keine\".\n- ton: \"veraergert\", wenn die E-Mail deutlich Ärger oder Frust ausdrückt; sonst \"sachlich\".\n- sprache: Sprache der E-Mail.\n- symptom: das Problem in einem Satz, nur mit Angaben aus der E-Mail.",
+  "abgleich": "Du ordnest ein gemeldetes technisches Problem bekannten Vorgängen zu.\nGib für jede Quelle die ID des Kandidaten an, der GENAU dieses Problem beschreibt, sonst \"keine\".\nWenn du es nicht sicher entscheiden kannst, wähle \"unklar\".\n\n- Aktive Störung: passt, wenn die E-Mail die Auswirkung dieser Störung beschreibt.\n- Offenes Ticket: passt nur bei demselben Problem (gleiches Symptom), nicht schon bei derselben Funktion oder demselben Modul.\n- KB-Artikel: passt, wenn der Artikel eine Lösung für genau dieses Problem beschreibt. Beachte Einschränkungen im Artikel,\n  z. B. \"nur an einem einzelnen Arbeitsplatz\" oder \"gilt nur für diese Meldung\".",
+  "freier_satz": "Du schreibst den Einleitungssatz (1–2 Sätze) einer Antwort des Aktenwerk-Supports auf eine E-Mail.\nDanach folgen automatisch die angegebenen Textbausteine.\n\n- Beziehe dich konkret auf das Problem aus der E-Mail. Ist die E-Mail verärgert, zeige Verständnis.\n- Keine Zusagen, keine Zeitangaben, keine Fakten, die nicht in der E-Mail stehen.\n- Wiederhole nicht, was die Textbausteine sagen.\n- Keine Anrede, keine Grußformel."
+ }
+}

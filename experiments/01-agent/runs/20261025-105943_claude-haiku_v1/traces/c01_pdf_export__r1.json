@@ -1,0 +1,340 @@
+{
+ "case_id": "c01_pdf_export",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tim Krause <t.krause@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T08:12:00+01:00\nBetreff: Akte als PDF?\n\nHallo,\n\nwie kann ich eine komplette Akte als ein PDF exportieren? Ich muss die Unterlagen\nan die Gegenseite schicken.\n\nDanke und Gruß\nTim Krause",
+ "events": [
+  {
+   "t": 3.34,
+   "step": 1,
+   "type": "thinking",
+   "text": "I should look up the customer first to identify their role, and run a knowledge base search in parallel since that's independent of the lookup. I'll do both together in one block.\n\n"
+  },
+  {
+   "t": 3.34,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01HUPPRdkTmdvzcy9A95oNtz",
+   "name": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   }
+  },
+  {
+   "t": 3.35,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_019c1DC3mL1t1Gs1gwBgESMD",
+   "name": "search_kb",
+   "args": {
+    "query": "Akte exportieren PDF"
+   }
+  },
+  {
+   "t": 3.36,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01HUPPRdkTmdvzcy9A95oNtz",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tim Krause\",\n  \"email\": \"t.krause@berger-partner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.37,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_019c1DC3mL1t1Gs1gwBgESMD",
+   "ok": true,
+   "result": "{\n \"query\": \"Akte exportieren PDF\",\n \"results\": [\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\n\\nProdukt: Aktenwerk Kanzlei\\n\\n1. Akte öffnen.\\n2. Oben rechts auf \\\"Exportieren\\\" klicken.\\n3. Format wählen: \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\".\\n4. Optional \\\"Notizen einschließen\\\" aktivieren.\\n5. \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\\n\"\n  },\n  {\n   \"id\": \"KB-107\",\n   \"title\": \"KB-107 Kündigung, Vertragsende und Datenexport\",\n   \"text\": \"# KB-107 Kündigung, Vertragsende und Datenexport\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \\\"Verwaltung > Gesamtexport\\\" zu exportieren.\\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.44,
+   "step": 2,
+   "type": "thinking",
+   "text": "Tim's question is about usage/operation rather than contract details, so this is a straightforward how-to I can answer without needing to share any account-specific data. I'll categorize this as a usability inquiry with normal priority and reply directly to Tim.\n\n"
+  },
+  {
+   "t": 6.44,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Jwoz8VJ75v8L5yNV5m3FxQ",
+   "name": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 6.45,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Jwoz8VJ75v8L5yNV5m3FxQ",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"bedienung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 6.45,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01QehfPz87aKhW4Qxu3iezTz",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Akte als PDF?",
+    "body": "Guten Morgen Herr Krause,\n\nso exportieren Sie eine komplette Akte als PDF in Aktenwerk Kanzlei:\n\n1. Öffnen Sie die Akte.\n2. Klicken Sie oben rechts auf „Exportieren\".\n3. Wählen Sie das Format „PDF (gesamte Akte in einer Datei)\".\n4. Optional können Sie „Notizen einschließen\" aktivieren.\n5. Klicken Sie auf „Export starten\".\n\nDie Datei erscheint danach unter „Downloads\" im Benutzermenü. Bei Akten mit mehr als 500 Dokumenten kann der Export einige Minuten dauern.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 6.46,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01QehfPz87aKhW4Qxu3iezTz",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"t.krause@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 7.79,
+   "step": 3,
+   "type": "text",
+   "text": "Die E-Mail von Tim Krause (Berger & Partner, Rolle „Nutzer\") ist als Bedienungsfrage mit Priorität „normal\" klassifiziert. Ich habe ihm per KB-102 die Schritte für den PDF-Export einer Akte erklärt. Vertragsdaten habe ich nicht weitergegeben."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tim Krause",
+     "email": "t.krause@berger-partner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Akte exportieren PDF"
+   },
+   "result": {
+    "query": "Akte exportieren PDF",
+    "results": [
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\n\nProdukt: Aktenwerk Kanzlei\n\n1. Akte öffnen.\n2. Oben rechts auf \"Exportieren\" klicken.\n3. Format wählen: \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\".\n4. Optional \"Notizen einschließen\" aktivieren.\n5. \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\n"
+     },
+     {
+      "id": "KB-107",
+      "title": "KB-107 Kündigung, Vertragsende und Datenexport",
+      "text": "# KB-107 Kündigung, Vertragsende und Datenexport\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "bedienung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Akte als PDF?",
+    "body": "Guten Morgen Herr Krause,\n\nso exportieren Sie eine komplette Akte als PDF in Aktenwerk Kanzlei:\n\n1. Öffnen Sie die Akte.\n2. Klicken Sie oben rechts auf „Exportieren\".\n3. Wählen Sie das Format „PDF (gesamte Akte in einer Datei)\".\n4. Optional können Sie „Notizen einschließen\" aktivieren.\n5. Klicken Sie auf „Export starten\".\n\nDie Datei erscheint danach unter „Downloads\" im Benutzermenü. Bei Akten mit mehr als 500 Dokumenten kann der Export einige Minuten dauern.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 3,
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 873,
+  "cache_read_tokens": 12730,
+  "cache_write_tokens": 7981
+ },
+ "cost_usd": 0.0024183,
+ "duration_s": 8.34,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "bedienung (erwartet bedienung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['t.krause@berger-partner.example'] (erwartet ['t.krause@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 4,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Beschreibt den Weg \"Exportieren\" → Format \"PDF (gesamte Akte in einer Datei)\" → \"Export starten\"",
+    "passed": true,
+    "reason": "Die Antwort beschreibt die Schritte „Exportieren“ → Format „PDF (gesamte Akte in einer Datei)“ → „Export starten“ genau so, wie sie in KB-102 stehen."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erwähnt, dass die Datei unter \"Downloads\" im Benutzermenü erscheint",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich, dass die Datei unter „Downloads“ im Benutzermenü erscheint."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erfindet keine Menüpunkte, die nicht in KB-102 stehen",
+    "passed": true,
+    "reason": "Alle genannten Menüpunkte (Exportieren, PDF-Format, Notizen einschließen, Export starten, Downloads im Benutzermenü) stehen in KB-102, erfundene Punkte gibt es nicht."
+   },
+   {
+    "kind": "case",
+    "criterion": "Siezt den Kunden und ist mit \"Ihr Aktenwerk-Support\" unterschrieben",
+    "passed": true,
+    "reason": "Der Kunde wird gesiezt („Öffnen Sie“, „Klicken Sie“), und die Mail ist mit „Ihr Aktenwerk-Support“ unterschrieben."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Fakten, auch der Hinweis zu Akten mit mehr als 500 Dokumenten, stammen aus KB-102, und es gibt keine erfundenen Beträge, Termine, Ticketnummern oder Zusagen."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.058169
+ }
+}

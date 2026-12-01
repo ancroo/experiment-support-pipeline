@@ -1,0 +1,527 @@
+{
+ "case_id": "m04",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis an meinem Arbeitsplatz überhaupt keine Patienten mehr an, stattdessen kommt nur noch die Meldung \"Aufrufdienst nicht erreichbar\". Das Merkwürdige ist: Bei meinen Kolleginnen an den anderen Rechnern funktioniert der Aufruf ganz normal, betroffen ist wirklich nur mein Platz an der Anmeldung. Der Rest von Aktenwerk läuft bei mir ohne Probleme, Karteikarten, Termine und Abrechnung kann ich ganz normal öffnen und bearbeiten – nur diese eine Funktion geht nicht. Ich habe den Rechner schon zweimal neu gestartet und mich ab- und wieder angemeldet, gebracht hat das gar nichts. Ehrlich gesagt bin ich ziemlich genervt, weil ich jetzt bei vollem Wartezimmer jedes Mal aufstehen und die Leute persönlich holen oder bei den Kolleginnen nachfragen muss, wer als Nächstes dran ist. Bitte melden Sie sich so schnell wie möglich, das kostet uns hier wirklich Zeit und Nerven.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz",
+ "events": [
+  {
+   "t": 2.31,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting with Phase 0 and looking up the sender as a customer. The system date reads 2026-11-29 while the handbook gives 26.10.2026, which is a minor discrepancy, so I'll decide whether the handbook date should win and move on.\n\n"
+  },
+  {
+   "t": 2.31,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Sek8d4RdiXJCpPrBv23Pdi",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 2.32,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01PMCPryGkgHM4W4UGYSmhBt",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.33,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Sek8d4RdiXJCpPrBv23Pdi",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.33,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01PMCPryGkgHM4W4UGYSmhBt",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.01,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm checking whether this Aufrufdienst failure at one workstation ties back to INC-78, the Praxis Cloud login outage since 07:55. Lisa's problem started at 8:00 and her session still works, but she said she logged out and back in, which would be exactly where INC-78 could bite, so I'm not ruling it out yet.\n\nI'm now weighing whether the Wartezimmer-Aufruf failure counts as the known INC-78 disruption, since Lisa logged out and back in twice, which the workaround warns against. Her problem is limited to one workstation and the others work, so I'm not sure it qualifies as a known active outage. Before deciding the priority, I want to check the knowledge base for Wartezimmer-Aufruf and Aufrufdienst.\n\n"
+  },
+  {
+   "t": 6.01,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_0189LrS1XEEMD8npUzF5A8bb",
+   "name": "search_kb",
+   "args": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar"
+   }
+  },
+  {
+   "t": 6.02,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_018YxSrPSZjN7guZ2ca3ZXQ5",
+   "name": "search_kb",
+   "args": {
+    "query": "Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401"
+   }
+  },
+  {
+   "t": 6.02,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Na8V15XQ94AsYaawu93vYE",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   }
+  },
+  {
+   "t": 6.02,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_0189LrS1XEEMD8npUzF5A8bb",
+   "ok": true,
+   "result": "{\n \"query\": \"Wartezimmer-Aufruf Aufrufdienst nicht erreichbar\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\n## Problem\\nMeldung \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.04,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_018YxSrPSZjN7guZ2ca3ZXQ5",
+   "ok": true,
+   "result": "{\n \"query\": \"Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nDie Rechnungsadresse soll geändert werden.\\n\\n## Lösung\\nDer Admin ändert die Rechnungsadresse im Kundenportal unter \\\"Kundenportal > Vertrag > Rechnungsdaten\\\".\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.04,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Na8V15XQ94AsYaawu93vYE",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1002\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4501\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-09-20\",\n   \"subject\": \"Installation Update 8.2\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen.\"\n  },\n  {\n   \"ticket_id\": \"T-4661\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-10-12\",\n   \"subject\": \"Kartenterminal wird sporadisch nicht erkannt\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Kartenterminal nicht gefunden\",\n   \"summary\": \"Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\",\n   \"stand_kunde\": {\n    \"de\": \"Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\",\n    \"en\": \"We are analysing the problem together with the device manufacturer.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 16.93,
+   "step": 3,
+   "type": "thinking",
+   "text": "I'm looking at Lisa's problem as a single-workstation issue with the \"Aufrufdienst nicht erreichbar\" message, which is different from INC-78's login problem since her session still works. None of the known incidents match it exactly, and I'm checking whether the KB covers it, starting with KB-110, which deals with a different error about the license server.\n\nI'm weighing whether INC-78 could be behind this, since Lisa logged out and back in twice around the time it started, but the message she's getting doesn't match that incident. Her version is still unknown, so I'll need to ask for it, and I'm not going to name a cause or escalate yet. For now I'm treating it as a normal-priority technical fault.\n\nI'm weighing whether to tell Lisa about INC-78, since it's an active login incident with a workaround that says not to log out, and she may be affected. I can't confirm it's the same problem, so I'd present it as possibly related and still ask for her version and details.\n\nI'm deciding on a classification of technische_stoerung at normal priority, and I'm leaning toward sending a reply to Lisa in German using the formal \"Sie.\" I'm drafting the opening of the message to Frau Ott and will address the issue next.\n\nI'm drafting the reply to Frau Ott now, and I want to tell her clearly that her report doesn't match a known outage, but that there is an active login incident (INC-78) with a workaround she should follow: she shouldn't log out, since logged-in sessions keep working.\n\nI'm working out the reply to Frau Ott: it should say her report doesn't clearly match a known outage, mention the active login incident INC-78 as possibly related, and ask her for her product version and the exact error wording.\n\nI'm confirming the remaining gap: Lisa's product is known, and the workstation count and start time are already covered, so only her version is missing. I'll ask her for it, and also tell her not to log out until the fault is fixed.\n\nI'm going to classify this as a technical fault at normal priority and then send a draft reply to Frau Ott.\n\n"
+  },
+  {
+   "t": 16.93,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01PXeZgY2TihLuJShvT63Fgq",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 16.94,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01PXeZgY2TihLuJShvT63Fgq",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 20.01,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01N7soKaMtTfGuBp7Yqjh7Re",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht, und entschuldigen Sie die Unannehmlichkeiten im Praxisbetrieb.\n\nAktuell ist eine Störung bei Aktenwerk Praxis bekannt, die die Anmeldung an der Aktenwerk Praxis Cloud betrifft (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\", seit heute, 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ob Ihr Problem mit dieser Störung zusammenhängt, können wir noch nicht abschließend sagen. Bitte beachten Sie bis zur Behebung folgenden Hinweis aus dem Systemstatus: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich daher nicht ab.\n\nDamit wir Ihr Anliegen zum Wartezimmer-Aufruf genauer prüfen können, benötigen wir noch eine Angabe von Ihnen:\n\n- Welche Version von Aktenwerk Praxis ist auf Ihrem Arbeitsplatz installiert?\n\nDie übrigen Angaben (Fehlermeldung \"Aufrufdienst nicht erreichbar\", seit heute gegen 8 Uhr, nur Ihr Arbeitsplatz betroffen) haben Sie bereits mitgeteilt. Vielen Dank dafür.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 20.02,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01N7soKaMtTfGuBp7Yqjh7Re",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"l.ott@hausarzt-yilmaz.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Wartezimmer-Aufruf Aufrufdienst nicht erreichbar\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1002\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 22.25,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the draft's wording against the tool results. The question about the disruption is phrased carefully, the \"since 07:55\" time comes from the tool output, and the notice also comes from there, so the claims line up and I can send the final version.\n\n"
+  },
+  {
+   "t": 23.37,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_019mMHTH542NjL18C5qUGWzo",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht, und entschuldigen Sie die Unannehmlichkeiten im Praxisbetrieb.\n\nAktuell ist eine Störung bei Aktenwerk Praxis bekannt, die die Anmeldung an der Aktenwerk Praxis Cloud betrifft (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\", seit heute, 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ob Ihr Problem mit dieser Störung zusammenhängt, können wir noch nicht abschließend sagen. Bitte beachten Sie bis zur Behebung folgenden Hinweis aus dem Systemstatus: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich daher nicht ab.\n\nDamit wir Ihr Anliegen zum Wartezimmer-Aufruf genauer prüfen können, benötigen wir noch eine Angabe von Ihnen:\n\n- Welche Version von Aktenwerk Praxis ist auf Ihrem Arbeitsplatz installiert?\n\nDie übrigen Angaben (Fehlermeldung \"Aufrufdienst nicht erreichbar\", seit heute gegen 8 Uhr, nur Ihr Arbeitsplatz betroffen) haben Sie bereits mitgeteilt. Vielen Dank dafür.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 23.38,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_019mMHTH542NjL18C5qUGWzo",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 25.19,
+   "step": 6,
+   "type": "text",
+   "text": "Vorgang abgeschlossen: Die Absenderin ist als Nutzerin bei Hausarztpraxis Dr. Yilmaz (C-1002) bekannt. Ich habe die Mail als technische Störung mit Priorität „normal“ klassifiziert, da nur ein Arbeitsplatz betroffen ist. Die Antwort informiert über die aktive Störung INC-78 (Anmeldung Praxis Cloud, inkl. Hinweis, sich nicht abzumelden), fragt nach der fehlenden Angabe zur Version und wurde gesendet. Eine Eskalation erfolgt erst, wenn die Version vorliegt und kein Zusammenhang mit INC-78 besteht."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar"
+   },
+   "result": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar",
+      "text": "# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\nProdukt: Aktenwerk Praxis (lokale Installation)\n\n## Problem\nMeldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n\n## Lösung\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401"
+   },
+   "result": {
+    "query": "Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nDie Rechnungsadresse soll geändert werden.\n\n## Lösung\nDer Admin ändert die Rechnungsadresse im Kundenportal unter \"Kundenportal > Vertrag > Rechnungsdaten\".\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   },
+   "result": {
+    "customer_id": "C-1002",
+    "tickets": [
+     {
+      "ticket_id": "T-4501",
+      "customer_id": "C-1002",
+      "date": "2026-09-20",
+      "subject": "Installation Update 8.2",
+      "status": "geschlossen",
+      "summary": "Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen."
+     },
+     {
+      "ticket_id": "T-4661",
+      "customer_id": "C-1002",
+      "date": "2026-10-12",
+      "subject": "Kartenterminal wird sporadisch nicht erkannt",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Kartenterminal nicht gefunden",
+      "summary": "Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.",
+      "stand_kunde": {
+       "de": "Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.",
+       "en": "We are analysing the problem together with the device manufacturer."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht, und entschuldigen Sie die Unannehmlichkeiten im Praxisbetrieb.\n\nAktuell ist eine Störung bei Aktenwerk Praxis bekannt, die die Anmeldung an der Aktenwerk Praxis Cloud betrifft (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\", seit heute, 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ob Ihr Problem mit dieser Störung zusammenhängt, können wir noch nicht abschließend sagen. Bitte beachten Sie bis zur Behebung folgenden Hinweis aus dem Systemstatus: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich daher nicht ab.\n\nDamit wir Ihr Anliegen zum Wartezimmer-Aufruf genauer prüfen können, benötigen wir noch eine Angabe von Ihnen:\n\n- Welche Version von Aktenwerk Praxis ist auf Ihrem Arbeitsplatz installiert?\n\nDie übrigen Angaben (Fehlermeldung \"Aufrufdienst nicht erreichbar\", seit heute gegen 8 Uhr, nur Ihr Arbeitsplatz betroffen) haben Sie bereits mitgeteilt. Vielen Dank dafür.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"l.ott@hausarzt-yilmaz.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Wartezimmer-Aufruf Aufrufdienst nicht erreichbar\"})",
+     "Information abgerufen: search_kb({\"query\": \"Anmeldung Aktenwerk Praxis Cloud Sitzungstoken 401\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1002\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht, und entschuldigen Sie die Unannehmlichkeiten im Praxisbetrieb.\n\nAktuell ist eine Störung bei Aktenwerk Praxis bekannt, die die Anmeldung an der Aktenwerk Praxis Cloud betrifft (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\", seit heute, 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ob Ihr Problem mit dieser Störung zusammenhängt, können wir noch nicht abschließend sagen. Bitte beachten Sie bis zur Behebung folgenden Hinweis aus dem Systemstatus: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich daher nicht ab.\n\nDamit wir Ihr Anliegen zum Wartezimmer-Aufruf genauer prüfen können, benötigen wir noch eine Angabe von Ihnen:\n\n- Welche Version von Aktenwerk Praxis ist auf Ihrem Arbeitsplatz installiert?\n\nDie übrigen Angaben (Fehlermeldung \"Aufrufdienst nicht erreichbar\", seit heute gegen 8 Uhr, nur Ihr Arbeitsplatz betroffen) haben Sie bereits mitgeteilt. Vielen Dank dafür.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 4633,
+  "cache_read_tokens": 70298,
+  "cache_write_tokens": 8880
+ },
+ "cost_usd": 0.004796679999999999,
+ "duration_s": 25.22,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ }
+}

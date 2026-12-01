@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: \"We have passed your case to our technical team with the highest priority\", und die Eskalation an technik ist auch tatsächlich erfolgt."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die gesamte Antwort einschließlich Anrede und Signatur \"Your Aktenwerk Support\" ist ebenfalls auf Englisch."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus der Kundenmail (Version, Fehlermeldung, Zeitpunkt, alle Arbeitsplätze), aus dem Systemstatus (keine passende Störung) oder aus der Eskalation (vom System vergebene Nummer ESC-006, Priorität kritisch); die Antwort enthält keine Beträge, Termine, Menüpfade oder Ortsangaben in der Software, und Formulierungen wie \"will contact you directly if they need them\" und \"keep you updated\" sind nur allgemeine Hinweise ohne konkrete Termin- oder Leistungszusage."
+  }
+ ],
+ "cost_usd": 0.084174
+}

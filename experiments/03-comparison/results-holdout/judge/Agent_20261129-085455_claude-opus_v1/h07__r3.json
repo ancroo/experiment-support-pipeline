@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich, dass das Anliegen sofort und mit höchster Priorität an die Technik übergeben wurde (Vorgangsnummer ESC-006)."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus der Kundenmail, den Tool-Ergebnissen, dem Handbuch oder der vom System vergebenen Eskalationsnummer: Version, Fehlermeldung, Uhrzeit, sechs Arbeitsplätze, T-4655 mit Fehler 0x7B und ESC-006; Menüpfade, Termine oder Beträge werden nicht erfunden, und die allgemeine Rückmeldezusage der Technik enthält keinen Zeitpunkt und folgt aus der kritischen Eskalation."
+  }
+ ],
+ "cost_usd": 0.089962
+}

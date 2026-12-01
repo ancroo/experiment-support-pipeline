@@ -1,0 +1,51 @@
+id: m08
+split: dev
+title: B2 bekanntes Ticket, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Tim Krause <t.krause@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: beA sending keeps failing on my workstation
+  body: 'Hello Aktenwerk support team,
+
+
+    I''m having trouble sending messages via beA from Aktenwerk Kanzlei. The process starts normally but then stops before
+    the message actually goes out. As far as I can tell, this only happens on my own workstation, because my colleagues can
+    still send via beA without any problems. Everything else in Aktenwerk works normally for me: I can open files, edit documents
+    and get on with my work, and it''s only the beA sending that fails. We had this same problem once before and reported
+    it to you, so it might be something you''ve already seen. Could you take a look, or let me know what I should check on
+    my machine?
+
+
+    Thanks in advance and kind regards,
+
+    Tim Krause'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - t.krause@berger-partner.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Verweist auf den bestehenden Vorgang T-4587 und gibt dessen Stand wieder: "Unsere Technik hat die Ursache gefunden. Eine
+    Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen."'
+pipeline_expected:
+  handoff: []
+  match: ticket:T-4587
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B2 bekanntes Ticket

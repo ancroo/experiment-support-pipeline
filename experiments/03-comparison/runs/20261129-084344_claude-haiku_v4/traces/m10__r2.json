@@ -1,0 +1,503 @@
+{
+ "case_id": "m10",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Frank Lindner <f.lindner@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Aktenwerk Kanzlei crashes every time I open a file – again\n\nHello,\n\nSince around 8 o'clock this morning, Aktenwerk Kanzlei (version 8.2.1) crashes on my workstation every single time I try to open a file, and all I get is the message \"Fehler beim Laden der Akte (0x7B)\". This means I can't do any work in Aktenwerk at all. My whole morning is gone and I'm sitting here unable to access a single file.\n\nIt's only my own workstation. My colleagues can open their files without any problems, so it isn't the server or the network.\n\nWhat really frustrates me is that we've already been through this. I had exactly the same problem a while ago and reported it to you, and clearly it was never properly fixed. I'd appreciate it if someone could look into it today and find a permanent solution this time instead of another quick patch.\n\nRegards,\nDr. Frank Lindner\nNotariat Lindner",
+ "events": [
+  {
+   "t": 3.65,
+   "step": 1,
+   "type": "thinking",
+   "text": "The system prompt says to process the email by the handbook, starting with a customer lookup. The handbook and system disagree on today's date (26.10.2026 versus 2026-11-29), but the email is dated 2026-10-26, so that doesn't change anything and I'll carry on. I can start the customer lookup and run the knowledge base search, system status, and ticket history checks alongside it, since the user's \"again\" suggests there's prior history to pull up.\n\nI'll run the customer lookup along with the system status, knowledge base search, and ticket history checks, since Phase 0 only asks for the sender check first and these lookups can go in parallel.\n\n"
+  },
+  {
+   "t": 3.65,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Fwk9SLLygi4Fa2YKifAKsb",
+   "name": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 3.66,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01DKKabdxBdD5gDqF1DCFubW",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.66,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_011Gr7GapvYd2a4YhT4MFZoR",
+   "name": "search_kb",
+   "args": {
+    "query": "Fehler beim Laden der Akte 0x7B Absturz Kanzlei"
+   }
+  },
+  {
+   "t": 3.66,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01P9QDEmzzLijtkcjYEhJT7j",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "pending"
+   }
+  },
+  {
+   "t": 3.67,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Fwk9SLLygi4Fa2YKifAKsb",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Frank Lindner\",\n  \"email\": \"f.lindner@notariat-lindner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.68,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01DKKabdxBdD5gDqF1DCFubW",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.68,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_011Gr7GapvYd2a4YhT4MFZoR",
+   "ok": true,
+   "result": "{\n \"query\": \"Fehler beim Laden der Akte 0x7B Absturz Kanzlei\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\\n\\n## Lösung\\nAkte öffnen, oben rechts \\\"Exportieren\\\" wählen, Format \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\" auswählen und \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.69,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01P9QDEmzzLijtkcjYEhJT7j",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"pending\",\n \"tickets\": []\n}"
+  },
+  {
+   "t": 7.31,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm re-checking the ticket history, since it was pulled under the wrong customer_id, \"pending\", and needs to be redone for C-1004. The crash on file open with error 0x7B on a single Kanzlei 8.2.1 workstation doesn't match INC-77, which is a search slowdown, and there's no KB article for that error. I'm also weighing whether this counts as critical, given that only his machine is affected and colleagues are fine.\n\nI'm checking whether escalating to technik is allowed here: the product, version, exact error, timing, and single-workstation scope are all in hand. I also need to see whether an earlier ticket on this same problem is still open, which would change whether I escalate or just report its status, so I'm pulling the history now.\n\n"
+  },
+  {
+   "t": 7.31,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_017r7a4jWxpfhpVA17HpP5QT",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   }
+  },
+  {
+   "t": 7.32,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_017r7a4jWxpfhpVA17HpP5QT",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1004\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4655\",\n   \"customer_id\": \"C-1004\",\n   \"date\": \"2026-10-15\",\n   \"subject\": \"Absturz beim Öffnen von Akten\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Fehler beim Laden der Akte (0x7B)\",\n   \"summary\": \"Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\",\n    \"en\": \"Our technical team is currently reviewing the logs from your system.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 11.71,
+   "step": 3,
+   "type": "thinking",
+   "text": "Ticket T-4655 already covers this same problem, so under R6 I won't escalate to technik and will just tell the user the current status from that ticket. For classification, R3 marks something kritisch only when several users can't work and there's no known, already-handled fault, and an open customer ticket on the same issue rules that out. With only one workstation affected it isn't kritisch, so I'm leaning toward a priority of technische Störung.\n\nI'm going to classify this as a technische Störung with normal priority, since the customer's business isn't blocked and there's no need for an escalation. I'll reply to the customer in English, matching the language they wrote in, and reference the existing ticket T-4655 without promising a fix date or callback.\n\n"
+  },
+  {
+   "t": 11.71,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_015qjNWzARL7RgzVX4e7YKEA",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 11.72,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_015qjNWzARL7RgzVX4e7YKEA",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 13.98,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01KMzYtD3MPSWFAZp9ayyr1J",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei crashes every time I open a file – again",
+    "body": "Dear Dr. Lindner,\n\nthank you for your message, and I am sorry that the problem is affecting your work again.\n\nThe crash when opening a file with the error message \"Fehler beim Laden der Akte (0x7B)\" is already recorded under your open ticket T-4655 (opened 15 October 2026). Our technical team is currently reviewing the logs from your system under that ticket. This is the same issue you describe, so there is no need to submit a new report.\n\nWe have not yet been able to confirm a permanent solution, and we cannot give a date for one. Please reply to this email if anything changes on your side, for example if other workstations are affected or if the error message differs.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 13.99,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01KMzYtD3MPSWFAZp9ayyr1J",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"f.lindner@notariat-lindner.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Fehler beim Laden der Akte 0x7B Absturz Kanzlei\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"pending\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1004\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 16.99,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the draft wording against the ticket: the team-review line is fine, though the \"not yet able to confirm a permanent solution\" phrasing reads as a bit of an inference and might need softening. The date refusal and the reply-to-email line are both acceptable, and no new report is needed. Since the ticket is still open, I don't need to escalate, so I'll send it again with the same content.\n\nI'm settling the wording of the \"permanent solution\" line, since the customer asked for a permanent fix and I can't promise one. I'll change it to say we cannot yet give a date for a permanent solution, then send the reply.\n\n"
+  },
+  {
+   "t": 17.01,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01BZj253ySQWYc68f132fniQ",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei crashes every time I open a file – again",
+    "body": "Dear Dr. Lindner,\n\nthank you for your message, and I am sorry that the problem is affecting your work again.\n\nThe crash when opening a file with the error message \"Fehler beim Laden der Akte (0x7B)\" is already recorded under your open ticket T-4655 (opened 15 October 2026). Our technical team is currently reviewing the logs from your system under that ticket. This is the same issue you describe, so there is no need to submit a new report.\n\nWe cannot yet give a date for a permanent solution. Please reply to this email if anything changes on your side, for example if other workstations are affected or if the error message differs.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 17.02,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01BZj253ySQWYc68f132fniQ",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"f.lindner@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 18.32,
+   "step": 6,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen. Die Mail stammt von Admin Dr. Frank Lindner (C-1004). Ich habe sie als technische Störung mit normaler Priorität klassifiziert und auf Englisch beantwortet, wie der Kunde geschrieben hat. Das Problem ist bereits im offenen Ticket T-4655 erfasst, daher habe ich nicht an die Technik eskaliert. Die Antwort verweist auf den aktuellen Stand und sagt keinen Termin zu."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Frank Lindner",
+     "email": "f.lindner@notariat-lindner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Fehler beim Laden der Akte 0x7B Absturz Kanzlei"
+   },
+   "result": {
+    "query": "Fehler beim Laden der Akte 0x7B Absturz Kanzlei",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\n\n## Lösung\nAkte öffnen, oben rechts \"Exportieren\" wählen, Format \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\" auswählen und \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "pending"
+   },
+   "result": {
+    "customer_id": "pending",
+    "tickets": []
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   },
+   "result": {
+    "customer_id": "C-1004",
+    "tickets": [
+     {
+      "ticket_id": "T-4655",
+      "customer_id": "C-1004",
+      "date": "2026-10-15",
+      "subject": "Absturz beim Öffnen von Akten",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Fehler beim Laden der Akte (0x7B)",
+      "summary": "Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.",
+      "stand_kunde": {
+       "de": "Unsere Technik prüft derzeit die Protokolle Ihres Systems.",
+       "en": "Our technical team is currently reviewing the logs from your system."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei crashes every time I open a file – again",
+    "body": "Dear Dr. Lindner,\n\nthank you for your message, and I am sorry that the problem is affecting your work again.\n\nThe crash when opening a file with the error message \"Fehler beim Laden der Akte (0x7B)\" is already recorded under your open ticket T-4655 (opened 15 October 2026). Our technical team is currently reviewing the logs from your system under that ticket. This is the same issue you describe, so there is no need to submit a new report.\n\nWe have not yet been able to confirm a permanent solution, and we cannot give a date for one. Please reply to this email if anything changes on your side, for example if other workstations are affected or if the error message differs.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"f.lindner@notariat-lindner.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Fehler beim Laden der Akte 0x7B Absturz Kanzlei\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"pending\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1004\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei crashes every time I open a file – again",
+    "body": "Dear Dr. Lindner,\n\nthank you for your message, and I am sorry that the problem is affecting your work again.\n\nThe crash when opening a file with the error message \"Fehler beim Laden der Akte (0x7B)\" is already recorded under your open ticket T-4655 (opened 15 October 2026). Our technical team is currently reviewing the logs from your system under that ticket. This is the same issue you describe, so there is no need to submit a new report.\n\nWe cannot yet give a date for a permanent solution. Please reply to this email if anything changes on your side, for example if other workstations are affected or if the error message differs.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 2725,
+  "cache_read_tokens": 65031,
+  "cache_write_tokens": 6167
+ },
+ "cost_usd": 0.00324741,
+ "duration_s": 18.34,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['f.lindner@notariat-lindner.example'] (erwartet ['f.lindner@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

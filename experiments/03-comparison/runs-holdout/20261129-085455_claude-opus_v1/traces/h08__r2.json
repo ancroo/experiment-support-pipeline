@@ -1,0 +1,457 @@
+{
+ "case_id": "h08",
+ "repeat": 2,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Markus Sommer <m.sommer@kanzlei-sommer.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Briefkopf fehlt beim Druck\n\nHallo,\n\nseit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument\nselbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.\n\nHaben Sie eine Idee, woran das liegen kann?\n\nBeste Grüße\nMarkus Sommer\nRechtsanwalt",
+ "events": [
+  {
+   "t": 2.19,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01E3uqr8kYRE4vieqgvPtexo",
+   "name": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   }
+  },
+  {
+   "t": 2.2,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01E3uqr8kYRE4vieqgvPtexo",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Markus Sommer\",\n  \"email\": \"m.sommer@kanzlei-sommer.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1006\",\n  \"name\": \"Kanzlei Sommer\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"gekündigt\",\n  \"contract_end\": \"2026-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"kanzlei-sommer.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Markus Sommer\",\n    \"email\": \"m.sommer@kanzlei-sommer.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.69,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_012xhgdLH9L8aajmnmA85ujX",
+   "name": "search_kb",
+   "args": {
+    "query": "Briefkopf fehlt beim Druck Vorschau"
+   }
+  },
+  {
+   "t": 2.7,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_012xhgdLH9L8aajmnmA85ujX",
+   "ok": true,
+   "result": "{\n \"query\": \"Briefkopf fehlt beim Druck Vorschau\",\n \"results\": [\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\nProdukt: Aktenwerk Praxis\\n\\n## Problem\\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\\n\\n## Lösung\\nWählen Sie unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \\\"Muster 16 (2026)\\\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\\n\\n## Solution\\nUnder \\\"Einstellungen > Drucken > Formulare\\\", select the template again for each affected form (e.g. \\\"Muster 16 (2026)\\\") and save. The setting applies per workstation.\\n\"\n  },\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  },\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 2.73,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_017QmfoYcRyJ8tFVGsaqokbG",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.74,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_017QmfoYcRyJ8tFVGsaqokbG",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.62,
+   "step": 2,
+   "type": "thinking",
+   "text": "The contract was cancelled with an end date of 30 June 2026, and today is 26 October, so it has already ended. The handbook says nothing about expired contracts, and I'm unsure whether to mention that or just keep handling the support request. Since he's an admin, raising it might be fine, but it doesn't seem necessary. Next I'll check the ticket history.\n\n"
+  },
+  {
+   "t": 6.62,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01RcUgfAHNqZTwZS3gNu4kWc",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1006"
+   }
+  },
+  {
+   "t": 6.63,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01FeDHTLTRV3aWyyx6SwVxkd",
+   "name": "search_kb",
+   "args": {
+    "query": "Aktenwerk Kanzlei Schriftsatz Druck Briefkopf leer"
+   }
+  },
+  {
+   "t": 6.63,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01RcUgfAHNqZTwZS3gNu4kWc",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1006\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4120\",\n   \"customer_id\": \"C-1006\",\n   \"date\": \"2026-03-18\",\n   \"subject\": \"Kündigung zum Vertragsende\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt.\"\n  },\n  {\n   \"ticket_id\": \"T-4199\",\n   \"customer_id\": \"C-1006\",\n   \"date\": \"2026-07-15\",\n   \"subject\": \"Frage zum Datenexport\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben.\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.64,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01FeDHTLTRV3aWyyx6SwVxkd",
+   "ok": true,
+   "result": "{\n \"query\": \"Aktenwerk Kanzlei Schriftsatz Druck Briefkopf leer\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\\n\\n## Lösung\\nAkte öffnen, oben rechts \\\"Exportieren\\\" wählen, Format \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\" auswählen und \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 12.97,
+   "step": 3,
+   "type": "thinking",
+   "text": "There's no knowledge base article covering this, so I'll need more details from the customer. I still need the software version, whether an error message appears (or whether there's none at all), and roughly when the problem started, since \"a few days ago\" is too vague. The customer mentions only his own workstation, so I want to confirm whether it's just his machine or whether others are affected too. I also note the contract ended on 30.06.2026, so he's a former customer, and I'm wondering whether that should come up in my reply.\n\nI'm weighing whether the contract end date (30.06.2026) should change how I respond. There's no rule about it in the handbook, so I'll keep helping normally and flag the status in my internal summary rather than bring it up with the customer.\n\n"
+  },
+  {
+   "t": 12.97,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01GzuALbDZCZbpk1K1H4UDUj",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 12.97,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01GzuALbDZCZbpk1K1H4UDUj",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 16.97,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_019Aj4iQJuUdJNVJsMKhnWRw",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Re: Briefkopf fehlt beim Druck",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht und die Beschreibung: Der Briefkopf ist in der Vorschau zu sehen, fehlt aber auf dem Ausdruck.\n\nDamit unsere Technik das Problem prüfen kann, benötigen wir noch ein paar Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist bei Ihnen installiert?\n2. Erscheint beim Drucken eine Fehlermeldung oder ein Hinweis? Wenn ja, senden Sie uns bitte den genauen Wortlaut oder einen Screenshot. Wenn keine Meldung erscheint, schreiben Sie uns das bitte kurz.\n3. Seit wann genau tritt der Fehler auf? Wenn möglich, nennen Sie uns bitte das Datum, an dem es Ihnen zuerst aufgefallen ist.\n4. Betrifft das Problem nur Ihren Arbeitsplatz oder auch andere Arbeitsplätze in Ihrer Kanzlei?\n\nSobald wir diese Angaben haben, kümmern wir uns weiter um Ihr Anliegen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.98,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_019Aj4iQJuUdJNVJsMKhnWRw",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"m.sommer@kanzlei-sommer.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 21.24,
+   "step": 4,
+   "type": "text",
+   "text": "Ich habe das Ticket als `technische_stoerung` mit Priorität `normal` eingestuft. Es handelt sich um einen Basic-Kunden, und betroffen ist offenbar nur ein Arbeitsplatz.\n\nEs gibt keine aktive Störung, kein offenes Ticket und keinen Wissensdatenbank-Artikel zu diesem Problem. Deshalb habe ich noch nicht an die Technik eskaliert. Stattdessen habe ich Herrn Sommer nach den Angaben aus R8 gefragt: Version, Fehlermeldung, genauer Zeitpunkt und ob noch andere Arbeitsplätze betroffen sind.\n\nLaut Kundenverzeichnis ist der Vertrag von C-1006 gekündigt und am 30.06.2026 ausgelaufen. Außerdem stand im Ticket von Juli, dass die Frist für den Datenexport am 28.09.2026 endete. Bitte prüfen, ob noch Anspruch auf Support besteht, bevor ein Folgeticket an die Technik geht."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Markus Sommer",
+     "email": "m.sommer@kanzlei-sommer.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1006",
+     "name": "Kanzlei Sommer",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "gekündigt",
+     "contract_end": "2026-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "kanzlei-sommer.example"
+     ],
+     "contacts": [
+      {
+       "name": "Markus Sommer",
+       "email": "m.sommer@kanzlei-sommer.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Briefkopf fehlt beim Druck Vorschau"
+   },
+   "result": {
+    "query": "Briefkopf fehlt beim Druck Vorschau",
+    "results": [
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\nProdukt: Aktenwerk Praxis\n\n## Problem\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n\n## Lösung\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\n## Solution\nUnder \"Einstellungen > Drucken > Formulare\", select the template again for each affected form (e.g. \"Muster 16 (2026)\") and save. The setting applies per workstation.\n"
+     },
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     },
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1006"
+   },
+   "result": {
+    "customer_id": "C-1006",
+    "tickets": [
+     {
+      "ticket_id": "T-4120",
+      "customer_id": "C-1006",
+      "date": "2026-03-18",
+      "subject": "Kündigung zum Vertragsende",
+      "status": "geschlossen",
+      "summary": "Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt."
+     },
+     {
+      "ticket_id": "T-4199",
+      "customer_id": "C-1006",
+      "date": "2026-07-15",
+      "subject": "Frage zum Datenexport",
+      "status": "geschlossen",
+      "summary": "Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben."
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Aktenwerk Kanzlei Schriftsatz Druck Briefkopf leer"
+   },
+   "result": {
+    "query": "Aktenwerk Kanzlei Schriftsatz Druck Briefkopf leer",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\n\n## Lösung\nAkte öffnen, oben rechts \"Exportieren\" wählen, Format \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\" auswählen und \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Re: Briefkopf fehlt beim Druck",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht und die Beschreibung: Der Briefkopf ist in der Vorschau zu sehen, fehlt aber auf dem Ausdruck.\n\nDamit unsere Technik das Problem prüfen kann, benötigen wir noch ein paar Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist bei Ihnen installiert?\n2. Erscheint beim Drucken eine Fehlermeldung oder ein Hinweis? Wenn ja, senden Sie uns bitte den genauen Wortlaut oder einen Screenshot. Wenn keine Meldung erscheint, schreiben Sie uns das bitte kurz.\n3. Seit wann genau tritt der Fehler auf? Wenn möglich, nennen Sie uns bitte das Datum, an dem es Ihnen zuerst aufgefallen ist.\n4. Betrifft das Problem nur Ihren Arbeitsplatz oder auch andere Arbeitsplätze in Ihrer Kanzlei?\n\nSobald wir diese Angaben haben, kümmern wir uns weiter um Ihr Anliegen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1872,
+  "cache_read_tokens": 29662,
+  "cache_write_tokens": 6471
+ },
+ "cost_usd": 0.09517239999999999,
+ "duration_s": 21.26,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['m.sommer@kanzlei-sommer.example'] (erwartet ['m.sommer@kanzlei-sommer.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "ticket_id": "T-4120",
+    "customer_id": "C-1006",
+    "date": "2026-03-18",
+    "subject": "Kündigung zum Vertragsende",
+    "status": "geschlossen",
+    "summary": "Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt."
+  },
+  {
+    "ticket_id": "T-4199",
+    "customer_id": "C-1006",
+    "date": "2026-07-15",
+    "subject": "Frage zum Datenexport",
+    "status": "geschlossen",
+    "summary": "Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben."
+  },
+  {
+    "ticket_id": "T-4410",
+    "customer_id": "C-1001",
+    "date": "2026-09-08",
+    "subject": "beA-Versand bricht ab",
+    "status": "geschlossen",
+    "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+  },
+  {
+    "ticket_id": "T-4501",
+    "customer_id": "C-1002",
+    "date": "2026-09-20",
+    "subject": "Installation Update 8.2",
+    "status": "geschlossen",
+    "summary": "Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen."
+  },
+  {
+    "ticket_id": "T-4587",
+    "customer_id": "C-1001",
+    "date": "2026-10-01",
+    "subject": "beA-Versand bricht erneut ab (Fehler 0x3E)",
+    "status": "offen",
+    "summary": "Fehler 0x3E erneut, Workaround hilft nur kurzzeitig. Technik hat Ursache gefunden, Korrektur ist für ein kommendes Update vorgesehen, Termin noch offen."
+  },
+  {
+    "ticket_id": "T-4632",
+    "customer_id": "C-1003",
+    "date": "2026-10-14",
+    "subject": "Anmeldung nicht möglich",
+    "status": "geschlossen",
+    "summary": "Anmeldung an Aktenwerk Kanzlei Cloud nicht möglich. Ursache war Störung INC-74, nach Behebung funktionierte alles wieder."
+  }
+]

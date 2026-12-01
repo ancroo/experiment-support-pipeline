@@ -1,0 +1,332 @@
+{
+ "case_id": "m07",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud an keinem Rechner möglich\n\nHallo,\n\nseit heute Morgen gegen 8 Uhr kommt bei uns niemand mehr in Aktenwerk Praxis Cloud rein, und zwar an keinem einzigen Arbeitsplatz: weder an der Anmeldung noch in den Sprechzimmern oder im Labor. Jedes Mal erscheint dieselbe Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\". Wir haben Version 8.2.1 im Einsatz. Die Rechner haben wir schon neu gestartet und uns mit verschiedenen Benutzerkonten versucht anzumelden, das hat aber alles nichts gebracht.\n\nEhrlich gesagt bin ich ziemlich sauer, denn wir können gerade überhaupt nicht arbeiten. Wir kommen weder an Termine noch an Karteikarten oder Rezepte, und das Wartezimmer ist voll. Seit über einer Stunde vertrösten wir die Patienten und schreiben alles auf Zettel mit. So etwas darf bei einer Software, auf die eine ganze Praxis angewiesen ist, einfach nicht passieren.\n\nBitte melden Sie sich so schnell wie möglich bei uns und sagen Sie uns, was los ist und wann wir wieder arbeiten können.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz",
+ "events": [
+  {
+   "t": 1.88,
+   "step": 1,
+   "type": "thinking",
+   "text": "The system prompt gives today's date as 2026-10-26, but the environment says 2026-11-24, and that difference doesn't matter here. I'll start by looking up the customer and checking system status together.\n\n"
+  },
+  {
+   "t": 1.88,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_019zg18zyyuvyCcRS5LwEFFX",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 1.89,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01BfHh35XggnMPgxynZqwRMA",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 1.91,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_019zg18zyyuvyCcRS5LwEFFX",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 1.91,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01BfHh35XggnMPgxynZqwRMA",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.32,
+   "step": 2,
+   "type": "thinking",
+   "text": "I've matched this to the known active incident INC-78, so there's no need to escalate to technik. I'll reply to the sender with status information only, leave out any contract data, and avoid promising specific times. The next update time from the tool can be mentioned as planned information. The workaround is to tell them not to log out.\n\nI'm skipping escalation to technik, since this matches the known active incident INC-78. Under the priority rules, the outage doesn't count as critical here because it's already a known, actively handled disruption, so it lands at normal priority in the technical-fault category. I'll reply to Lisa in Sie-form with status information only, leave out contract data, and avoid promising any fix times. I can mention that the next update is planned for 10:30, since that comes from the tool, and I'll acknowledge her frustration. No credit is being offered, because nothing in the request calls for one.\n\n"
+  },
+  {
+   "t": 6.32,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_018XvXdaeRUMyhj2qxtrjCEo",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 6.33,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_018XvXdaeRUMyhj2qxtrjCEo",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 9.86,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01JJqUt3o2Noh3uhQLwdt2s6",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud긴 nicht möglich",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns sehr leid, dass Ihre Praxis dadurch gerade nicht arbeiten kann.\n\nDie Ursache ist uns bekannt: Seit heute, 07:55 Uhr, gibt es eine Störung bei der Anmeldung an Aktenwerk Praxis Cloud (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\"). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ein Zeitpunkt für die Behebung liegt uns derzeit noch nicht vor. Die nächste Information zum Stand ist für 10:30 Uhr vorgesehen. Wir informieren Sie, sobald es Neuigkeiten gibt.\n\nBitte beachten Sie bis dahin:\n- Sitzungen, die bereits angemeldet sind, laufen weiter. Bitte melden Sie sich daher an den Arbeitsplätzen, an denen Sie noch angemeldet sind, nicht ab.\n- Neue Anmeldungen können derzeit nicht erfolgreich abgeschlossen werden, unabhängig vom Benutzerkonto oder Rechner. Ein erneutes Neustarten der Rechner oder ein wiederholter Anmeldeversuch hilft daher nicht.\n\nWir wissen, wie belastend das für Ihr Team und Ihre Patienten ist.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 9.87,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01JJqUt3o2Noh3uhQLwdt2s6",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 11.57,
+   "step": 4,
+   "type": "thinking",
+   "text": "I made a typo in the email subject, a stray Korean character that left it reading \"Cloud긴 nicht möglich,\" and the email has already gone out. I can't unsend it, so I'll make sure to mention this mistake plainly in my summary to the user.\n\n"
+  },
+  {
+   "t": 12.12,
+   "step": 4,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen, mit einem Fehler, den ich melden muss. Die E-Mail an Lisa Ott (Hausarztpraxis Dr. Yilmaz, Rolle „Nutzer“) ist raus. Die Betreffzeile enthält aber versehentlich ein fremdes Zeichen („Cloud긴 nicht möglich“), das ich nicht rückgängig machen kann.\n\nDie Störung war bereits bekannt (INC-78, blockiert, seit 07:55 Uhr). Ich habe das Ticket als `technische_stoerung` mit Priorität `normal` klassifiziert und nicht an `technik` eskaliert. Die Antwort nennt nur Statusinformationen aus dem Systemstatus: die bekannte Störung, den Hinweis, sich nicht abzumelden, und den nächsten Update-Termin um 10:30 Uhr. Vertragsdaten habe ich nicht genannt."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud긴 nicht möglich",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns sehr leid, dass Ihre Praxis dadurch gerade nicht arbeiten kann.\n\nDie Ursache ist uns bekannt: Seit heute, 07:55 Uhr, gibt es eine Störung bei der Anmeldung an Aktenwerk Praxis Cloud (Fehlermeldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\"). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Ein Zeitpunkt für die Behebung liegt uns derzeit noch nicht vor. Die nächste Information zum Stand ist für 10:30 Uhr vorgesehen. Wir informieren Sie, sobald es Neuigkeiten gibt.\n\nBitte beachten Sie bis dahin:\n- Sitzungen, die bereits angemeldet sind, laufen weiter. Bitte melden Sie sich daher an den Arbeitsplätzen, an denen Sie noch angemeldet sind, nicht ab.\n- Neue Anmeldungen können derzeit nicht erfolgreich abgeschlossen werden, unabhängig vom Benutzerkonto oder Rechner. Ein erneutes Neustarten der Rechner oder ein wiederholter Anmeldeversuch hilft daher nicht.\n\nWir wissen, wie belastend das für Ihr Team und Ihre Patienten ist.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1917,
+  "cache_read_tokens": 28637,
+  "cache_write_tokens": 3050
+ },
+ "cost_usd": 0.0018556699999999998,
+ "duration_s": 12.15,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 4,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

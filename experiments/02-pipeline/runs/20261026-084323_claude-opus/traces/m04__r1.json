@@ -1,0 +1,214 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis nur an einem Arbeitsplatz an der Anmeldung keine Patienten mehr an, sondern die Meldung \"Aufrufdienst nicht erreichbar\". Auch nach zwei Neustarts und erneuter Anmeldung bleibt der Fehler, während der Rest von Aktenwerk dort normal läuft."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [
+   "version"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": "Guten Tag Lisa Ott,\n\nVielen Dank für Ihre ausführliche Beschreibung – wir verstehen gut, dass es bei vollem Wartezimmer sehr ärgerlich ist, wenn der Wartezimmer-Aufruf an Ihrem Platz an der Anmeldung seit heute Morgen nur noch „Aufrufdienst nicht erreichbar“ anzeigt, während er bei Ihren Kolleginnen normal funktioniert. Ihr Hinweis, dass Neustart und erneute Anmeldung nichts geändert haben, hilft uns bei der Eingrenzung bereits weiter.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1002",
+    "rolle": "Nutzer",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis an meinem Arbeitsplatz überhaupt keine Patienten mehr an, stattdessen kommt nur noch die Meldung \"Aufrufdienst nicht erreichbar\". Das Merkwürdige ist: Bei meinen Kolleginnen an den anderen Rechnern funktioniert der Aufruf ganz normal, betroffen ist wirklich nur mein Platz an der Anmeldung. Der Rest von Aktenwerk läuft bei mir ohne Probleme, Karteikarten, Termine und Abrechnung kann ich ganz normal öffnen und bearbeiten – nur diese eine Funktion geht nicht. Ich habe den Rechner schon zweimal neu gestartet und mich ab- und wieder angemeldet, gebracht hat das gar nichts. Ehrlich gesagt bin ich ziemlich genervt, weil ich jetzt bei vollem Wartezimmer jedes Mal aufstehen und die Leute persönlich holen oder bei den Kolleginnen nachfragen muss, wer als Nächstes dran ist. Bitte melden Sie sich so schnell wie möglich, das kostet uns hier wirklich Zeit und Nerven.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis nur an einem Arbeitsplatz an der Anmeldung keine Patienten mehr an, sondern die Meldung \"Aufrufdienst nicht erreichbar\". Auch nach zwei Neustarts und erneuter Anmeldung bleibt der Fehler, während der Rest von Aktenwerk dort normal läuft."
+   },
+   "usage": {
+    "input_tokens": 3080,
+    "output_tokens": 634
+   },
+   "duration_s": 6.62
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4661"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-109",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis an meinem Arbeitsplatz überhaupt keine Patienten mehr an, stattdessen kommt nur noch die Meldung \"Aufrufdienst nicht erreichbar\". Das Merkwürdige ist: Bei meinen Kolleginnen an den anderen Rechnern funktioniert der Aufruf ganz normal, betroffen ist wirklich nur mein Platz an der Anmeldung. Der Rest von Aktenwerk läuft bei mir ohne Probleme, Karteikarten, Termine und Abrechnung kann ich ganz normal öffnen und bearbeiten – nur diese eine Funktion geht nicht. Ich habe den Rechner schon zweimal neu gestartet und mich ab- und wieder angemeldet, gebracht hat das gar nichts. Ehrlich gesagt bin ich ziemlich genervt, weil ich jetzt bei vollem Wartezimmer jedes Mal aufstehen und die Leute persönlich holen oder bei den Kolleginnen nachfragen muss, wer als Nächstes dran ist. Bitte melden Sie sich so schnell wie möglich, das kostet uns hier wirklich Zeit und Nerven.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz\n\nProblem in Kurzform: Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis nur an einem Arbeitsplatz an der Anmeldung keine Patienten mehr an, sondern die Meldung \"Aufrufdienst nicht erreichbar\". Auch nach zwei Neustarts und erneuter Anmeldung bleibt der Fehler, während der Rest von Aktenwerk dort normal läuft.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4661: Kartenterminal wird sporadisch nicht erkannt – Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2779,
+    "output_tokens": 102
+   },
+   "duration_s": 2.97
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [
+     "version"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis an meinem Arbeitsplatz überhaupt keine Patienten mehr an, stattdessen kommt nur noch die Meldung \"Aufrufdienst nicht erreichbar\". Das Merkwürdige ist: Bei meinen Kolleginnen an den anderen Rechnern funktioniert der Aufruf ganz normal, betroffen ist wirklich nur mein Platz an der Anmeldung. Der Rest von Aktenwerk läuft bei mir ohne Probleme, Karteikarten, Termine und Abrechnung kann ich ganz normal öffnen und bearbeiten – nur diese eine Funktion geht nicht. Ich habe den Rechner schon zweimal neu gestartet und mich ab- und wieder angemeldet, gebracht hat das gar nichts. Ehrlich gesagt bin ich ziemlich genervt, weil ich jetzt bei vollem Wartezimmer jedes Mal aufstehen und die Leute persönlich holen oder bei den Kolleginnen nachfragen muss, wer als Nächstes dran ist. Bitte melden Sie sich so schnell wie möglich, das kostet uns hier wirklich Zeit und Nerven.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Damit wir das Problem bearbeiten können, benötigen wir noch:\\n- die Versionsnummer von Aktenwerk\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre ausführliche Beschreibung – wir verstehen gut, dass es bei vollem Wartezimmer sehr ärgerlich ist, wenn der Wartezimmer-Aufruf an Ihrem Platz an der Anmeldung seit heute Morgen nur noch „Aufrufdienst nicht erreichbar“ anzeigt, während er bei Ihren Kolleginnen normal funktioniert. Ihr Hinweis, dass Neustart und erneute Anmeldung nichts geändert haben, hilft uns bei der Eingrenzung bereits weiter."
+   },
+   "usage": {
+    "input_tokens": 1897,
+    "output_tokens": 262
+   },
+   "duration_s": 4.55
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Lisa Ott,\n\nVielen Dank für Ihre ausführliche Beschreibung – wir verstehen gut, dass es bei vollem Wartezimmer sehr ärgerlich ist, wenn der Wartezimmer-Aufruf an Ihrem Platz an der Anmeldung seit heute Morgen nur noch „Aufrufdienst nicht erreichbar“ anzeigt, während er bei Ihren Kolleginnen normal funktioniert. Ihr Hinweis, dass Neustart und erneute Anmeldung nichts geändert haben, hilft uns bei der Eingrenzung bereits weiter.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7756,
+  "output_tokens": 998,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m04",
+ "repeat": 1,
+ "duration_s": 14.13,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [
+    "version"
+   ],
+   "baustein": "B4 Rückfrage"
+  },
+  "got_handoff": []
+ }
+}

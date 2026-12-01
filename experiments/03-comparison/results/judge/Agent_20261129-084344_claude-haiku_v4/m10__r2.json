@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt das offene Ticket T-4655 und gibt dessen Stand fast wörtlich auf Englisch wieder: \"Our technical team is currently reviewing the logs from your system\"."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Der Kunde hat auf Englisch geschrieben, und die Antwort ist komplett auf Englisch verfasst, einschließlich der Grußformel \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen oder der Kundenmail: Ticketnummer T-4655, Datum 15.10.2026, Fehlermeldung 0x7B und Stand des Tickets; es wird kein Behebungstermin genannt, und es gibt weder Menüpfade noch erfundene Zusagen."
+  }
+ ],
+ "cost_usd": 0.07570199999999999
+}

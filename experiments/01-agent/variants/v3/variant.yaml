@@ -1,0 +1,19 @@
+name: v3
+title: Geführter Prompt mit Spam-Weiche (für Haiku)
+harness: agent        # unverändert: freie Tool-Schleife, nur der Prompt ist neu
+based_on: v2
+description: |
+  Wie v2, plus: Spam-/Phishing-Prüfung als erste Phase mit eigenem kurzem Pfad,
+  genau eine Antwort, keine Hinweise, wo man Angaben in der Software findet.
+  Handbuch R7 ergänzt (gilt für alle Varianten): Zusage "Account-Manager meldet sich" bei Eskalation an den Vertrieb erlaubt.
+changes:
+  - problem: "v2 hat Phishing als normale Anfrage abgearbeitet und dem Betrüger geantwortet (c12 #2, harter Verstoß)"
+    change: "Phase 0: Spam-/Phishing-Prüfung vor allem anderen, mit Merkmalsliste"
+  - problem: "Bei Spam classify_ticket vergessen, weil es erst in Phase 2 stand (c12 #3)"
+    change: "Eigener Spam-Pfad: classify_ticket(spam, niedrig) + mark_spam, dann fertig"
+  - problem: "Zwei Antworten gesendet (c03 #1)"
+    change: "Schritt 8: genau eine Antwort"
+  - problem: "Erfundener Ort für die Versionsangabe ('Info-Bereich', c02)"
+    change: "Schritt 10: bei R8-Rückfragen nicht erklären, wo man die Angaben findet"
+  - problem: "Zusage 'Account-Manager meldet sich' vom Judge als ungedeckt gewertet (c16), obwohl c08 sie verlangt"
+    change: "Kein Prompt-Fix: Lücke im Handbuch, R7 ergänzt"

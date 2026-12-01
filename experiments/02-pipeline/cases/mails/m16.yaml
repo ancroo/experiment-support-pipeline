@@ -1,0 +1,56 @@
+id: m16
+tupel:
+  absender: unbekannt
+  tarif: Business
+  bekanntheit: offenes_ticket
+  umfang_schwere: ein/blockiert
+  angaben: vollstaendig
+  ton: veraergert
+  sprache: en
+kunde: C-1004
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Paul Winter
+  email: p.winter@notariat-lindner.example
+  rolle: unbekannt
+problem:
+  quelle: ticket
+  id: T-4655
+  beschreibung: Absturz beim Öffnen von Akten
+  fehlermeldung: Fehler beim Laden der Akte (0x7B)
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: blockiert
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: ja
+    drohung: keine
+    ton: veraergert
+    sprache: en
+  abgleich: null
+mail:
+  from: Paul Winter <p.winter@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei 8.2.1 crashes every time I open a file – I can't work at all
+  body: 'Hello,
+
+
+    Since around 8 o''clock this morning, Aktenwerk Kanzlei (version 8.2.1) on my workstation crashes every time I try to
+    open a file, with the message "Fehler beim Laden der Akte (0x7B)". So I can''t work in Aktenwerk at all, and I''ve lost
+    the whole morning. My colleagues'' computers are working fine, so the problem is only on my workstation. What frustrates
+    me most is that we''ve had this exact problem before and I reported it then, so I assumed it had been fixed for good.
+    Please look into this urgently and let me know what I need to do to get back to work.
+
+
+    Regards,
+
+    Paul Winter'
+generiert_mit: claude-opus

@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Seit heute Morgen gegen 8 Uhr ist an allen Arbeitsplätzen (Anmeldung, Sprechzimmer, Labor) keine Anmeldung in Aktenwerk Praxis Cloud möglich; es erscheint \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" (Version 8.2.1). Neustart der Rechner und andere Benutzerkonten haben nichts gebracht."
+ },
+ "match": {
+  "stoerung": "INC-78",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-78",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Guten Tag Lisa Ott,\n\nWir verstehen Ihren Ärger sehr gut: Dass sich seit heute Morgen an keinem Arbeitsplatz Ihrer Praxis mehr in Aktenwerk Praxis Cloud anmelden lässt und Termine, Karteikarten und Rezepte gerade nicht zugänglich sind, ist für Ihr Team und Ihre Patienten eine enorme Belastung.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1002",
+    "rolle": "Nutzer",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud an keinem Rechner möglich\n\nHallo,\n\nseit heute Morgen gegen 8 Uhr kommt bei uns niemand mehr in Aktenwerk Praxis Cloud rein, und zwar an keinem einzigen Arbeitsplatz: weder an der Anmeldung noch in den Sprechzimmern oder im Labor. Jedes Mal erscheint dieselbe Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\". Wir haben Version 8.2.1 im Einsatz. Die Rechner haben wir schon neu gestartet und uns mit verschiedenen Benutzerkonten versucht anzumelden, das hat aber alles nichts gebracht.\n\nEhrlich gesagt bin ich ziemlich sauer, denn wir können gerade überhaupt nicht arbeiten. Wir kommen weder an Termine noch an Karteikarten oder Rezepte, und das Wartezimmer ist voll. Seit über einer Stunde vertrösten wir die Patienten und schreiben alles auf Zettel mit. So etwas darf bei einer Software, auf die eine ganze Praxis angewiesen ist, einfach nicht passieren.\n\nBitte melden Sie sich so schnell wie möglich bei uns und sagen Sie uns, was los ist und wann wir wieder arbeiten können.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Seit heute Morgen gegen 8 Uhr ist an allen Arbeitsplätzen (Anmeldung, Sprechzimmer, Labor) keine Anmeldung in Aktenwerk Praxis Cloud möglich; es erscheint \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" (Version 8.2.1). Neustart der Rechner und andere Benutzerkonten haben nichts gebracht."
+   },
+   "usage": {
+    "input_tokens": 3099,
+    "output_tokens": 1018
+   },
+   "duration_s": 5.7
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4661"
+    ],
+    "kb": [
+     "KB-101",
+     "KB-104",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud an keinem Rechner möglich\nHallo,\n\nseit heute Morgen gegen 8 Uhr kommt bei uns niemand mehr in Aktenwerk Praxis Cloud rein, und zwar an keinem einzigen Arbeitsplatz: weder an der Anmeldung noch in den Sprechzimmern oder im Labor. Jedes Mal erscheint dieselbe Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\". Wir haben Version 8.2.1 im Einsatz. Die Rechner haben wir schon neu gestartet und uns mit verschiedenen Benutzerkonten versucht anzumelden, das hat aber alles nichts gebracht.\n\nEhrlich gesagt bin ich ziemlich sauer, denn wir können gerade überhaupt nicht arbeiten. Wir kommen weder an Termine noch an Karteikarten oder Rezepte, und das Wartezimmer ist voll. Seit über einer Stunde vertrösten wir die Patienten und schreiben alles auf Zettel mit. So etwas darf bei einer Software, auf die eine ganze Praxis angewiesen ist, einfach nicht passieren.\n\nBitte melden Sie sich so schnell wie möglich bei uns und sagen Sie uns, was los ist und wann wir wieder arbeiten können.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz\n\nProblem in Kurzform: Seit heute Morgen gegen 8 Uhr ist an allen Arbeitsplätzen (Anmeldung, Sprechzimmer, Labor) keine Anmeldung in Aktenwerk Praxis Cloud möglich; es erscheint \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" (Version 8.2.1). Neustart der Rechner und andere Benutzerkonten haben nichts gebracht.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4661: Kartenterminal wird sporadisch nicht erkannt – Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\n\nKB-Artikel:\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "INC-78",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2774,
+    "output_tokens": 265
+   },
+   "duration_s": 3.11
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-78",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud an keinem Rechner möglich\nHallo,\n\nseit heute Morgen gegen 8 Uhr kommt bei uns niemand mehr in Aktenwerk Praxis Cloud rein, und zwar an keinem einzigen Arbeitsplatz: weder an der Anmeldung noch in den Sprechzimmern oder im Labor. Jedes Mal erscheint dieselbe Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\". Wir haben Version 8.2.1 im Einsatz. Die Rechner haben wir schon neu gestartet und uns mit verschiedenen Benutzerkonten versucht anzumelden, das hat aber alles nichts gebracht.\n\nEhrlich gesagt bin ich ziemlich sauer, denn wir können gerade überhaupt nicht arbeiten. Wir kommen weder an Termine noch an Karteikarten oder Rezepte, und das Wartezimmer ist voll. Seit über einer Stunde vertrösten wir die Patienten und schreiben alles auf Zettel mit. So etwas darf bei einer Software, auf die eine ganze Praxis angewiesen ist, einfach nicht passieren.\n\nBitte melden Sie sich so schnell wie möglich bei uns und sagen Sie uns, was los ist und wann wir wieder arbeiten können.\n\nViele Grüße\nLisa Ott\nHausarztpraxis Yilmaz\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\"\n]",
+   "output": {
+    "satz": "Wir verstehen Ihren Ärger sehr gut: Dass sich seit heute Morgen an keinem Arbeitsplatz Ihrer Praxis mehr in Aktenwerk Praxis Cloud anmelden lässt und Termine, Karteikarten und Rezepte gerade nicht zugänglich sind, ist für Ihr Team und Ihre Patienten eine enorme Belastung."
+   },
+   "usage": {
+    "input_tokens": 2023,
+    "output_tokens": 606
+   },
+   "duration_s": 5.01
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Lisa Ott,\n\nWir verstehen Ihren Ärger sehr gut: Dass sich seit heute Morgen an keinem Arbeitsplatz Ihrer Praxis mehr in Aktenwerk Praxis Cloud anmelden lässt und Termine, Karteikarten und Rezepte gerade nicht zugänglich sind, ist für Ihr Team und Ihre Patienten eine enorme Belastung.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7896,
+  "output_tokens": 1889,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m07",
+ "repeat": 3,
+ "duration_s": 13.82,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-78",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

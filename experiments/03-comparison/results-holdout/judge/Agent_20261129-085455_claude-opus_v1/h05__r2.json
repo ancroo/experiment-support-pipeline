@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-109 sinngemäß vollständig wieder: \"Wählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Menüpfad \"Einstellungen > Drucken > Formulare\", sagt, dass bei jedem betroffenen Formular die Vorlage neu ausgewählt werden soll (Beispiel \"Muster 16 (2026)\"), fordert zum Speichern auf und weist darauf hin, dass die Einstellung pro Arbeitsplatz gilt. Damit ist KB-109 vollständig wiedergegeben."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus KB-109 oder aus der Kundenmail: Umbenennung der Vorlagen, Menüpfad, Vorlagenname, Gültigkeit pro Arbeitsplatz und die beiden Sprechzimmer. Die Antwort nennt keine erfundenen Termine, Beträge, Ticketnummern oder Zusagen."
+  }
+ ],
+ "cost_usd": 0.079742
+}

@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Seit heute Morgen gegen 8 Uhr ist die Volltextsuche in Aktenwerk Kanzlei 8.2.1 an allen Arbeitsplätzen extrem langsam: Die Meldung „Suchanfrage wird verarbeitet …“ bleibt lange stehen, und Ergebnisse kommen spät oder gar nicht, während alle anderen Funktionen normal laufen."
+ },
+ "match": {
+  "stoerung": "INC-77",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-77",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Dear Dr. Anna Berger,\n\nThank you for letting us know that the full-text search in Aktenwerk Kanzlei 8.2.1 has been extremely slow on all of your workstations since this morning, with the message \"Suchanfrage wird verarbeitet …\" staying on screen for a long time. We understand how frustrating this is when the whole office depends on the search.\n\nWe are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1001",
+    "rolle": "Admin",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)\n\nHello Aktenwerk Support team,\n\nSince this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start a search, the message \"Suchanfrage wird verarbeitet …\" stays on screen for a very long time before any results appear, if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record entries as usual. Only the search is affected. We are using version 8.2.1.\n\nCould you please take a look and tell us how to fix this? Thank you very much in advance for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Seit heute Morgen gegen 8 Uhr ist die Volltextsuche in Aktenwerk Kanzlei 8.2.1 an allen Arbeitsplätzen extrem langsam: Die Meldung „Suchanfrage wird verarbeitet …“ bleibt lange stehen, und Ergebnisse kommen spät oder gar nicht, während alle anderen Funktionen normal laufen."
+   },
+   "usage": {
+    "input_tokens": 2827,
+    "output_tokens": 673
+   },
+   "duration_s": 7.34
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4587"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-108",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)\nHello Aktenwerk Support team,\n\nSince this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start a search, the message \"Suchanfrage wird verarbeitet …\" stays on screen for a very long time before any results appear, if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record entries as usual. Only the search is affected. We are using version 8.2.1.\n\nCould you please take a look and tell us how to fix this? Thank you very much in advance for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner\n\nProblem in Kurzform: Seit heute Morgen gegen 8 Uhr ist die Volltextsuche in Aktenwerk Kanzlei 8.2.1 an allen Arbeitsplätzen extrem langsam: Die Meldung „Suchanfrage wird verarbeitet …“ bleibt lange stehen, und Ergebnisse kommen spät oder gar nicht, während alle anderen Funktionen normal laufen.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4587: beA-Versand bricht ab (Fehler 0x3E) – Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-108: KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam – Die Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "INC-77",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2493,
+    "output_tokens": 158
+   },
+   "duration_s": 4.52
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-77",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)\nHello Aktenwerk Support team,\n\nSince this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start a search, the message \"Suchanfrage wird verarbeitet …\" stays on screen for a very long time before any results appear, if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record entries as usual. Only the search is affected. We are using version 8.2.1.\n\nCould you please take a look and tell us how to fix this? Thank you very much in advance for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"We are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\"\n]",
+   "output": {
+    "satz": "Thank you for letting us know that the full-text search in Aktenwerk Kanzlei 8.2.1 has been extremely slow on all of your workstations since this morning, with the message \"Suchanfrage wird verarbeitet …\" staying on screen for a long time. We understand how frustrating this is when the whole office depends on the search."
+   },
+   "usage": {
+    "input_tokens": 1669,
+    "output_tokens": 158
+   },
+   "duration_s": 3.41
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear Dr. Anna Berger,\n\nThank you for letting us know that the full-text search in Aktenwerk Kanzlei 8.2.1 has been extremely slow on all of your workstations since this morning, with the message \"Suchanfrage wird verarbeitet …\" staying on screen for a long time. We understand how frustrating this is when the whole office depends on the search.\n\nWe are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6989,
+  "output_tokens": 989,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m12",
+ "repeat": 2,
+ "duration_s": 15.27,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "genannt",
+    "ok": false
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-77",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

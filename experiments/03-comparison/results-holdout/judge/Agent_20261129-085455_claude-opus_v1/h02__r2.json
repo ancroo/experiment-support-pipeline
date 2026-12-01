@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass die Störung bekannt ist (Anmeldung an der Aktenwerk Praxis Cloud schlägt fehl) und dass die Technik mit höchster Priorität an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Der Workaround steht inhaltlich vollständig drin: Wer schon angemeldet ist, kann weiterarbeiten, und man soll sich nicht abmelden."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle konkreten Angaben (Beginn 26.10.2026, 07:55 Uhr, nächste Aktualisierung 10:30 Uhr, Stand und Workaround) stammen aus dem Systemstatus. Es gibt keine erfundenen Menüpfade, Beträge, Ticketnummern oder Behebungstermine, und der Satz zur Wiederherstellung ist ohne Termin und vorsichtig formuliert."
+  }
+ ],
+ "cost_usd": 0.080202
+}

@@ -1,0 +1,8 @@
+name: v1
+title: Ausgangs-Prompt (für Opus)
+harness: agent        # agent = freie Tool-Schleife, das Modell entscheidet Reihenfolge und Umfang
+based_on: null
+description: |
+  Rolle + vollständiges Support-Handbuch + kurze Abschlussanweisung.
+  Keine Vorgaben zur Arbeitsweise, keine Formulierungshilfen.
+  Das Modell muss Lücken im Handbuch selbst sinnvoll füllen.

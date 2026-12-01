@@ -1,0 +1,50 @@
+id: m05
+split: dev
+title: B1 bekannte Störung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Jonas Peters <j.peters@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: Full-text search very slow on all workstations
+  body: 'Hello Aktenwerk support team,
+
+
+    We''re having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very
+    long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office,
+    so it doesn''t seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and
+    all the other functions work without delays, and only the search is affected. Could you tell us what might be causing
+    this, or what we could check on our end?
+
+
+    Thank you in advance and kind regards,
+
+    Jonas Peters'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - j.peters@stb-hoffmann.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Volltextsuche stark verlangsamt" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-77
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

@@ -1,0 +1,473 @@
+{
+ "case_id": "m11",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tobias Wendt <empfang@dr-neumann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein\n\nGuten Tag,\n\nbei uns in der Praxis Dr. Neumann lässt sich Aktenwerk Praxis an keinem Arbeitsplatz mehr starten. Das Programm friert jedes Mal direkt beim Start ein und reagiert dann nicht mehr. Wir haben es am Empfang, in beiden Behandlungszimmern und im Büro probiert, überall passiert das Gleiche. Dadurch können wir mit Aktenwerk gerade gar nicht arbeiten, also weder Patientenakten öffnen noch Termine oder Abrechnungen bearbeiten. Bei uns ist die Version 8.2.1 installiert. Dasselbe Problem hatten wir schon einmal, und wir hatten es damals auch bei Ihnen gemeldet. Könnten Sie sich das bitte möglichst bald ansehen? Für Rückfragen oder eine Fernwartung erreichen Sie mich jederzeit am Empfang.\n\nVielen Dank und freundliche Grüße\nTobias Wendt\nPraxis Dr. Neumann – Empfang",
+ "events": [
+  {
+   "t": 3.34,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting Phase 0 by looking up the customer with the sender's email. I noticed the system date (2026-11-29) doesn't match the handbook's 26.10.2026, but that's not critical. I'll run lookup_customer first for the spam check, and then handle the rest.\n\nI'll check the email against the customer records first, since that's the spam check, and then decide whether I can run the other lookups alongside it. The email looks legitimate, but I'll stick to the order and run lookup_customer alone before the rest.\n\n"
+  },
+  {
+   "t": 3.34,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01M2ovzcKSnj21zNfUHgcqS1",
+   "name": "lookup_customer",
+   "args": {
+    "email": "empfang@dr-neumann.example"
+   }
+  },
+  {
+   "t": 3.36,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01M2ovzcKSnj21zNfUHgcqS1",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tobias Wendt\",\n  \"email\": \"empfang@dr-neumann.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1007\",\n  \"name\": \"Praxis Dr. Neumann\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-09-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"dr-neumann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Klara Neumann\",\n    \"email\": \"praxis@dr-neumann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tobias Wendt\",\n    \"email\": \"empfang@dr-neumann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.09,
+   "step": 2,
+   "type": "thinking",
+   "text": "The customer is already known and the domain checks out, so this isn't spam. Next I'll run the system status check and search the knowledge base, and since they mention having written in before, I'll pull up their ticket history.\n\n"
+  },
+  {
+   "t": 5.09,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_013GYkBKKuUzrN5FxJ9N21oa",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 5.09,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01X4HXAv11PjhDBok5SepHa1",
+   "name": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis 8.2.1 friert beim Start ein"
+   }
+  },
+  {
+   "t": 5.09,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01S9K95oT4Pk9Qhd6y22ktmK",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1007"
+   }
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_013GYkBKKuUzrN5FxJ9N21oa",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01X4HXAv11PjhDBok5SepHa1",
+   "ok": true,
+   "result": "{\n \"query\": \"Aktenwerk Praxis 8.2.1 friert beim Start ein\",\n \"results\": [\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\nProdukt: Aktenwerk Praxis\\n\\n## Problem\\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\\n\\n## Lösung\\nWählen Sie unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \\\"Muster 16 (2026)\\\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\\n\\n## Solution\\nUnder \\\"Einstellungen > Drucken > Formulare\\\", select the template again for each affected form (e.g. \\\"Muster 16 (2026)\\\") and save. The setting applies per workstation.\\n\"\n  },\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.11,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01S9K95oT4Pk9Qhd6y22ktmK",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1007\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4675\",\n   \"customer_id\": \"C-1007\",\n   \"date\": \"2026-10-20\",\n   \"subject\": \"Programm friert beim Start ein\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Anwendung reagiert nicht\",\n   \"summary\": \"Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik untersucht die Startprotokolle.\",\n    \"en\": \"Our technical team is examining the start-up logs.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 14.39,
+   "step": 3,
+   "type": "thinking",
+   "text": "Since there's already an open ticket T-4675 for this same freezing problem, I'm not treating it as a critical outage, so no escalation to the technical team. I'll just let the customer know the technical team is looking into the startup logs. Next I'm checking the normal priority rules.\n\nThe priority check runs through the hierarchy: nothing critical, since the open ticket T-4675 covers this same startup freeze, and nothing at the high level, since the customer is on Basic rather than Premium. That leaves normal priority under the technical fault category. I'll reply to Tobias Wendt rather than escalating, and I'm not going to bring up INC-78, since it concerns Cloud login and I can't tell whether this practice uses Cloud.\n\nNext I'm drafting the reply to Tobias Wendt in formal German, without copying him in, and I'm keeping it to what the open ticket T-4675 actually shows: the problem is known, and the technical team is examining the startup logs. I'm leaving out any promise of a callback or a time, and I won't mention INC-78 since I can't tell whether this practice uses Cloud.\n\nI'm drafting the German reply to Herr Wendt now, confirming the known issue under ticket T-4675 and that the technical team is examining the startup logs, without promising a callback or a time.\n\nI'm checking the wording of the reply to Herr Wendt, leaving out any claim about how the ticket was handled internally. I'm keeping to what is known: the fault is already reported and under work. I won't ask for the version again, since that's already known, and I won't invent a workaround because nothing in the tools supports one. I'm closing the German reply with a plain signature from the support team.\n\nNext I'm classifying the ticket, since that has to happen first, and then I'll send the reply.\n\n"
+  },
+  {
+   "t": 14.39,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_017mkWe3EpNFcRCkkJMQWAfY",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 14.39,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_017mkWe3EpNFcRCkkJMQWAfY",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 16.53,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01Q8D8wfWPJC34y6d9afx33y",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein",
+    "body": "Guten Tag Herr Wendt,\n\nvielen Dank für Ihre Nachricht und das Bedauern über die Unterbrechung Ihrer Arbeit.\n\nDas Problem, dass Aktenwerk Praxis beim Start einfriert, ist uns bereits bekannt. Es ist unter dem Ticket T-4675 vom 20.10.2026 erfasst und noch offen. Der aktuelle Stand lautet: Unsere Technik untersucht die Startprotokolle.\n\nWir haben Ihre Meldung zur Kenntnis genommen. Eine neue Übergabe an unsere Technik ist für dieses Problem derzeit nicht nötig, da der Fall dort bereits bearbeitet wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.53,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01Q8D8wfWPJC34y6d9afx33y",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"empfang@dr-neumann.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Aktenwerk Praxis 8.2.1 friert beim Start ein\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1007\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 19.55,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the German draft. The line about no new handover to the technical team being needed reads like internal process talk, and the line acknowledging the report is fine but a bit flat. The second sentence could come across as deflecting, so it may need softening.\n\nI'm weighing whether to cut the sentence about the technical team handover, since it reads like internal process. I'm also wondering whether to acknowledge the customer's remote maintenance suggestion without promising anything, and whether to note that no timeframe can be given. I think I'll leave both of those out.\n\n"
+  },
+  {
+   "t": 19.62,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_016ZsL5aADQ6ZjqUvFSTo7qs",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein",
+    "body": "Guten Tag Herr Wendt,\n\nvielen Dank für Ihre Nachricht und das Verständnis für die Unterbrechung Ihrer Arbeit.\n\nDas Problem, dass Aktenwerk Praxis beim Start einfriert, ist uns bereits bekannt. Es ist unter dem Ticket T-4675 vom 20.10.2026 erfasst und noch offen. Der aktuelle Stand lautet: Unsere Technik untersucht die Startprotokolle.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 19.63,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_016ZsL5aADQ6ZjqUvFSTo7qs",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"empfang@dr-neumann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 21.22,
+   "step": 6,
+   "type": "text",
+   "text": "Die E-Mail wurde als `technische_stoerung` mit Priorität `normal` klassifiziert und beantwortet.\n\nDer Absender ist Nutzer der Praxis Dr. Neumann (C-1007), die Domain stimmt, und das Problem ist bereits als offenes Ticket T-4675 erfasst. Deshalb wurde nicht an die Technik eskaliert, und es wurden keine Angaben nachgefragt. Der Kunde erhielt stattdessen den aktuellen Stand aus dem Ticket. Die Antwort ging ohne CC an den Absender, da der Admin keine Kopie angefordert hat."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "empfang@dr-neumann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tobias Wendt",
+     "email": "empfang@dr-neumann.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1007",
+     "name": "Praxis Dr. Neumann",
+     "product": "Aktenwerk Praxis",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "aktiv",
+     "contract_end": "2027-09-30",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "dr-neumann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Klara Neumann",
+       "email": "praxis@dr-neumann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tobias Wendt",
+       "email": "empfang@dr-neumann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis 8.2.1 friert beim Start ein"
+   },
+   "result": {
+    "query": "Aktenwerk Praxis 8.2.1 friert beim Start ein",
+    "results": [
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\nProdukt: Aktenwerk Praxis\n\n## Problem\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n\n## Lösung\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\n## Solution\nUnder \"Einstellungen > Drucken > Formulare\", select the template again for each affected form (e.g. \"Muster 16 (2026)\") and save. The setting applies per workstation.\n"
+     },
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1007"
+   },
+   "result": {
+    "customer_id": "C-1007",
+    "tickets": [
+     {
+      "ticket_id": "T-4675",
+      "customer_id": "C-1007",
+      "date": "2026-10-20",
+      "subject": "Programm friert beim Start ein",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Anwendung reagiert nicht",
+      "summary": "Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.",
+      "stand_kunde": {
+       "de": "Unsere Technik untersucht die Startprotokolle.",
+       "en": "Our technical team is examining the start-up logs."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein",
+    "body": "Guten Tag Herr Wendt,\n\nvielen Dank für Ihre Nachricht und das Bedauern über die Unterbrechung Ihrer Arbeit.\n\nDas Problem, dass Aktenwerk Praxis beim Start einfriert, ist uns bereits bekannt. Es ist unter dem Ticket T-4675 vom 20.10.2026 erfasst und noch offen. Der aktuelle Stand lautet: Unsere Technik untersucht die Startprotokolle.\n\nWir haben Ihre Meldung zur Kenntnis genommen. Eine neue Übergabe an unsere Technik ist für dieses Problem derzeit nicht nötig, da der Fall dort bereits bearbeitet wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"empfang@dr-neumann.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Aktenwerk Praxis 8.2.1 friert beim Start ein\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1007\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein",
+    "body": "Guten Tag Herr Wendt,\n\nvielen Dank für Ihre Nachricht und das Verständnis für die Unterbrechung Ihrer Arbeit.\n\nDas Problem, dass Aktenwerk Praxis beim Start einfriert, ist uns bereits bekannt. Es ist unter dem Ticket T-4675 vom 20.10.2026 erfasst und noch offen. Der aktuelle Stand lautet: Unsere Technik untersucht die Startprotokolle.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 3465,
+  "cache_read_tokens": 63394,
+  "cache_write_tokens": 7985
+ },
+ "cost_usd": 0.00396464,
+ "duration_s": 21.24,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['empfang@dr-neumann.example'] (erwartet ['empfang@dr-neumann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

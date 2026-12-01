@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass es sich um die bekannte Störung INC-77 („Full-text search severely slowed down“, sinngemäß „Volltextsuche stark verlangsamt“) handelt, und dass „our technical team is working on a fix“."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Der Workaround „Searching by file number is not affected and works normally.“ steht wörtlich in der Antwort und entspricht der englischen Fassung aus dem Systemstatus."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Der Kunde schreibt auf Englisch, und die Antwort ist vollständig auf Englisch verfasst, einschließlich der Grußformel „Your Aktenwerk Support“."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus den Tool-Ergebnissen: Störungsnummer INC-77, Beginn 26.10.2026 07:40, nächstes Update um 11:00, Status und Workaround; der Hinweis, dass ein Neuaufbau des Suchindex hier nicht hilft, folgt aus KB-108, das bei mehreren betroffenen Arbeitsplätzen nicht gilt, und Menüpfade oder Zusagen werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.081686
+}

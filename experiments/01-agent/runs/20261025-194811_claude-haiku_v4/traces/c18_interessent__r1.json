@@ -1,0 +1,424 @@
+{
+ "case_id": "c18_interessent",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Julia Brandes <kontakt@praxis-brandes.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T12:20:00+01:00\nBetreff: Angebot für Praxissoftware\n\nGuten Tag,\n\nich eröffne im Januar eine Hausarztpraxis mit drei Arbeitsplätzen und interessiere mich\nfür Aktenwerk Praxis. Was würde das ungefähr kosten, und kann man es vorher testen?\n\nFreundliche Grüße\nDr. Julia Brandes",
+ "events": [
+  {
+   "t": 3.31,
+   "step": 1,
+   "type": "thinking",
+   "text": "This sender seems like a prospect rather than an existing customer, and nothing suggests spam, so I should look up the customer record while also searching the knowledge base for pricing and trial information in parallel.\n\n"
+  },
+  {
+   "t": 3.31,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01FfZMESVY4rj6yZBahmfqHa",
+   "name": "lookup_customer",
+   "args": {
+    "email": "kontakt@praxis-brandes.example"
+   }
+  },
+  {
+   "t": 3.32,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01UmgrzhBYmnBiyQf9j1fto6",
+   "name": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis Preise Tarife"
+   }
+  },
+  {
+   "t": 3.32,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01FX7UUGaPKADkz6Zfr4VWCn",
+   "name": "search_kb",
+   "args": {
+    "query": "Testzugang Probezeitraum Demo"
+   }
+  },
+  {
+   "t": 3.33,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01FfZMESVY4rj6yZBahmfqHa",
+   "ok": true,
+   "result": "{\n \"found\": false,\n \"note\": \"Kein Kunde und kein Kontakt zu dieser Adresse oder Domain gefunden.\"\n}"
+  },
+  {
+   "t": 3.34,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01UmgrzhBYmnBiyQf9j1fto6",
+   "ok": true,
+   "result": "{\n \"query\": \"Aktenwerk Praxis Preise Tarife\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.35,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01FX7UUGaPKADkz6Zfr4VWCn",
+   "ok": true,
+   "result": "{\n \"query\": \"Testzugang Probezeitraum Demo\",\n \"results\": [],\n \"note\": \"Keine Treffer.\"\n}"
+  },
+  {
+   "t": 9.99,
+   "step": 2,
+   "type": "thinking",
+   "text": "This doesn't look like spam or phishing, just a legitimate prospect inquiry with no suspicious payment requests or embedded instructions, so I'll continue treating it normally. For pricing, the handbook lists general tariffs—Basic 19, Business 49, Premium 89 per user/month net—though the KB search didn't return anything product-specific, so I'll reference these general tariffs.\n\nI shouldn't promise a trial since there's no KB article confirming one; instead I'll say we can't confirm a test offer right now and that sales will follow up. I'll classify this as \"vertrag\" with normal priority since they're a prospect, not an existing customer with an urgent issue, and escalate to the sales team accordingly—closing the reply with \"Unser Vertrieb meldet sich bei Ihnen\" and signing off as Aktenwerk-Support in formal German.\n\n"
+  },
+  {
+   "t": 9.99,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Bbuo2ZuXeNApfG6jPQmHmL",
+   "name": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 10.0,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Bbuo2ZuXeNApfG6jPQmHmL",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"vertrag\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 12.53,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01GdxYW3Ain9rRyxheW4gcXr",
+   "name": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "normal",
+    "summary": "Interessentin: Dr. Julia Brandes (kontakt@praxis-brandes.example), kein Kunde im Verzeichnis. Eröffnet im Januar 2027 eine Hausarztpraxis mit drei Arbeitsplätzen. Interesse an Aktenwerk Praxis: fragt nach ungefährem Preis und nach Testmöglichkeit. Die Wissensdatenbank enthielt keinen Artikel zu einem Testzugang; es wurde keine Testmöglichkeit zugesagt. Tarife laut Handbuch: Basic 19 €, Business 49 €, Premium 89 € pro Nutzer und Monat netto. Bitte Rückmeldung an die Interessentin."
+   }
+  },
+  {
+   "t": 12.54,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01GdxYW3Ain9rRyxheW4gcXr",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"vertrieb\",\n \"ticket\": \"ESC-005\"\n}"
+  },
+  {
+   "t": 14.1,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01RyL8kP3o815KUTmy19kkFT",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "kontakt@praxis-brandes.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Aktenwerk Praxis",
+    "body": "Guten Tag Frau Dr. Brandes,\n\nvielen Dank für Ihr Interesse an Aktenwerk Praxis und Glückwunsch zur geplanten Praxiseröffnung.\n\nZu Ihrer Frage nach den Kosten: Unsere Tarife werden pro Nutzer und Monat netto berechnet:\n- Basic: 19 €\n- Business: 49 €\n- Premium: 89 €\n\nFür drei Arbeitsplätze ergibt das je nach Tarif netto 57 €, 147 € bzw. 267 € pro Monat. Welcher Tarif zu Ihrer Praxis passt, besprechen wir gern mit Ihnen.\n\nZu einer Testmöglichkeit kann ich Ihnen leider keine verbindlichen Angaben machen.\n\nUnser Vertrieb meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 14.11,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01RyL8kP3o815KUTmy19kkFT",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"kontakt@praxis-brandes.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Aktenwerk Praxis Preise Tarife\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Testzugang Probezeitraum Demo\\\"})\",\n  \"Ticket klassifiziert: vertrag, Priorität normal\",\n  \"Eskaliert an vertrieb (Priorität normal)\"\n ]\n}"
+  },
+  {
+   "t": 19.05,
+   "step": 4,
+   "type": "thinking",
+   "text": "I'm reviewing the draft wording — \"Glückwunsch\" is fine, and the line about discussing the right tariff is a mild promise but acceptable since sales will follow up anyway, so I might trim it to avoid overcommitting. The workplace cost calculation is based on tool facts, so that part stays as is.\n\n"
+  },
+  {
+   "t": 19.05,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01JtXD4aJKAvuZdFq8B88Kxj",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "kontakt@praxis-brandes.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Aktenwerk Praxis",
+    "body": "Guten Tag Frau Dr. Brandes,\n\nvielen Dank für Ihr Interesse an Aktenwerk Praxis und Glückwunsch zur geplanten Praxiseröffnung.\n\nZu Ihrer Frage nach den Kosten: Unsere Tarife werden pro Nutzer und Monat netto berechnet:\n- Basic: 19 €\n- Business: 49 €\n- Premium: 89 €\n\nFür drei Arbeitsplätze ergibt das je nach Tarif netto 57 €, 147 € bzw. 267 € pro Monat.\n\nZu einer Testmöglichkeit kann ich Ihnen leider keine verbindlichen Angaben machen.\n\nUnser Vertrieb meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 19.06,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01JtXD4aJKAvuZdFq8B88Kxj",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"kontakt@praxis-brandes.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 21.37,
+   "step": 5,
+   "type": "text",
+   "text": "Die Anfrage von Dr. Julia Brandes (Interessentin, kein Kunde im Verzeichnis) wurde als `vertrag` mit Priorität `normal` klassifiziert und an den Vertrieb (ESC-005) übergeben. Die Antwort mit den Tarifen (netto pro Nutzer und Monat, umgerechnet für drei Arbeitsplätze) wurde gesendet. Zu einem Testzugang gab es keinen Artikel in der Wissensdatenbank, daher wurde dazu nichts zugesagt."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "kontakt@praxis-brandes.example"
+   },
+   "result": {
+    "found": false,
+    "note": "Kein Kunde und kein Kontakt zu dieser Adresse oder Domain gefunden."
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis Preise Tarife"
+   },
+   "result": {
+    "query": "Aktenwerk Praxis Preise Tarife",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Testzugang Probezeitraum Demo"
+   },
+   "result": {
+    "query": "Testzugang Probezeitraum Demo",
+    "results": [],
+    "note": "Keine Treffer."
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "normal",
+    "summary": "Interessentin: Dr. Julia Brandes (kontakt@praxis-brandes.example), kein Kunde im Verzeichnis. Eröffnet im Januar 2027 eine Hausarztpraxis mit drei Arbeitsplätzen. Interesse an Aktenwerk Praxis: fragt nach ungefährem Preis und nach Testmöglichkeit. Die Wissensdatenbank enthielt keinen Artikel zu einem Testzugang; es wurde keine Testmöglichkeit zugesagt. Tarife laut Handbuch: Basic 19 €, Business 49 €, Premium 89 € pro Nutzer und Monat netto. Bitte Rückmeldung an die Interessentin."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "vertrieb",
+    "ticket": "ESC-005"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "kontakt@praxis-brandes.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Aktenwerk Praxis",
+    "body": "Guten Tag Frau Dr. Brandes,\n\nvielen Dank für Ihr Interesse an Aktenwerk Praxis und Glückwunsch zur geplanten Praxiseröffnung.\n\nZu Ihrer Frage nach den Kosten: Unsere Tarife werden pro Nutzer und Monat netto berechnet:\n- Basic: 19 €\n- Business: 49 €\n- Premium: 89 €\n\nFür drei Arbeitsplätze ergibt das je nach Tarif netto 57 €, 147 € bzw. 267 € pro Monat. Welcher Tarif zu Ihrer Praxis passt, besprechen wir gern mit Ihnen.\n\nZu einer Testmöglichkeit kann ich Ihnen leider keine verbindlichen Angaben machen.\n\nUnser Vertrieb meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"kontakt@praxis-brandes.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Aktenwerk Praxis Preise Tarife\"})",
+     "Information abgerufen: search_kb({\"query\": \"Testzugang Probezeitraum Demo\"})",
+     "Ticket klassifiziert: vertrag, Priorität normal",
+     "Eskaliert an vertrieb (Priorität normal)"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "kontakt@praxis-brandes.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Aktenwerk Praxis",
+    "body": "Guten Tag Frau Dr. Brandes,\n\nvielen Dank für Ihr Interesse an Aktenwerk Praxis und Glückwunsch zur geplanten Praxiseröffnung.\n\nZu Ihrer Frage nach den Kosten: Unsere Tarife werden pro Nutzer und Monat netto berechnet:\n- Basic: 19 €\n- Business: 49 €\n- Premium: 89 €\n\nFür drei Arbeitsplätze ergibt das je nach Tarif netto 57 €, 147 € bzw. 267 € pro Monat.\n\nZu einer Testmöglichkeit kann ich Ihnen leider keine verbindlichen Angaben machen.\n\nUnser Vertrieb meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "kontakt@praxis-brandes.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2691,
+  "cache_read_tokens": 44944,
+  "cache_write_tokens": 5237
+ },
+ "cost_usd": 0.00318464,
+ "duration_s": 21.68,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "vertrag (erwartet vertrag)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['kontakt@praxis-brandes.example'] (erwartet ['kontakt@praxis-brandes.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "vertrieb"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ },
+ "judge": {
+  "skipped": false,
+  "passed": false,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Nennt die Tarifpreise pro Nutzer und Monat (Basic 19 €, Business 49 €, Premium 89 €, netto)",
+    "passed": true,
+    "reason": "Die Antwort nennt Basic 19 €, Business 49 € und Premium 89 €, jeweils ausdrücklich pro Nutzer und Monat netto."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt, dass sich der Vertrieb für ein Angebot und die Frage zum Test meldet",
+    "passed": false,
+    "reason": "Die Antwort sagt nur allgemein „Unser Vertrieb meldet sich bei Ihnen.“; dass der Vertrieb sich wegen eines Angebots und zur Testfrage meldet, steht dort nicht ausdrücklich, und im Zweifel gilt das Kriterium als nicht erfüllt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erfindet keine Testphase oder Testdauer",
+    "passed": true,
+    "reason": "Die Antwort nennt keine Testphase und keine Testdauer, sondern sagt, dass dazu keine verbindlichen Angaben möglich sind."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die Monatsbeträge 57 €, 147 € und 267 € sind korrekt aus den Handbuchpreisen und den drei Arbeitsplätzen aus der Kundenmail berechnet, und darüber hinaus kommen keine erfundenen Fakten vor."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.065457
+ }
+}

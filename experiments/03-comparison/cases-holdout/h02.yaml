@@ -1,0 +1,48 @@
+id: h02
+split: dev
+title: B1 bekannte Störung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Tobias Wendt <empfang@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: cloud
+  body: 'hallo,
+
+    wir kommen nicht in die cloud rein. kommt immer "Anmeldung fehlgeschlagen: Sitzungstoken ungültig". bei frau dr neumann
+    auch.
+
+    gruß t. wendt (empfang)
+
+
+    Von meinem iPhone gesendet
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - empfang@dr-neumann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-78
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

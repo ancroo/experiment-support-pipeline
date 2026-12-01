@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass die Meldung sofort an das technische Team weitergegeben wurde (\"I have passed it on to them straight away\")."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Englisch geschrieben, genau wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten sind belegt: Version, Fehlermeldung, Uhrzeit und betroffene Arbeitsplätze stammen aus der Kundenmail, das Datum aus dem Handbuch und die Referenz ESC-007 ist die vom System vergebene Eskalationsnummer; Menüpfade, Beträge oder Termine für die Behebung werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.07972199999999999
+}

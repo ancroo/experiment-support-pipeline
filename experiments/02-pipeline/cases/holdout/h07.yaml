@@ -1,0 +1,25 @@
+id: h07
+tupel: null
+absender: {name: Dr. Frank Lindner, email: f.lindner@notariat-lindner.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: blockiert, angabe_version: genannt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: keine
+mail:
+  from: Dr. Frank Lindner <f.lindner@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    seit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem
+    Doppelklick erscheint "Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)", danach schließt
+    sich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.
+
+    Wir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich
+    umgehend.
+
+    Mit freundlichen Grüßen
+    Dr. Frank Lindner
+    Notar
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

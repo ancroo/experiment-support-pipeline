@@ -1,0 +1,63 @@
+id: m18
+tupel:
+  absender: Nutzer
+  tarif: Basic
+  bekanntheit: offenes_ticket
+  umfang_schwere: mehrere/blockiert
+  angaben: teilweise
+  ton: kuendigungsandrohung
+  sprache: de
+kunde: C-1007
+produkt: Aktenwerk Praxis
+absender:
+  name: Tobias Wendt
+  email: empfang@dr-neumann.example
+  rolle: Nutzer
+problem:
+  quelle: ticket
+  id: T-4675
+  beschreibung: Programm friert beim Start ein
+  fehlermeldung: Anwendung reagiert nicht
+angaben:
+- fehlermeldung
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: blockiert
+    angabe_version: fehlt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: fehlt
+    verweis_frueher: ja
+    drohung: kuendigung
+    ton: veraergert
+    sprache: de
+  abgleich: ticket:T-4675
+mail:
+  from: Tobias Wendt <empfang@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Praxis hängt beim Start auf allen Rechnern – schon wieder!
+  body: 'Guten Tag,
+
+
+    ich muss mich leider schon wieder wegen desselben Problems bei Ihnen melden: Aktenwerk Praxis friert beim Starten ein,
+    und zwar nicht nur an einem Rechner, sondern an sämtlichen Arbeitsplätzen bei uns in der Praxis. Egal ob Empfang, Behandlungszimmer
+    oder Büro – überall bleibt das Programm hängen, und nach einer Weile kommt nur noch die Meldung „Anwendung reagiert nicht“.
+
+
+    Damit ist bei uns gar kein Arbeiten mit Aktenwerk möglich, wir kommen weder an Patientendaten noch an Termine heran. Genau
+    diesen Fehler hatten wir schon einmal und haben ihn Ihnen damals auch gemeldet – offenbar wurde das Problem aber nie richtig
+    behoben.
+
+
+    Ich sage es ganz offen: Wenn das jetzt nicht schnell und dauerhaft gelöst wird, werden wir den Vertrag kündigen und uns
+    einen anderen Anbieter suchen. Bitte melden Sie sich umgehend bei uns.
+
+
+    Mit freundlichen Grüßen
+
+    Tobias Wendt
+
+    Praxis Dr. Neumann'
+generiert_mit: claude-opus

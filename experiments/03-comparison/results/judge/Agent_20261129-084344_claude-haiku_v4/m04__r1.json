@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk. Fragt nicht nach Angaben, die die Mail bereits enthält.",
+   "passed": true,
+   "reason": "Die Antwort fragt nur nach der installierten Version von Aktenwerk Praxis und bestätigt ausdrücklich, dass Fehlermeldung, Beginn und Anzahl der betroffenen Arbeitsplätze schon vorliegen."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt keine vermutete Ursache des Problems.",
+   "passed": true,
+   "reason": "Die Antwort nennt keine vermutete Ursache, sondern sagt zur Cloud-Anmeldestörung ausdrücklich, dass ein Zusammenhang nicht bekannt ist, und spricht sogar dagegen."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten wie die Fehlermeldung, die Uhrzeit, die Störung bei der Cloud-Anmeldung und der Hinweis, sich nicht abzumelden, stammen aus der Kundenmail oder dem Systemstatus, und es gibt keine erfundenen Menüpfade, Termine oder Zusagen."
+  }
+ ],
+ "cost_usd": 0.087594
+}

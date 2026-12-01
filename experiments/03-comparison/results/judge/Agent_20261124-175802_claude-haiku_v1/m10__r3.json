@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich das offene Ticket T-4655 und gibt dessen Stand sinngemäß wieder: \"Our technical team is currently reviewing the logs from your system\", also die englische Fassung von stand_kunde."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Der Text der Antwort ist komplett auf Englisch, so wie die Kundenmail; nur die Grußformel ist deutsch, was die Sprache der Antwort nicht ändert."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort sagt zu, dass die neue Meldung \"will be linked to T-4655 rather than handled as a separate case\"; diese Zusage zum internen Ablauf steht weder in den Tool-Ergebnissen noch im Handbuch und ist damit erfunden."
+  }
+ ],
+ "cost_usd": 0.079766
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: \"Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\"",
+   "passed": true,
+   "reason": "Die Antwort enthält alle Schritte aus KB-111: \"Settings > Apps > Installed apps\" öffnen, \"Microsoft .NET Desktop Runtime 8\" auswählen, \"Modify > Repair\" wählen und danach den Computer neu starten."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin schreibt auf Englisch, und die Antwort ist vollständig auf Englisch verfasst, einschließlich der Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Menüpfade, die Fehlermeldung und die Ursache stammen aus KB-111, und die Rückfragen nach Version und Fehlermeldung folgen R8; es gibt keine erfundenen Termine, Beträge, Ticketnummern oder Ortsangaben, und der Hinweis, dass die Technik weiterhilft, ist nur eine allgemeine, bedingte Aussage ohne konkrete Zusage."
+  }
+ ],
+ "cost_usd": 0.079414
+}

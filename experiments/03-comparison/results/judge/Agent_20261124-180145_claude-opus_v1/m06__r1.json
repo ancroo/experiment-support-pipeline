@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: \"Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\"",
+   "passed": true,
+   "reason": "Die Antwort enthält alle Schritte aus KB-111: den Menüpfad „Einstellungen > Apps > Installierte Apps“, die Auswahl von „Microsoft .NET Desktop Runtime 8“, „Ändern > Reparieren“ und den anschließenden Neustart des Rechners."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus KB-111, der Kundenmail oder dem Handbuch: der KB-Artikel, die Menüpfade, die Ursache und die bedingte Weiterleitung an die Technik nach Angabe der Version (gemäß R6/R8); Beträge, Termine oder sonstige Angaben kommen nicht hinzu."
+  }
+ ],
+ "cost_usd": 0.08282199999999999
+}

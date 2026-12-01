@@ -1,0 +1,17 @@
+# Notes, early drafts, sources: never public
+drafts/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets / local config
+.env
+.env.*
+
+# Editor / tools (also ignored globally, kept here for anyone cloning)
+.vscode/
+.idea/
+.claude/
+CLAUDE.md

@@ -1,0 +1,55 @@
+id: m01
+split: dev
+title: B3 KB-Lösung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Sandra Vogt <s.vogt@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei won't start on my computer since last night's Windows update
+  body: 'Hello Aktenwerk support team,
+
+
+    A Windows update was installed on my computer yesterday evening, and since then Aktenwerk Kanzlei won''t start on it.
+    When I try to open the program, it just doesn''t come up. That means I can''t do any work in Aktenwerk at the moment.
+    Only my computer has this problem. My colleagues in the office can use Aktenwerk on their computers as usual. I''ve already
+    restarted my computer once, but nothing changed. Could you please tell me how to get Aktenwerk running again on my computer,
+    or could someone connect remotely and take a look?
+
+
+    Thank you very much in advance!
+
+
+    Kind regards,
+
+    Sandra Vogt
+
+    Notariat Lindner'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - s.vogt@notariat-lindner.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: "Öffnen Sie in Windows "Einstellungen > Apps > Installierte
+    Apps", wählen Sie "Microsoft .NET Desktop Runtime 8" und dort "Ändern > Reparieren". Starten Sie den Rechner danach neu."'
+pipeline_expected:
+  handoff: []
+  match: kb:KB-111
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B3 KB-Lösung

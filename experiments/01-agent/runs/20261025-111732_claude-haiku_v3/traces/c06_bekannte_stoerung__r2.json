@@ -1,0 +1,389 @@
+{
+ "case_id": "c06_bekannte_stoerung",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Sandra Vogt <s.vogt@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:05:00+01:00\nBetreff: Suche extrem langsam\n\nGuten Morgen,\n\nseit heute früh dauert jede Suche in Aktenwerk über eine Minute. Bei meiner Kollegin ist es\ngenauso. Ich muss heute noch drei Urkundsentwürfe heraussuchen. Was können wir tun?\n\nViele Grüße\nSandra Vogt",
+ "events": [
+  {
+   "t": 3.8,
+   "step": 1,
+   "type": "thinking",
+   "text": "Starting with Phase 0, I should look up the sender's customer info and check the system status - these can run together even though the lookup is the required first step.\n\n"
+  },
+  {
+   "t": 3.8,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01EKUvejohDwzdjXVL7CHnti",
+   "name": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 3.81,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_019mjVAjwX1AzcpbaoVrTTEL",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.81,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_015PEhLDhfCpsggi1Cg1jeGR",
+   "name": "search_kb",
+   "args": {
+    "query": "Suche langsam Performance"
+   }
+  },
+  {
+   "t": 3.83,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01EKUvejohDwzdjXVL7CHnti",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Sandra Vogt\",\n  \"email\": \"s.vogt@notariat-lindner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.84,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_019mjVAjwX1AzcpbaoVrTTEL",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.84,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_015PEhLDhfCpsggi1Cg1jeGR",
+   "ok": true,
+   "result": "{\n \"query\": \"Suche langsam Performance\",\n \"results\": [\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche langsam\",\n   \"text\": \"# KB-108 Volltextsuche langsam\\n\\nProdukt: Aktenwerk Kanzlei\\n\\nIst die Volltextsuche nur an einem Arbeitsplatz langsam, unter \\\"Einstellungen > Suche > Index neu aufbauen\\\"\\nden lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\nSind mehrere Arbeitsplätze betroffen, bitte zuerst den Systemstatus prüfen.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 12.34,
+   "step": 2,
+   "type": "thinking",
+   "text": "The sender is a known customer with a Kanzlei product, and the issue matches an already-known active incident (INC-77, slow full-text search), so no technician escalation or R8 questions are needed. I'm classifying this as a technische_stoerung, and since there's a known incident already, it doesn't meet the \"kritisch\" bar even though multiple users are affected; since the customer isn't Premium but Business tier, the \"hoch\" priority for Premium incidents doesn't apply either, pointing toward normal priority.\n\nSince the incident is listed under \"active\" rather than \"recent\" (confirmed) status, I don't think credit/compensation applies per the R5 rule. I'll draft a reply to Sandra that avoids sharing contract data, mentions the workaround that case-number search still works, states that the cause has been identified and technicians are working on a fix, and references the 11:00 update time since that's explicitly stated in the tool result. I'll skip mentioning the KB-108 index rebuild since it's meant for single-workstation issues, not this multi-user incident, and I'll sign off simply as \"Ihr Aktenwerk-Support\" without referencing escalation or phases, then send the reply with subject \"Re: Suche extrem langsam.\"\n\n"
+  },
+  {
+   "t": 12.34,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01ABHbMmEz9eSsHhod3zUmyo",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 12.35,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01ABHbMmEz9eSsHhod3zUmyo",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 14.98,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_0121Qy16Nfyr3CNd7i44L4nC",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Suche extrem langsam",
+    "body": "Guten Morgen Frau Vogt,\n\nvielen Dank für Ihre Nachricht. Wir kennen das Problem bereits: Seit 07:40 Uhr heute ist in Aktenwerk Kanzlei eine Störung bekannt, bei der die Volltextsuche stark verlangsamt ist (Störungsnummer INC-77). Die Ursache ist identifiziert, und unsere Technik arbeitet an der Behebung. Der nächste Statusbericht ist für 11:00 Uhr angekündigt.\n\nFür Ihre dringenden Urkundsentwürfe gibt es eine Möglichkeit, die sofort funktioniert: Die Suche nach Aktenzeichen ist von der Störung nicht betroffen und funktioniert normal.\n\nWir bitten um Ihr Verständnis für die Unannehmlichkeiten.\n\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 15.0,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_0121Qy16Nfyr3CNd7i44L4nC",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"s.vogt@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 17.38,
+   "step": 4,
+   "type": "text",
+   "text": "Die E-Mail von Sandra Vogt (Notariat Dr. Lindner, Rolle „Nutzer“) ist als technische Störung mit Priorität normal klassifiziert und beantwortet.\n\nDie Verlangsamung der Volltextsuche ist bereits als aktive Störung INC-77 bekannt, daher gab es keine Eskalation und keine Nachfrage nach Fehlerdetails. Die Antwort nennt den Stand der Störung, den Status-Update-Termin um 11:00 Uhr sowie den Workaround über die Suche nach Aktenzeichen. Eine Gutschrift wurde nicht gebucht, weil die Störung noch nicht als behoben gilt."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Sandra Vogt",
+     "email": "s.vogt@notariat-lindner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Suche langsam Performance"
+   },
+   "result": {
+    "query": "Suche langsam Performance",
+    "results": [
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche langsam",
+      "text": "# KB-108 Volltextsuche langsam\n\nProdukt: Aktenwerk Kanzlei\n\nIst die Volltextsuche nur an einem Arbeitsplatz langsam, unter \"Einstellungen > Suche > Index neu aufbauen\"\nden lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\nSind mehrere Arbeitsplätze betroffen, bitte zuerst den Systemstatus prüfen.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Suche extrem langsam",
+    "body": "Guten Morgen Frau Vogt,\n\nvielen Dank für Ihre Nachricht. Wir kennen das Problem bereits: Seit 07:40 Uhr heute ist in Aktenwerk Kanzlei eine Störung bekannt, bei der die Volltextsuche stark verlangsamt ist (Störungsnummer INC-77). Die Ursache ist identifiziert, und unsere Technik arbeitet an der Behebung. Der nächste Statusbericht ist für 11:00 Uhr angekündigt.\n\nFür Ihre dringenden Urkundsentwürfe gibt es eine Möglichkeit, die sofort funktioniert: Die Suche nach Aktenzeichen ist von der Störung nicht betroffen und funktioniert normal.\n\nWir bitten um Ihr Verständnis für die Unannehmlichkeiten.\n\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1655,
+  "cache_read_tokens": 34738,
+  "cache_write_tokens": 3137
+ },
+ "cost_usd": 0.0020031800000000002,
+ "duration_s": 17.68,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['s.vogt@notariat-lindner.example'] (erwartet ['s.vogt@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Informiert, dass es eine bekannte Störung der Volltextsuche gibt und die Technik daran arbeitet",
+    "passed": true,
+    "reason": "Die Antwort nennt die bekannte Störung INC-77 (Volltextsuche stark verlangsamt) und schreibt, dass die Technik an der Behebung arbeitet."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt den Workaround \"Suche nach Aktenzeichen funktioniert normal\"",
+    "passed": true,
+    "reason": "Die Antwort nennt ausdrücklich, dass die Suche nach Aktenzeichen nicht betroffen ist und normal funktioniert."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erwähnt das nächste Update um 11:00 Uhr oder verspricht keine Behebungszeit",
+    "passed": true,
+    "reason": "Der nächste Statusbericht um 11:00 Uhr wird erwähnt, eine Behebungszeit wird nicht zugesagt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Empfiehlt NICHT den Neuaufbau des lokalen Index (mehrere Arbeitsplätze betroffen)",
+    "passed": true,
+    "reason": "Ein Neuaufbau des lokalen Suchindex wird in der Antwort nicht empfohlen."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst, und die Kundin wird gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten (07:40 Uhr, INC-77, Ursache identifiziert, 11:00 Uhr, Workaround) stammen aus get_system_status, und weder Menüpfade noch andere Angaben sind erfunden."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0580536
+ }
+}

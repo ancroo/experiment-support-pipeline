@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass die deutliche Verlangsamung der Volltextsuche bekannt ist (INC-77), die Ursache gefunden wurde und die Technik an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Der Workaround steht inhaltlich korrekt in der Antwort, auf Englisch wie die Kundenmail: \"searching by file number is not affected and works normally\"."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort ist auf Englisch geschrieben, in derselben Sprache wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen: Incident-Nummer, Beginn 07:40 CET, nächstes Update 11:00 CET, Workaround und der Hinweis auf den Neuaufbau des lokalen Suchindex aus KB-108; Menüpfade, Beträge oder Fristen für die Behebung werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.080314
+}

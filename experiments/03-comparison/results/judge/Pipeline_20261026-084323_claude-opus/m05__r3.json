@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt 'We are aware of this problem: Volltextsuche stark verlangsamt … our technical team is working on a fix' und teilt damit mit, dass die Störung bekannt ist und die Technik daran arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Der Workaround steht sinngemäß auf Englisch in der Antwort: 'Searching by file number is not affected and works normally.'"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist bis auf den zitierten Störungstitel vollständig auf Englisch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die genannten Uhrzeiten 07:40 und 11:00 stammen aus dem Systemstatus (since, next_update), und weitere erfundene Fakten, Menüpfade oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.08512600000000001
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4661 und gibt dessen Stand wieder: \"Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich Ticket T-4661 und gibt den Stand wörtlich wieder: \"Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Ticketnummer, Eröffnungsdatum 12.10.2026, Betreff und Stand stammen alle aus den Tool-Ergebnissen, es gibt keinen Behebungstermin, keine Menüpfade und keine Beträge, und der allgemeine Hinweis, sich bei Neuigkeiten zu melden, ist keine konkrete erfundene Zusage."
+  }
+ ],
+ "cost_usd": 0.08192999999999999
+}

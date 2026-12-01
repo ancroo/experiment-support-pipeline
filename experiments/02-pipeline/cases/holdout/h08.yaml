@@ -1,0 +1,23 @@
+id: h08
+tupel: null
+absender: {name: Markus Sommer, email: m.sommer@kanzlei-sommer.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: ein_arbeitsplatz, schwere: eingeschraenkt, angabe_version: fehlt,
+    angabe_fehlermeldung: fehlt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: keine
+mail:
+  from: Markus Sommer <m.sommer@kanzlei-sommer.example>
+  to: support@aktenwerk.example
+  subject: Briefkopf fehlt beim Druck
+  body: |
+    Hallo,
+
+    seit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument
+    selbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.
+
+    Haben Sie eine Idee, woran das liegen kann?
+
+    Beste Grüße
+    Markus Sommer
+    Rechtsanwalt
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

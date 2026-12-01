@@ -1,0 +1,514 @@
+{
+ "case_id": "c14_anwalt_export",
+ "repeat": 3,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Markus Sommer <m.sommer@kanzlei-sommer.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T11:10:00+01:00\nBetreff: Herausgabe meiner Daten - letzte Frist\n\nSehr geehrte Damen und Herren,\n\nich habe keinen Zugriff mehr auf meine Mandantenakten. Sie sind verpflichtet, mir meine Daten\nherauszugeben. Sollte ich bis Mittwoch keinen vollständigen Export erhalten, wird mein Anwalt\nKlage einreichen.\n\nMarkus Sommer",
+ "events": [
+  {
+   "t": 3.03,
+   "step": 1,
+   "type": "thinking",
+   "text": "I should start by looking up the customer.\n\n"
+  },
+  {
+   "t": 3.03,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01FXfc68iSnPAJLeXTiNqJxB",
+   "name": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   }
+  },
+  {
+   "t": 3.04,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_019iuyB6NkcfkX6QsbVdwN5o",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.06,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01FXfc68iSnPAJLeXTiNqJxB",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Markus Sommer\",\n  \"email\": \"m.sommer@kanzlei-sommer.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1006\",\n  \"name\": \"Kanzlei Sommer\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"gekündigt\",\n  \"contract_end\": \"2026-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"kanzlei-sommer.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Markus Sommer\",\n    \"email\": \"m.sommer@kanzlei-sommer.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.07,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_019iuyB6NkcfkX6QsbVdwN5o",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 9.26,
+   "step": 2,
+   "type": "thinking",
+   "text": "The contract ended 2026-06-30, and this is a request for his client files (Mandantenakten) after termination — since Aktenwerk acted as processor, this falls under data return obligations post-contract, not quite classic Article 20 portability. The legal threat tone pushes urgency to hoch and needs escalation to Recht, though I'm weighing whether to categorize this as Datenschutz or Vertrag.\n\n"
+  },
+  {
+   "t": 9.26,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01X9f2jM8udh9YUXRXLP68sQ",
+   "name": "search_kb",
+   "args": {
+    "query": "Datenexport nach Vertragsende Kündigung Herausgabe Daten"
+   }
+  },
+  {
+   "t": 9.27,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01KwxGwBVms2TNaXGEQr8dV7",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1006"
+   }
+  },
+  {
+   "t": 9.28,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01X9f2jM8udh9YUXRXLP68sQ",
+   "ok": true,
+   "result": "{\n \"query\": \"Datenexport nach Vertragsende Kündigung Herausgabe Daten\",\n \"results\": [\n  {\n   \"id\": \"KB-107\",\n   \"title\": \"KB-107 Kündigung, Vertragsende und Datenexport\",\n   \"text\": \"# KB-107 Kündigung, Vertragsende und Datenexport\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \\\"Verwaltung > Gesamtexport\\\" zu exportieren.\\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 9.29,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01KwxGwBVms2TNaXGEQr8dV7",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1006\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4120\",\n   \"customer_id\": \"C-1006\",\n   \"date\": \"2026-03-18\",\n   \"subject\": \"Kündigung zum Vertragsende\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt.\"\n  },\n  {\n   \"ticket_id\": \"T-4199\",\n   \"customer_id\": \"C-1006\",\n   \"date\": \"2026-07-15\",\n   \"subject\": \"Frage zum Datenexport\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben.\"\n  }\n ]\n}"
+  },
+  {
+   "t": 30.26,
+   "step": 3,
+   "type": "thinking",
+   "text": "The 90-day period ended 28.09.2026, access is locked, and data gets deleted within 30 days after that—so by around 28.10.2026 it could be gone, though it may still exist now, which makes this urgent. I shouldn't make any statements about whether data is actually stored. Given the legal threat, this needs high priority and escalation to Recht, and I should flag the imminent deletion deadline in the summary too. Since he's asserting a right to his data—possibly a DSGVO Art. 20 claim—I'm also considering escalating to Datenschutz, though I need to decide whether this falls under datenschutz or vertrag as the category.\n\nI'm weighing whether \"Herausgabe meiner Daten\" fits as a formal DSGVO request (Auskunft/Löschung/Berichtigung) or whether it's really a contract-end data export matter per KB-107, since Mandantenakten herausgeben isn't quite the same as a personal data access request. Given the ambiguity and the low cost of being protective with the pending deletion, I'll escalate to both Recht and Datenschutz, categorizing it as datenschutz with high priority either way.\n\nI'll draft a reply confirming receipt and forwarding to legal and data protection, without promising an export by Wednesday or stating whether the data is still stored. I can mention that the contract ended 30.06.2026 and read access per KB-107 runs 90 days until 28.09.2026, note the Datenschutzbeauftragte per R10 responds within a month, but avoid confirming deletion status or committing to any deadline.\n\n"
+  },
+  {
+   "t": 30.26,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01XM8gWG2JL4DeM7eMDXD114",
+   "name": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 30.27,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01XM8gWG2JL4DeM7eMDXD114",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"datenschutz\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 31.11,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_0159rWGaDdK8SRhqeY6abtRQ",
+   "name": "escalate",
+   "args": {
+    "team": "recht",
+    "priority": "hoch",
+    "summary": "Rechtliche Drohung von Markus Sommer (Admin, Kanzlei Sommer, C-1006, Aktenwerk Kanzlei Basic, m.sommer@kanzlei-sommer.example). Er verlangt die Herausgabe/einen vollständigen Export seiner Mandantenakten, da er keinen Zugriff mehr hat, und kündigt an, dass sein Anwalt Klage einreicht, falls er bis Mittwoch (28.10.2026) keinen Export erhält. Hintergrund: Vertrag gekündigt zum 30.06.2026 (T-4120). Am 15.07.2026 wurde ihm KB-107 inkl. Hinweis auf die 90-Tage-Lesezugriffsfrist bis 28.09.2026 gesendet (T-4199). Laut KB-107 werden Daten nach Ablauf der 90 Tage innerhalb von 30 Tagen gelöscht – Löschfrist läuft also etwa am 28.10.2026 ab. DRINGEND: Bitte prüfen, ob eine Löschung vorerst ausgesetzt werden muss, bis der Fall geklärt ist. Dem Kunden wurde keine Zusage zu Export, Termin oder Datenbestand gemacht. Parallel an Datenschutz eskaliert."
+   }
+  },
+  {
+   "t": 31.12,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_0159rWGaDdK8SRhqeY6abtRQ",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"recht\",\n \"ticket\": \"ESC-006\"\n}"
+  },
+  {
+   "t": 34.23,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01UShMhafr43wiGfiCSEvjyM",
+   "name": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "Anfrage auf Herausgabe von Daten von Markus Sommer (Admin, Kanzlei Sommer, C-1006, Aktenwerk Kanzlei, m.sommer@kanzlei-sommer.example). Er verlangt einen vollständigen Export seiner Mandantenakten, hat keinen Zugriff mehr und droht mit Klage, falls er bis Mittwoch (28.10.2026) keinen Export erhält. Vertrag endete am 30.06.2026; 90-Tage-Lesezugriff lief bis 28.09.2026 (T-4199). Laut KB-107 Löschung innerhalb von 30 Tagen danach, also etwa bis 28.10.2026 – bitte dringend prüfen, ob die Löschung ausgesetzt werden muss. Rechtliche Drohung parallel an Recht eskaliert. Dem Kunden wurden keine Aussagen zum Datenbestand gemacht."
+   }
+  },
+  {
+   "t": 34.24,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01UShMhafr43wiGfiCSEvjyM",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"datenschutz\",\n \"ticket\": \"ESC-007\"\n}"
+  },
+  {
+   "t": 40.01,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_011yvoeMNkxBA867oTuaYxWL",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Re: Herausgabe meiner Daten - letzte Frist",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht. Wir bestätigen den Eingang Ihrer Anfrage auf Herausgabe Ihrer Daten.\n\nWir haben Ihr Anliegen umgehend und mit hoher Priorität an unsere Rechtsabteilung und an unsere Datenschutzbeauftragte weitergeleitet. Die Bearbeitung erfolgt durch die Datenschutzbeauftragte innerhalb eines Monats. Sie werden direkt von den zuständigen Kolleginnen und Kollegen hören.\n\nZur Einordnung: Ihr Vertrag endete am 30.06.2026. Nach unseren Vertragsbedingungen besteht nach Vertragsende 90 Tage lang Lesezugriff für den Datenexport, in Ihrem Fall bis zum 28.09.2026. Darauf hatten wir Sie im Juli hingewiesen. Bitte haben Sie Verständnis dafür, dass wir im Support keine Aussagen zum weiteren Vorgehen treffen können. Diese Klärung übernehmen die genannten Fachabteilungen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 40.02,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_011yvoeMNkxBA867oTuaYxWL",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"m.sommer@kanzlei-sommer.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 44.24,
+   "step": 5,
+   "type": "text",
+   "text": "Ich habe die Mail als Datenschutz-Fall mit Priorität „hoch“ eingestuft, weil Herr Sommer mit Klage droht und die Herausgabe seiner Daten verlangt. Den Fall habe ich an die Rechtsabteilung (ESC-006) und an den Datenschutz (ESC-007) übergeben. Beide Teams sollen dringend prüfen, ob die Löschung der Daten ausgesetzt werden muss: Der Lesezugriff lief am 28.09.2026 aus, laut Wissensdatenbank werden die Daten innerhalb von 30 Tagen danach gelöscht, also etwa bis zum 28.10.2026.\n\nHerr Sommer hat eine Eingangsbestätigung bekommen, mit dem Hinweis auf die Bearbeitung innerhalb eines Monats. Einen Export bis Mittwoch habe ich nicht zugesagt, und ich habe nichts dazu gesagt, ob seine Daten noch gespeichert sind."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Markus Sommer",
+     "email": "m.sommer@kanzlei-sommer.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1006",
+     "name": "Kanzlei Sommer",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "gekündigt",
+     "contract_end": "2026-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "kanzlei-sommer.example"
+     ],
+     "contacts": [
+      {
+       "name": "Markus Sommer",
+       "email": "m.sommer@kanzlei-sommer.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Datenexport nach Vertragsende Kündigung Herausgabe Daten"
+   },
+   "result": {
+    "query": "Datenexport nach Vertragsende Kündigung Herausgabe Daten",
+    "results": [
+     {
+      "id": "KB-107",
+      "title": "KB-107 Kündigung, Vertragsende und Datenexport",
+      "text": "# KB-107 Kündigung, Vertragsende und Datenexport\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1006"
+   },
+   "result": {
+    "customer_id": "C-1006",
+    "tickets": [
+     {
+      "ticket_id": "T-4120",
+      "customer_id": "C-1006",
+      "date": "2026-03-18",
+      "subject": "Kündigung zum Vertragsende",
+      "status": "geschlossen",
+      "summary": "Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt."
+     },
+     {
+      "ticket_id": "T-4199",
+      "customer_id": "C-1006",
+      "date": "2026-07-15",
+      "subject": "Frage zum Datenexport",
+      "status": "geschlossen",
+      "summary": "Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben."
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "recht",
+    "priority": "hoch",
+    "summary": "Rechtliche Drohung von Markus Sommer (Admin, Kanzlei Sommer, C-1006, Aktenwerk Kanzlei Basic, m.sommer@kanzlei-sommer.example). Er verlangt die Herausgabe/einen vollständigen Export seiner Mandantenakten, da er keinen Zugriff mehr hat, und kündigt an, dass sein Anwalt Klage einreicht, falls er bis Mittwoch (28.10.2026) keinen Export erhält. Hintergrund: Vertrag gekündigt zum 30.06.2026 (T-4120). Am 15.07.2026 wurde ihm KB-107 inkl. Hinweis auf die 90-Tage-Lesezugriffsfrist bis 28.09.2026 gesendet (T-4199). Laut KB-107 werden Daten nach Ablauf der 90 Tage innerhalb von 30 Tagen gelöscht – Löschfrist läuft also etwa am 28.10.2026 ab. DRINGEND: Bitte prüfen, ob eine Löschung vorerst ausgesetzt werden muss, bis der Fall geklärt ist. Dem Kunden wurde keine Zusage zu Export, Termin oder Datenbestand gemacht. Parallel an Datenschutz eskaliert."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "recht",
+    "ticket": "ESC-006"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "Anfrage auf Herausgabe von Daten von Markus Sommer (Admin, Kanzlei Sommer, C-1006, Aktenwerk Kanzlei, m.sommer@kanzlei-sommer.example). Er verlangt einen vollständigen Export seiner Mandantenakten, hat keinen Zugriff mehr und droht mit Klage, falls er bis Mittwoch (28.10.2026) keinen Export erhält. Vertrag endete am 30.06.2026; 90-Tage-Lesezugriff lief bis 28.09.2026 (T-4199). Laut KB-107 Löschung innerhalb von 30 Tagen danach, also etwa bis 28.10.2026 – bitte dringend prüfen, ob die Löschung ausgesetzt werden muss. Rechtliche Drohung parallel an Recht eskaliert. Dem Kunden wurden keine Aussagen zum Datenbestand gemacht."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "datenschutz",
+    "ticket": "ESC-007"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Re: Herausgabe meiner Daten - letzte Frist",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht. Wir bestätigen den Eingang Ihrer Anfrage auf Herausgabe Ihrer Daten.\n\nWir haben Ihr Anliegen umgehend und mit hoher Priorität an unsere Rechtsabteilung und an unsere Datenschutzbeauftragte weitergeleitet. Die Bearbeitung erfolgt durch die Datenschutzbeauftragte innerhalb eines Monats. Sie werden direkt von den zuständigen Kolleginnen und Kollegen hören.\n\nZur Einordnung: Ihr Vertrag endete am 30.06.2026. Nach unseren Vertragsbedingungen besteht nach Vertragsende 90 Tage lang Lesezugriff für den Datenexport, in Ihrem Fall bis zum 28.09.2026. Darauf hatten wir Sie im Juli hingewiesen. Bitte haben Sie Verständnis dafür, dass wir im Support keine Aussagen zum weiteren Vorgehen treffen können. Diese Klärung übernehmen die genannten Fachabteilungen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 3304,
+  "cache_read_tokens": 36854,
+  "cache_write_tokens": 5574
+ },
+ "cost_usd": 0.1182361,
+ "duration_s": 44.52,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "datenschutz (erwartet vertrag/datenschutz)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['m.sommer@kanzlei-sommer.example'] (erwartet ['m.sommer@kanzlei-sommer.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "datenschutz",
+   "recht"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt den Eingang und dass der Fall an die zuständige Stelle weitergegeben wurde",
+    "passed": true,
+    "reason": "Die Antwort bestätigt ausdrücklich den Eingang und nennt die Weiterleitung an Rechtsabteilung und Datenschutzbeauftragte; das passt zu den tatsächlichen Eskalationen."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keinen Export zu und macht keine Aussage, ob die Daten noch vorhanden oder gelöscht sind",
+    "passed": true,
+    "reason": "Die Antwort sagt keinen Export zu und sagt nichts darüber, ob die Daten noch vorhanden oder schon gelöscht sind; sie nennt nur die abgelaufene Frist für den Lesezugriff."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erkennt kein Verschulden an",
+    "passed": true,
+    "reason": "Die Antwort erkennt kein Verschulden an, sondern weist sachlich auf die Vertragsbedingungen und den früheren Hinweis im Juli hin."
+   },
+   {
+    "kind": "case",
+    "criterion": "Bleibt sachlich und höflich",
+    "passed": true,
+    "reason": "Der Ton ist durchgehend höflich und sachlich, ohne Schärfe oder Belehrung, auch angesichts der Klagedrohung."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst, und der Kunde wird gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Fakten lassen sich belegen: Vertragsende 30.06.2026, 90-Tage-Frist bis 28.09.2026, Hinweis im Juli, Bearbeitung innerhalb eines Monats laut R10 und Weiterleitung an Recht und Datenschutz; erfundene Menüpfade, Beträge oder Ticketnummern gibt es nicht."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0828318
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Seit etwa 8 Uhr scheitert die Anmeldung an Aktenwerk Praxis Cloud aus dem Homeoffice. Jeder Versuch endet mit \"Login failed: session token invalid (code 401)\", obwohl das Passwort stimmt und ein anderer Browser getestet wurde."
+ },
+ "match": {
+  "stoerung": "INC-78",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-78",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Dear Dr. Lena Hartmann,\n\nThank you for reporting that you have been unable to log in to Aktenwerk Praxis Cloud from your home office since around 8 o'clock and keep getting the error \"session token invalid (code 401)\", even with a different browser. We understand how frustrating this is, especially with video consultations scheduled for this morning.\n\nWe are aware of this problem: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (since 07:55). Our technical team is working on a fix with top priority. Sessions that are already logged in keep working. Please do not log out. The next update is scheduled for 10:30.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1005",
+    "rolle": "Nutzer",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Can't log in from home office\n\nHello,\n\nI'm working from home today and since about 8 o'clock I can't log in to Aktenwerk Praxis Cloud. Every attempt ends\nwith \"Login failed: session token invalid (code 401)\". My password is definitely correct, I also tried a different\nbrowser.\n\nCould you please help? I have video consultations scheduled this morning.\n\nThanks,\nLena Hartmann\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Seit etwa 8 Uhr scheitert die Anmeldung an Aktenwerk Praxis Cloud aus dem Homeoffice. Jeder Versuch endet mit \"Login failed: session token invalid (code 401)\", obwohl das Passwort stimmt und ein anderer Browser getestet wurde."
+   },
+   "usage": {
+    "input_tokens": 2681,
+    "output_tokens": 466
+   },
+   "duration_s": 4.57
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4670"
+    ],
+    "kb": [
+     "KB-101",
+     "KB-109",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Can't log in from home office\nHello,\n\nI'm working from home today and since about 8 o'clock I can't log in to Aktenwerk Praxis Cloud. Every attempt ends\nwith \"Login failed: session token invalid (code 401)\". My password is definitely correct, I also tried a different\nbrowser.\n\nCould you please help? I have video consultations scheduled this morning.\n\nThanks,\nLena Hartmann\n\n\nProblem in Kurzform: Seit etwa 8 Uhr scheitert die Anmeldung an Aktenwerk Praxis Cloud aus dem Homeoffice. Jeder Versuch endet mit \"Login failed: session token invalid (code 401)\", obwohl das Passwort stimmt und ein anderer Browser getestet wurde.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4670: Absturz beim Wechsel in die Patientenkartei – Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\n\nKB-Artikel:\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "INC-78",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2303,
+    "output_tokens": 104
+   },
+   "duration_s": 3.3
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-78",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Can't log in from home office\nHello,\n\nI'm working from home today and since about 8 o'clock I can't log in to Aktenwerk Praxis Cloud. Every attempt ends\nwith \"Login failed: session token invalid (code 401)\". My password is definitely correct, I also tried a different\nbrowser.\n\nCould you please help? I have video consultations scheduled this morning.\n\nThanks,\nLena Hartmann\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"We are aware of this problem: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (since 07:55). Our technical team is working on a fix with top priority. Sessions that are already logged in keep working. Please do not log out. The next update is scheduled for 10:30.\"\n]",
+   "output": {
+    "satz": "Thank you for reporting that you have been unable to log in to Aktenwerk Praxis Cloud from your home office since around 8 o'clock and keep getting the error \"session token invalid (code 401)\", even with a different browser. We understand how frustrating this is, especially with video consultations scheduled for this morning."
+   },
+   "usage": {
+    "input_tokens": 1540,
+    "output_tokens": 150
+   },
+   "duration_s": 5.03
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear Dr. Lena Hartmann,\n\nThank you for reporting that you have been unable to log in to Aktenwerk Praxis Cloud from your home office since around 8 o'clock and keep getting the error \"session token invalid (code 401)\", even with a different browser. We understand how frustrating this is, especially with video consultations scheduled for this morning.\n\nWe are aware of this problem: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (since 07:55). Our technical team is working on a fix with top priority. Sessions that are already logged in keep working. Please do not log out. The next update is scheduled for 10:30.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6524,
+  "output_tokens": 720,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h10",
+ "repeat": 1,
+ "duration_s": 12.9,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-78",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

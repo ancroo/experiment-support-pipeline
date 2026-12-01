@@ -1,0 +1,112 @@
+{
+ "features": {
+  "familie": "anderes",
+  "weitere_anliegen": "nein",
+  "umfang": "unklar",
+  "schwere": "unklar",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Die Rechnung für Oktober ist spürbar höher als in den vergangenen Monaten, obwohl die Kanzlei am Vertrag nichts geändert hat. Die Kundin möchte wissen, wie der höhere Betrag zustande kommt."
+ },
+ "match": null,
+ "decision": {
+  "handoff": [
+   "H1 keine Störung"
+  ],
+  "match": null,
+  "prioritaet": null,
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": null
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Frage zur Oktober-Rechnung\n\nGuten Tag,\n\nich habe gerade unsere Rechnung für Oktober durchgesehen und mich etwas gewundert, weil der Betrag spürbar höher ist als in den vergangenen Monaten. Soweit ich weiß, haben wir bei uns in der Kanzlei nichts an unserem Vertrag geändert, deshalb kann ich mir den Unterschied gerade nicht erklären. Mit der Software selbst läuft alles wie gewohnt, es geht mir wirklich nur um die Abrechnung. Könnten Sie mir bitte kurz sagen, wie der höhere Betrag zustande kommt? Dann kann ich das auch intern gleich richtig zuordnen.\n\nVielen Dank vorab und freundliche Grüße\nPetra Hoffmann",
+   "output": {
+    "familie": "anderes",
+    "weitere_anliegen": "nein",
+    "umfang": "unklar",
+    "schwere": "unklar",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Die Rechnung für Oktober ist spürbar höher als in den vergangenen Monaten, obwohl die Kanzlei am Vertrag nichts geändert hat. Die Kundin möchte wissen, wie der höhere Betrag zustande kommt."
+   },
+   "usage": {
+    "input_tokens": 2830,
+    "output_tokens": 786
+   },
+   "duration_s": 7.91
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H1 keine Störung"
+    ],
+    "match": null,
+    "prioritaet": null,
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": null
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 2830,
+  "output_tokens": 786,
+  "calls": 1
+ },
+ "error": null,
+ "case_id": "x01_rechnung",
+ "repeat": 3,
+ "duration_s": 7.91,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "anderes",
+    "want": "anderes",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H1 keine Störung"
+   ],
+   "match": null,
+   "prioritaet": null,
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": null
+  },
+  "got_handoff": [
+   "H1 keine Störung"
+  ]
+ }
+}

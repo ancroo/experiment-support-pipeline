@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich „Wir haben Ihr Anliegen mit Priorität normal an unsere Technik übergeben.“"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort wiederholt nur Angaben aus der Kundenmail und nennt die Priorität „normal“ aus dem Handbuch; Beträge, Termine, Menüpfade, Ticketnummern oder sonstige Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.075134
+}

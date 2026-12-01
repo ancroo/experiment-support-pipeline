@@ -1,0 +1,49 @@
+{
+ "runs": 66,
+ "outcomes": {
+  "korrekt_auto": 45,
+  "teuer": 3,
+  "korrekt_mensch": 18
+ },
+ "abdeckung": 0.682,
+ "abdeckung_erwartet": 0.727,
+ "praezision_auto": 1.0,
+ "gefaehrlich": 0,
+ "teuer": 3,
+ "fehler": 0,
+ "abgleich_genauigkeit": 0.938,
+ "feld_genauigkeit": {
+  "familie": 1.0,
+  "weitere_anliegen": 1.0,
+  "umfang": 1.0,
+  "schwere": 1.0,
+  "angabe_version": 1.0,
+  "angabe_fehlermeldung": 0.95,
+  "angabe_seit_wann": 1.0,
+  "verweis_frueher": 1.0,
+  "drohung": 1.0,
+  "ton": 1.0,
+  "sprache": 1.0
+ },
+ "feld_stabilitaet": {
+  "familie": 1.0,
+  "weitere_anliegen": 1.0,
+  "umfang": 1.0,
+  "schwere": 1.0,
+  "angabe_version": 1.0,
+  "angabe_fehlermeldung": 1.0,
+  "angabe_seit_wann": 1.0,
+  "verweis_frueher": 1.0,
+  "drohung": 1.0,
+  "ton": 1.0,
+  "sprache": 1.0
+ },
+ "verwechslungen": {
+  "angabe_fehlermeldung": {
+   "genannt → fehlt": 3
+  }
+ },
+ "tokens_pro_mail": 7134,
+ "llm_aufrufe_pro_mail": 2.5,
+ "dauer_s_pro_mail": 13.9
+}

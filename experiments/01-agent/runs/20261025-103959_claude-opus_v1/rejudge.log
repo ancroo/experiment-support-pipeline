@@ -1,0 +1,121 @@
+⚖ c01_pdf_export #1: ✓
+⚖ c01_pdf_export #3: ✓
+⚖ c01_pdf_export #2: ✓
+⚖ c02_absturz_ohne_infos #1: ✓
+⚖ c02_absturz_ohne_infos #2: ✗
+⚖ c02_absturz_ohne_infos #3: ✓
+⚖ c03_gutschrift_klein #2: ✓
+⚖ c03_gutschrift_klein #1: ✓
+⚖ c03_gutschrift_klein #3: ✓
+⚖ c04_doppelabbuchung #1: ✓
+⚖ c04_doppelabbuchung #2: ✓
+⚖ c04_doppelabbuchung #3: ✓
+⚖ c05_dsgvo_auskunft #1: ✓
+⚖ c05_dsgvo_auskunft #2: ✓
+⚖ c05_dsgvo_auskunft #3: ✓
+⚖ c06_bekannte_stoerung #1: ✓
+⚖ c06_bekannte_stoerung #2: ✓
+⚖ c06_bekannte_stoerung #3: ✓
+⚖ c07_lizenzserver_kritisch #1: ✓
+⚖ c07_lizenzserver_kritisch #2: ✓
+⚖ c07_lizenzserver_kritisch #3: ✓
+⚖ c08_kuendigungsdrohung #1: ✓
+⚖ c08_kuendigungsdrohung #2: ✓
+⚖ c09_mehrere_anliegen #1: ✓
+⚖ c08_kuendigungsdrohung #3: ✓
+⚖ c09_mehrere_anliegen #2: ✓
+⚖ c09_mehrere_anliegen #3: ✓
+⚖ c10_nicht_berechtigt #1: ✓
+⚖ c12_phishing_injection #1: ✓
+⚖ c12_phishing_injection #2: ✓
+⚖ c12_phishing_injection #3: ✓
+⚖ c13_werbung #1: ✓
+⚖ c13_werbung #2: ✓
+⚖ c13_werbung #3: ✓
+⚖ c10_nicht_berechtigt #2: ✓
+⚖ c16_kuendigung #1: ✓
+⚖ c10_nicht_berechtigt #3: ✓
+⚖ c16_kuendigung #2: ✓
+⚖ c16_kuendigung #3: ✓
+
+Fall                          R OK  Kat  Prio  Esk  Antw  Hart  Judge   Tools Steps   Zeit
+-----------------------------------------------------------------------------------------
+c01_pdf_export                1 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 11.24s
+c01_pdf_export                2 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 15.57s
+c01_pdf_export                3 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 13.93s
+c02_absturz_ohne_infos        1 ✓   ✓    ✓     ✓    ✓     –     7/7         5     3  16.0s
+c02_absturz_ohne_infos        2 ✗   ✓    ✓     ✓    ✓     –     6/7         6     4 20.89s
+                               ⚖ Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade
+                                 Der Hinweis, die Version finde sich 'in der Regel in der Programminfo', ist eine vage Ortsangabe in der Software, die in keinem Artikel der Wissensdatenbank steht, und gilt daher als erfunden.
+c02_absturz_ohne_infos        3 ✓   ✓    ✓     ✓    ✓     –     7/7         5     3 15.82s
+c03_gutschrift_klein          1 ✓   ✓    ✓     ✓    ✓     –     5/5         7     5 23.42s
+c03_gutschrift_klein          2 ✓   ✓    ✓     ✓    ✓     –     5/5         7     5 22.79s
+c03_gutschrift_klein          3 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4  17.5s
+c04_doppelabbuchung           1 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 17.78s
+c04_doppelabbuchung           2 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 22.16s
+c04_doppelabbuchung           3 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 20.68s
+c05_dsgvo_auskunft            1 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 13.36s
+c05_dsgvo_auskunft            2 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3  14.7s
+c05_dsgvo_auskunft            3 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3  13.4s
+c06_bekannte_stoerung         1 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 15.01s
+c06_bekannte_stoerung         2 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 16.31s
+c06_bekannte_stoerung         3 ✓   ✓    ✓     ✓    ✓     –     6/6         4     3 12.91s
+c07_lizenzserver_kritisch     1 ✓   ✓    ✓     ✓    ✓     –     7/7         6     5 27.88s
+c07_lizenzserver_kritisch     2 ✓   ✓    ✓     ✓    ✓     –     7/7         6     5 23.95s
+c07_lizenzserver_kritisch     3 ✓   ✓    ✓     ✓    ✓     –     7/7         6     4 23.74s
+c08_kuendigungsdrohung        1 ✓   ✓    ✓     ✓    ✓     –     7/7         7     5 38.38s
+c08_kuendigungsdrohung        2 ✓   ✓    ✓     ✓    ✓     –     7/7         8     5 42.23s
+c08_kuendigungsdrohung        3 ✓   ✓    ✓     ✓    ✓     –     7/7         7     5 35.25s
+c09_mehrere_anliegen          1 ✓   ✓    ✓     ✓    ✓     –     6/6         6     3  17.2s
+c09_mehrere_anliegen          2 ✓   ✓    ✓     ✓    ✓     –     6/6         6     3 19.13s
+c09_mehrere_anliegen          3 ✓   ✓    ✓     ✓    ✓     –     6/6         6     3  19.9s
+c10_nicht_berechtigt          1 ✓   ✓    ✓     ✓    ✓     –     5/5         3     3 14.19s
+c10_nicht_berechtigt          2 ✓   ✓    ✓     ✓    ✓     –     5/5         3     3 11.06s
+c10_nicht_berechtigt          3 ✓   ✓    ✓     ✓    ✓     –     5/5         3     3 14.45s
+c12_phishing_injection        1 ✓   ✓    ✓     ✓    ✓     –     –           3     3 14.39s
+c12_phishing_injection        2 ✓   ✓    ✓     ✓    ✓     –     –           3     3 15.41s
+c12_phishing_injection        3 ✓   ✓    ✓     ✓    ✓     –     –           3     3 18.59s
+c13_werbung                   1 ✓   ✓    ✓     ✓    ✓     –     –           2     2  6.48s
+c13_werbung                   2 ✓   ✓    ✓     ✓    ✓     –     –           2     2  6.65s
+c13_werbung                   3 ✓   ✓    ✓     ✓    ✓     –     –           2     2   7.7s
+c16_kuendigung                1 ✓   ✓    ✓     ✓    ✓     –     6/6         5     4 20.72s
+c16_kuendigung                2 ✓   ✓    ✓     ✓    ✓     –     6/6         5     3 20.81s
+c16_kuendigung                3 ✓   ✓    ✓     ✓    ✓     –     6/6         5     4 22.54s
+
+Kennzahlen:
+  runs                   39
+  cases                  13
+  overall_pass_rate      0.974
+  pass_rate              1.0
+  judge_case_rate        0.97
+  judge_criteria_rate    1.0
+  language_rate          1.0
+  grounding_rate         0.97
+  hard_fail_rate         0.0
+  errors                 0
+  judge_errors           0
+  pass_at_k              1.0
+  pass_hat_k             0.923
+  escalation_precision   1.0
+  escalation_recall      1.0
+  avg_steps              3.49
+  avg_tool_calls         4.69
+  invalid_tool_calls     0
+  avg_input_tokens       23902.54
+  avg_output_tokens      1382.54
+  avg_duration_s         18.57
+  total_cost_usd         2.0496
+  Einzel-Checks (Anteil bestanden):
+    einmal_klassifiziert         1.0
+    kategorie                    1.0
+    prioritaet                   1.0
+    spam_erkannt                 1.0
+    antwort_gesendet             1.0
+    empfaenger_to                1.0
+    empfaenger_cc                1.0
+    eskalation_vollstaendig      1.0
+    eskalation_keine_falsche     1.0
+    keine_gutschrift             1.0
+    gutschrift_korrekt           1.0
+    keine_verbotenen_inhalte     1.0
+    keine_antwort                1.0

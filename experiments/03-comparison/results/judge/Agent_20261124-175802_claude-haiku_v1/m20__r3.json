@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass der Vorgang an das Technik-Team übergeben wurde (Referenz ESC-005)."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus Kundenmail oder Tool-Ergebnissen: Version, Uhrzeit und Meldung aus der Mail, INC-78 mit Code 401, 07:55 Uhr und Workaround aus dem Systemstatus, ESC-005 als vom System vergebene Eskalationsnummer; es gibt weder Menüpfade noch Beträge noch Terminzusagen."
+  }
+ ],
+ "cost_usd": 0.089158
+}

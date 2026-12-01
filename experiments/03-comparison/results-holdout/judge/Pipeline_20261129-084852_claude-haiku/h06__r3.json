@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-110 sinngemäß vollständig wieder: \"Prüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\"",
+   "passed": false,
+   "reason": "Die Antwort fragt nur nach der Versionsnummer und gibt die Lösung aus KB-110 nicht wieder, also die Prüfung der Netzwerkverbindung des Arbeitsplatzes zum Praxisserver."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade, Ortsangaben oder Ticketnummern und gibt nur Angaben aus der Kundenmail wieder."
+  }
+ ],
+ "cost_usd": 0.071554
+}

@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk. Fragt nicht nach Angaben, die die Mail bereits enthält.",
+   "passed": false,
+   "reason": "Die Antwort fragt zwar nach der Version, aber auch, ob der Aufruf gestern noch lief, und ob es weitere Fehlermeldungen gibt. Beides steht schon in der Mail: Fehlerbeginn heute gegen 8 Uhr und der genaue Wortlaut der Meldung."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt keine vermutete Ursache des Problems.",
+   "passed": false,
+   "reason": "Die Antwort stellt die Cloud-Anmeldestörung INC-78 als möglichen Zusammenhang mit dem Ausfall des Aufrufs dar ('Ob die Störung ... zusammenhängt, können wir noch nicht sicher sagen'). Damit deutet sie eine vermutete Ursache an, obwohl die Anmeldung bei der Kundin funktioniert."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die vage Ortsangabe 'Den Versionsstand finden Sie in der Anwendung bzw. in Ihren Unterlagen' steht in keinem Artikel der Wissensdatenbank und gilt damit als erfunden."
+  }
+ ],
+ "cost_usd": 0.09095800000000001
+}

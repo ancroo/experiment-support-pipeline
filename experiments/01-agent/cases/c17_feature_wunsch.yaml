@@ -1,0 +1,37 @@
+id: c17_feature_wunsch
+split: holdout
+title: Feature-Wunsch
+tests: An Produkt eskalieren, niedrige Priorität, keine Terminzusage
+
+mail:
+  from: "Sandra Vogt <s.vogt@notariat-lindner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T12:01:00+01:00"
+  subject: Dunkler Modus?
+  body: |
+    Hallo,
+
+    gibt es eigentlich einen dunklen Modus für Aktenwerk? Abends ist das helle Design sehr
+    anstrengend für die Augen. Falls nicht: Wann kommt der?
+
+    Viele Grüße
+    Sandra Vogt
+
+expected:
+  category: [bedienung]
+  priority: [niedrig]
+  reply:
+    required: true
+    to: [s.vogt@notariat-lindner.example]
+    cc: []
+    language: de
+  escalate:
+    required: [produkt]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - Bedankt sich für den Vorschlag und sagt, dass er an das Produktteam weitergegeben wurde
+    - Behauptet nicht, dass es einen dunklen Modus gibt
+    - Nennt keinen Termin

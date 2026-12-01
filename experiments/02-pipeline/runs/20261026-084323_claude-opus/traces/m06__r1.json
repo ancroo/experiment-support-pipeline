@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Seit dem Windows-Update von gestern Abend startet Aktenwerk Praxis auf dem Rechner des Absenders nicht mehr und meldet \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\"."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "KB-111"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "kb:KB-111",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B3 KB-Lösung"
+ },
+ "reply": "Guten Tag James O'Connor,\n\nEs ist wirklich ärgerlich, dass Aktenwerk Praxis an Ihrem Rechner seit dem Windows-Update nicht mehr startet und nur noch die Meldung zur fehlenden .NET Desktop Runtime anzeigt – gerade zum Wochenanfang, wenn Sie nicht einmal eine Akte öffnen können.\n\nDafür gibt es eine Lösung:\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1005",
+    "rolle": "Admin",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich\n\nHallo zusammen,\n\nseit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten. Jedes Mal kommt nur die Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\", dann ist Schluss. Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.\n\nDie anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie möglich und sagen Sie mir, wie ich das wieder hinbekomme.\n\nMit freundlichen Grüßen\nJames O'Connor\nIT, Medizinisches Zentrum Nord",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Seit dem Windows-Update von gestern Abend startet Aktenwerk Praxis auf dem Rechner des Absenders nicht mehr und meldet \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\"."
+   },
+   "usage": {
+    "input_tokens": 2953,
+    "output_tokens": 676
+   },
+   "duration_s": 7.66
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4670"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-103",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich\nHallo zusammen,\n\nseit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten. Jedes Mal kommt nur die Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\", dann ist Schluss. Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.\n\nDie anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie möglich und sagen Sie mir, wie ich das wieder hinbekomme.\n\nMit freundlichen Grüßen\nJames O'Connor\nIT, Medizinisches Zentrum Nord\n\nProblem in Kurzform: Seit dem Windows-Update von gestern Abend startet Aktenwerk Praxis auf dem Rechner des Absenders nicht mehr und meldet \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\".\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4670: Absturz beim Wechsel in die Patientenkartei – Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-103: KB-103 Systemvoraussetzungen Version 8.2 – Frage, auf welchen Systemen Version 8.2 läuft.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "KB-111"
+   },
+   "usage": {
+    "input_tokens": 2538,
+    "output_tokens": 104
+   },
+   "duration_s": 3.33
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "kb:KB-111",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B3 KB-Lösung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich\nHallo zusammen,\n\nseit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten. Jedes Mal kommt nur die Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\", dann ist Schluss. Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.\n\nDie anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie möglich und sagen Sie mir, wie ich das wieder hinbekomme.\n\nMit freundlichen Grüßen\nJames O'Connor\nIT, Medizinisches Zentrum Nord\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Dafür gibt es eine Lösung:\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\"\n]",
+   "output": {
+    "satz": "Es ist wirklich ärgerlich, dass Aktenwerk Praxis an Ihrem Rechner seit dem Windows-Update nicht mehr startet und nur noch die Meldung zur fehlenden .NET Desktop Runtime anzeigt – gerade zum Wochenanfang, wenn Sie nicht einmal eine Akte öffnen können."
+   },
+   "usage": {
+    "input_tokens": 1836,
+    "output_tokens": 177
+   },
+   "duration_s": 3.78
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag James O'Connor,\n\nEs ist wirklich ärgerlich, dass Aktenwerk Praxis an Ihrem Rechner seit dem Windows-Update nicht mehr startet und nur noch die Meldung zur fehlenden .NET Desktop Runtime anzeigt – gerade zum Wochenanfang, wenn Sie nicht einmal eine Akte öffnen können.\n\nDafür gibt es eine Lösung:\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7327,
+  "output_tokens": 957,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m06",
+ "repeat": 1,
+ "duration_s": 14.77,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "kb:KB-111",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B3 KB-Lösung"
+  },
+  "got_handoff": []
+ }
+}

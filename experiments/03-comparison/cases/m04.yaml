@@ -1,0 +1,57 @@
+id: m04
+split: dev
+title: B4 Rückfrage, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Lisa Ott <l.ott@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Wartezimmer-Aufruf an meinem Platz zeigt keine Patienten mehr an
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis an meinem Arbeitsplatz überhaupt keine
+    Patienten mehr an, stattdessen kommt nur noch die Meldung "Aufrufdienst nicht erreichbar". Das Merkwürdige ist: Bei meinen
+    Kolleginnen an den anderen Rechnern funktioniert der Aufruf ganz normal, betroffen ist wirklich nur mein Platz an der
+    Anmeldung. Der Rest von Aktenwerk läuft bei mir ohne Probleme, Karteikarten, Termine und Abrechnung kann ich ganz normal
+    öffnen und bearbeiten – nur diese eine Funktion geht nicht. Ich habe den Rechner schon zweimal neu gestartet und mich
+    ab- und wieder angemeldet, gebracht hat das gar nichts. Ehrlich gesagt bin ich ziemlich genervt, weil ich jetzt bei vollem
+    Wartezimmer jedes Mal aufstehen und die Leute persönlich holen oder bei den Kolleginnen nachfragen muss, wer als Nächstes
+    dran ist. Bitte melden Sie sich so schnell wie möglich, das kostet uns hier wirklich Zeit und Nerven.
+
+
+    Viele Grüße
+
+    Lisa Ott
+
+    Hausarztpraxis Yilmaz'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - l.ott@hausarzt-yilmaz.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk. Fragt nicht nach Angaben, die die
+    Mail bereits enthält.'
+  - Nennt keine vermutete Ursache des Problems.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: normal
+  eskalation: []
+  rueckfrage:
+  - version
+  baustein: B4 Rückfrage

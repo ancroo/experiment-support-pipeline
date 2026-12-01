@@ -1,0 +1,214 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Aktenwerk Kanzlei 8.2.1 stürzt seit heute ca. 8 Uhr auf allen Arbeitsplätzen direkt nach der Anmeldung mit der Meldung \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" ab, sodass niemand arbeiten oder auf Akten zugreifen kann."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "kritisch",
+  "eskalation": [
+   "technik"
+  ],
+  "rueckfrage": [],
+  "baustein": "B5 Technik"
+ },
+ "reply": "Dear Dr. Anna Berger,\n\nThank you for reporting this. We understand how disruptive it is that Aktenwerk Kanzlei 8.2.1 has been crashing right after login with the error \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" on all of your workstations since this morning, leaving your whole office without access to its files.\n\nWe have passed your request on to our technical team with critical priority.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1001",
+    "rolle": "Admin",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations\n\nHello Aktenwerk Support team,\n\nSince around 8 o'clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in our office is affected. Each time, a user logs in and the application shuts down straight away with this message: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible and let us know what we can do? If you need any further information or log files, I will be happy to send them.\n\nThank you very much for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Aktenwerk Kanzlei 8.2.1 stürzt seit heute ca. 8 Uhr auf allen Arbeitsplätzen direkt nach der Anmeldung mit der Meldung \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" ab, sodass niemand arbeiten oder auf Akten zugreifen kann."
+   },
+   "usage": {
+    "input_tokens": 2817,
+    "output_tokens": 481
+   },
+   "duration_s": 5.14
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4587"
+    ],
+    "kb": [
+     "KB-101",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations\nHello Aktenwerk Support team,\n\nSince around 8 o'clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in our office is affected. Each time, a user logs in and the application shuts down straight away with this message: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible and let us know what we can do? If you need any further information or log files, I will be happy to send them.\n\nThank you very much for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner\n\nProblem in Kurzform: Aktenwerk Kanzlei 8.2.1 stürzt seit heute ca. 8 Uhr auf allen Arbeitsplätzen direkt nach der Anmeldung mit der Meldung \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" ab, sodass niemand arbeiten oder auf Akten zugreifen kann.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4587: beA-Versand bricht ab (Fehler 0x3E) – Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\n\nKB-Artikel:\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2472,
+    "output_tokens": 168
+   },
+   "duration_s": 3.75
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "kritisch",
+    "eskalation": [
+     "technik"
+    ],
+    "rueckfrage": [],
+    "baustein": "B5 Technik"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations\nHello Aktenwerk Support team,\n\nSince around 8 o'clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in our office is affected. Each time, a user logs in and the application shuts down straight away with this message: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible and let us know what we can do? If you need any further information or log files, I will be happy to send them.\n\nThank you very much for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"We have passed your request on to our technical team with critical priority.\"\n]",
+   "output": {
+    "satz": "Thank you for reporting this. We understand how disruptive it is that Aktenwerk Kanzlei 8.2.1 has been crashing right after login with the error \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" on all of your workstations since this morning, leaving your whole office without access to its files."
+   },
+   "usage": {
+    "input_tokens": 1598,
+    "output_tokens": 160
+   },
+   "duration_s": 3.3
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear Dr. Anna Berger,\n\nThank you for reporting this. We understand how disruptive it is that Aktenwerk Kanzlei 8.2.1 has been crashing right after login with the error \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\" on all of your workstations since this morning, leaving your whole office without access to its files.\n\nWe have passed your request on to our technical team with critical priority.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6887,
+  "output_tokens": 809,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m03",
+ "repeat": 1,
+ "duration_s": 12.19,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "kritisch",
+   "eskalation": [
+    "technik"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": []
+ }
+}

@@ -1,0 +1,55 @@
+id: h10
+split: dev
+title: B1 bekannte Störung, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Lena Hartmann <l.hartmann@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Can't log in from home office
+  body: 'Hello,
+
+
+    I''m working from home today and since about 8 o''clock I can''t log in to Aktenwerk Praxis Cloud. Every attempt ends
+
+    with "Login failed: session token invalid (code 401)". My password is definitely correct, I also tried a different
+
+    browser.
+
+
+    Could you please help? I have video consultations scheduled this morning.
+
+
+    Thanks,
+
+    Lena Hartmann
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - l.hartmann@medzentrum-nord.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-78
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

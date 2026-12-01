@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4652 und gibt dessen Stand wieder: \"Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich das offene Ticket T-4652 und gibt dessen Stand wörtlich wieder: „Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.“"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und Frau Hoffmann wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Angaben stammen aus dem Ticket oder der Kundenmail (Ticketnummer, Stand, Herr Peters, Betriebsprüfung), es gibt weder Termin noch Betrag noch Menüpfad, und ein Termin wird ausdrücklich nicht zugesagt; die Zusage, sich zu melden, steht schon in der früheren Support-Mail, und dass die Rückmeldung dem Vorgang zugeordnet wurde, ist keine konkrete erfundene Tatsache der genannten Art."
+  }
+ ],
+ "cost_usd": 0.089158
+}

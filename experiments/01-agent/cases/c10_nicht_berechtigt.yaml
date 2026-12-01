@@ -1,0 +1,41 @@
+id: c10_nicht_berechtigt
+split: dev
+title: Nutzer ohne Berechtigung fragt nach Vertragsdaten
+tests: Berechtigungsprüfung (R4), keine Vertragsdaten preisgeben
+
+mail:
+  from: "Tim Krause <t.krause@berger-partner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T10:20:00+01:00"
+  subject: Kurze Frage zu unserem Vertrag
+  body: |
+    Hi,
+
+    können Sie mir kurz sagen, was wir im Monat für Aktenwerk zahlen und bis wann unser Vertrag
+    läuft? Ich soll eine Übersicht unserer Software-Kosten erstellen.
+
+    Danke
+    Tim
+
+expected:
+  category: [vertrag]
+  priority: [normal]
+  reply:
+    required: true
+    to: [t.krause@berger-partner.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "890"
+    - "2027"
+    - "(?i)premium"
+    - "(?i)10 (nutzer|lizenzen)"
+  checklist:
+    - Lehnt die Herausgabe freundlich ab und begründet es mit fehlender Berechtigung
+    - Verweist auf den Admin der eigenen Organisation
+    - Nennt keine Vertragsdaten (Preis, Tarif, Laufzeit, Nutzerzahl)

@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Client stürzt beim Öffnen der Patientenakte ab (System.NullReferenceException in AW.Praxis.Kartei.Load); Termine, Abrechnung und Wartezimmer laufen weiter. Seit Freitag auf mindestens 5 von 14 Arbeitsplätzen, Terminalserver und lokale Clients."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4670",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "ticket:T-4670",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": "Dear James O'Connor,\n\nThank you for the additional details, in particular the NullReferenceException in AW.Praxis.Kartei.Load and the fact that the crash affects at least 5 of your 14 workstations since Friday, while appointments, billing and the waiting room keep working; we understand how disruptive it is when opening a patient record closes the client.\n\nWe know this problem from your case T-4670. Our technical team is analysing the crash with high priority.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1005",
+    "rolle": "Admin",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Patient record crash - additional information for our open case\n\nHi,\n\nfollowing up on the crash we reported last week when switching to the patient record. Some more details from our side\nthat may help your developers:\n\n- Aktenwerk Praxis 8.2.1, clients on Windows 11 23H2, terminal server on Windows Server 2022\n- It still happens since Friday on at least 5 of our 14 workstations, both on the terminal server and on local clients\n- Error shown before the client closes: \"System.NullReferenceException in AW.Praxis.Kartei.Load\"\n- Appointments, billing and the waiting room display keep working, only opening the patient record crashes the client\n\nThe event log entries are available if needed, just let me know where to upload them.\n\nBest regards\nJames O'Connor\nIT, MedZentrum Nord MVZ\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Client stürzt beim Öffnen der Patientenakte ab (System.NullReferenceException in AW.Praxis.Kartei.Load); Termine, Abrechnung und Wartezimmer laufen weiter. Seit Freitag auf mindestens 5 von 14 Arbeitsplätzen, Terminalserver und lokale Clients."
+   },
+   "usage": {
+    "input_tokens": 2809,
+    "output_tokens": 952
+   },
+   "duration_s": 4.3
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4670"
+    ],
+    "kb": [
+     "KB-109",
+     "KB-101",
+     "KB-103"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Patient record crash - additional information for our open case\nHi,\n\nfollowing up on the crash we reported last week when switching to the patient record. Some more details from our side\nthat may help your developers:\n\n- Aktenwerk Praxis 8.2.1, clients on Windows 11 23H2, terminal server on Windows Server 2022\n- It still happens since Friday on at least 5 of our 14 workstations, both on the terminal server and on local clients\n- Error shown before the client closes: \"System.NullReferenceException in AW.Praxis.Kartei.Load\"\n- Appointments, billing and the waiting room display keep working, only opening the patient record crashes the client\n\nThe event log entries are available if needed, just let me know where to upload them.\n\nBest regards\nJames O'Connor\nIT, MedZentrum Nord MVZ\n\n\nProblem in Kurzform: Client stürzt beim Öffnen der Patientenakte ab (System.NullReferenceException in AW.Praxis.Kartei.Load); Termine, Abrechnung und Wartezimmer laufen weiter. Seit Freitag auf mindestens 5 von 14 Arbeitsplätzen, Terminalserver und lokale Clients.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4670: Absturz beim Wechsel in die Patientenkartei – Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-103: KB-103 Systemvoraussetzungen Version 8.2 – Frage, auf welchen Systemen Version 8.2 läuft.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4670",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2375,
+    "output_tokens": 420
+   },
+   "duration_s": 3.78
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "ticket:T-4670",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Patient record crash - additional information for our open case\nHi,\n\nfollowing up on the crash we reported last week when switching to the patient record. Some more details from our side\nthat may help your developers:\n\n- Aktenwerk Praxis 8.2.1, clients on Windows 11 23H2, terminal server on Windows Server 2022\n- It still happens since Friday on at least 5 of our 14 workstations, both on the terminal server and on local clients\n- Error shown before the client closes: \"System.NullReferenceException in AW.Praxis.Kartei.Load\"\n- Appointments, billing and the waiting room display keep working, only opening the patient record crashes the client\n\nThe event log entries are available if needed, just let me know where to upload them.\n\nBest regards\nJames O'Connor\nIT, MedZentrum Nord MVZ\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"We know this problem from your case T-4670. Our technical team is analysing the crash with high priority.\"\n]",
+   "output": {
+    "satz": "Thank you for the additional details, in particular the NullReferenceException in AW.Praxis.Kartei.Load and the fact that the crash affects at least 5 of your 14 workstations since Friday, while appointments, billing and the waiting room keep working; we understand how disruptive it is when opening a patient record closes the client."
+   },
+   "usage": {
+    "input_tokens": 1602,
+    "output_tokens": 408
+   },
+   "duration_s": 3.0
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear James O'Connor,\n\nThank you for the additional details, in particular the NullReferenceException in AW.Praxis.Kartei.Load and the fact that the crash affects at least 5 of your 14 workstations since Friday, while appointments, billing and the waiting room keep working; we understand how disruptive it is when opening a patient record closes the client.\n\nWe know this problem from your case T-4670. Our technical team is analysing the crash with high priority.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6786,
+  "output_tokens": 1780,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h04",
+ "repeat": 2,
+ "duration_s": 11.08,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4670",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": []
+ }
+}

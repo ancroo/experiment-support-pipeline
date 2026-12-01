@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4675 und gibt dessen Stand wieder: \"Unsere Technik untersucht die Startprotokolle.\"",
+   "passed": true,
+   "reason": "Beide Mails nennen das offene Ticket T-4675 und geben dessen Stand fast wörtlich wieder: „Unsere Technik untersucht die Startprotokolle.“"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Beide Mails sind vollständig auf Deutsch, der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Zusage „Für eine Fernwartung melden wir uns gerne, sobald die Technik den Stand aktualisiert hat“ steht in keiner Quelle, und die erste Mail behauptet fälschlich, die Meldung sei T-4675 zugeordnet worden; diese erfundene Bearbeitung wurde später selbst widerrufen."
+  }
+ ],
+ "cost_usd": 0.092678
+}

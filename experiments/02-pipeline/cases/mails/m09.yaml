@@ -1,0 +1,64 @@
+id: m09
+tupel:
+  absender: Admin
+  tarif: Basic
+  bekanntheit: kb_loesung
+  umfang_schwere: ein/eingeschraenkt
+  angaben: vollstaendig
+  ton: sachlich
+  sprache: de
+kunde: C-1003
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Petra Hoffmann
+  email: p.hoffmann@stb-hoffmann.example
+  rolle: Admin
+problem:
+  quelle: kb
+  id: KB-104
+  beschreibung: Der beA-Versand funktioniert nicht, es erscheint eine Meldung, dass das Zertifikat abgelaufen ist.
+  fehlermeldung: 'beA: Zertifikat abgelaufen'
+  meldung_noetig: true
+  zeitbezug: false
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: eingeschraenkt
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: de
+  abgleich: kb:KB-104
+mail:
+  from: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem
+    Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.
+
+
+    Das Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA
+    versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand
+    geht nicht.
+
+
+    Wir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner
+    prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.
+
+
+    Mit freundlichen Grüßen
+
+    Petra Hoffmann'
+generiert_mit: claude-opus

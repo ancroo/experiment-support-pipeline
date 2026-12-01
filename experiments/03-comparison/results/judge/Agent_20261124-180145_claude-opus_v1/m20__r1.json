@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass der Fall direkt an die Technik übergeben wurde, und dazu gibt es eine passende interne Eskalation an technik."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort nennt keine Beträge, Termine, Fristen, Menüpfade oder Ticketnummern; alle Angaben stammen aus der Kundenmail oder dem Abgleich mit den Tools, und die Weitergabe des Rückruf-Angebots ist in der Eskalation belegt; der Satz, dass sich die Technik bei Bedarf meldet, ist nur bedingt formuliert und enthält kein konkretes Versprechen."
+  }
+ ],
+ "cost_usd": 0.086598
+}

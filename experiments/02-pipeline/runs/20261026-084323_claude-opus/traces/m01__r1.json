@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Seit einem Windows-Update gestern Abend startet Aktenwerk Kanzlei auf dem Rechner der Absenderin nicht mehr, auch nach einem Neustart nicht, während es bei den Kollegen normal läuft."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "KB-111"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "kb:KB-111",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B3 KB-Lösung"
+ },
+ "reply": "Dear Sandra Vogt,\n\nThank you for your message. We're sorry Aktenwerk Kanzlei hasn't started on your computer since last night's Windows update, and we understand how frustrating it is not to be able to work in it, especially since it runs normally on your colleagues' computers.\n\nThere is a solution for this:\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1004",
+    "rolle": "Nutzer",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Kanzlei won't start on my computer since last night's Windows update\n\nHello Aktenwerk support team,\n\nA Windows update was installed on my computer yesterday evening, and since then Aktenwerk Kanzlei won't start on it. When I try to open the program, it just doesn't come up. That means I can't do any work in Aktenwerk at the moment. Only my computer has this problem. My colleagues in the office can use Aktenwerk on their computers as usual. I've already restarted my computer once, but nothing changed. Could you please tell me how to get Aktenwerk running again on my computer, or could someone connect remotely and take a look?\n\nThank you very much in advance!\n\nKind regards,\nSandra Vogt\nNotariat Lindner",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Seit einem Windows-Update gestern Abend startet Aktenwerk Kanzlei auf dem Rechner der Absenderin nicht mehr, auch nach einem Neustart nicht, während es bei den Kollegen normal läuft."
+   },
+   "usage": {
+    "input_tokens": 2790,
+    "output_tokens": 505
+   },
+   "duration_s": 6.74
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4655"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-109",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Kanzlei won't start on my computer since last night's Windows update\nHello Aktenwerk support team,\n\nA Windows update was installed on my computer yesterday evening, and since then Aktenwerk Kanzlei won't start on it. When I try to open the program, it just doesn't come up. That means I can't do any work in Aktenwerk at the moment. Only my computer has this problem. My colleagues in the office can use Aktenwerk on their computers as usual. I've already restarted my computer once, but nothing changed. Could you please tell me how to get Aktenwerk running again on my computer, or could someone connect remotely and take a look?\n\nThank you very much in advance!\n\nKind regards,\nSandra Vogt\nNotariat Lindner\n\nProblem in Kurzform: Seit einem Windows-Update gestern Abend startet Aktenwerk Kanzlei auf dem Rechner der Absenderin nicht mehr, auch nach einem Neustart nicht, während es bei den Kollegen normal läuft.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4655: Absturz beim Öffnen von Akten – Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "KB-111"
+   },
+   "usage": {
+    "input_tokens": 2372,
+    "output_tokens": 165
+   },
+   "duration_s": 4.65
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "kb:KB-111",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B3 KB-Lösung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Aktenwerk Kanzlei won't start on my computer since last night's Windows update\nHello Aktenwerk support team,\n\nA Windows update was installed on my computer yesterday evening, and since then Aktenwerk Kanzlei won't start on it. When I try to open the program, it just doesn't come up. That means I can't do any work in Aktenwerk at the moment. Only my computer has this problem. My colleagues in the office can use Aktenwerk on their computers as usual. I've already restarted my computer once, but nothing changed. Could you please tell me how to get Aktenwerk running again on my computer, or could someone connect remotely and take a look?\n\nThank you very much in advance!\n\nKind regards,\nSandra Vogt\nNotariat Lindner\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"There is a solution for this:\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\"\n]",
+   "output": {
+    "satz": "Thank you for your message. We're sorry Aktenwerk Kanzlei hasn't started on your computer since last night's Windows update, and we understand how frustrating it is not to be able to work in it, especially since it runs normally on your colleagues' computers."
+   },
+   "usage": {
+    "input_tokens": 1632,
+    "output_tokens": 133
+   },
+   "duration_s": 3.42
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear Sandra Vogt,\n\nThank you for your message. We're sorry Aktenwerk Kanzlei hasn't started on your computer since last night's Windows update, and we understand how frustrating it is not to be able to work in it, especially since it runs normally on your colleagues' computers.\n\nThere is a solution for this:\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6794,
+  "output_tokens": 803,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m01",
+ "repeat": 1,
+ "duration_s": 14.8,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "kb:KB-111",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B3 KB-Lösung"
+  },
+  "got_handoff": []
+ }
+}

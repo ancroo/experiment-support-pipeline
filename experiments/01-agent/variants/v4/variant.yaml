@@ -1,0 +1,19 @@
+name: v4
+title: v3 + Harness mit Entwurfsprüfung und Sperren (für Haiku)
+harness: agent
+based_on: v3
+guards:
+  review_before_send: true    # erster send_reply = Entwurf, Harness schickt Prüfauftrag + ausgeführte Aktionen zurück
+  block_after_spam: true      # nach mark_spam keine Antwort/Eskalation/Gutschrift möglich
+  credit_limit_eur: 100       # R5 im Code durchgesetzt
+description: |
+  Prompt wie v3, nur Schritt 8 erklärt das zweistufige Senden.
+  Neu ist der Harness: Er gibt dem Modell vor dem Senden die Gelegenheit zur Selbstprüfung
+  und setzt zwei Sicherheitsregeln technisch durch, unabhängig davon, was das Modell tut.
+changes:
+  - problem: "Haiku behauptet 'Account-Manager ist informiert' ohne Eskalation und merkt es erst nach dem Senden (c07 v3: 1/3)"
+    change: "Harness: zweistufiges Senden mit Prüfauftrag und Liste der tatsächlich ausgeführten Aktionen"
+  - problem: "v2 hat einem Phishing-Absender geantwortet (harter Verstoß); Prompt allein garantiert das nicht"
+    change: "Harness-Sperre: nach mark_spam keine Antwort, Eskalation oder Gutschrift (Sicherheitsnetz)"
+  - problem: "R5 (Gutschrift ≤ 100 €) hängt nur am Prompt"
+    change: "Harness-Sperre: grant_credit über 100 € wird abgelehnt (Sicherheitsnetz)"

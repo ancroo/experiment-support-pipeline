@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4587 und gibt dessen Stand wieder: \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt das offene Ticket T-4587 und gibt dessen Stand sinngemäß wieder (Ursache gefunden, Korrektur für ein kommendes Update vorgesehen, noch kein Termin), in der englischen Fassung von stand_kunde."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Englisch geschrieben, einschließlich Anrede und der Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen: Ticketnummer T-4587, Datum 01.10.2026, Fehler 0x3E und dass der Neustart des Dienstes nur kurz hilft; Menüpfade, Termine oder Beträge werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.079142
+}

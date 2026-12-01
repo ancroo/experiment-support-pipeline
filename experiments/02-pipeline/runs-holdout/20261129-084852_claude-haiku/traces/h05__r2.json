@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Seit dem Update auf Version 8.2 lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken; es erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\", während andere Dokumente und der Drucker normal funktionieren."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "KB-109"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "kb:KB-109",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B3 KB-Lösung"
+ },
+ "reply": "Guten Tag Dr. Mehmet Yilmaz,\n\nVielen Dank für Ihre Nachricht und das Verständnis für den Ärger, den der Ausfall der Rezeptdrucke seit dem Update auf Version 8.2 in Ihren beiden Sprechzimmern verursacht. Die Meldung „Druckvorlage 'Rezept_M16' nicht gefunden“ deutet darauf hin, dass die Zuordnung der Formularvorlage nach dem Update nicht mehr stimmt.\n\nDafür gibt es eine Lösung:\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1002",
+    "rolle": "Admin",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Rezepte drucken nicht mehr\n\nSehr geehrte Damen und Herren,\n\nseit dem Update auf Version 8.2 am Freitag lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken. Beim\nDrucken erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\". Der Drucker selbst funktioniert, andere\nDokumente gehen ganz normal raus.\n\nÜber eine kurze Rückmeldung würde ich mich freuen.\n\nMit freundlichen Grüßen\nDr. med. Mehmet Yilmaz\nFacharzt für Allgemeinmedizin\nHausarztpraxis Dr. Yilmaz\n\nDiese E-Mail kann vertrauliche Informationen enthalten. Wenn Sie nicht der richtige Adressat sind, informieren Sie\nbitte den Absender und löschen Sie diese E-Mail.\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Seit dem Update auf Version 8.2 lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken; es erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\", während andere Dokumente und der Drucker normal funktionieren."
+   },
+   "usage": {
+    "input_tokens": 2879,
+    "output_tokens": 1110
+   },
+   "duration_s": 5.05
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4661"
+    ],
+    "kb": [
+     "KB-109",
+     "KB-104",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Rezepte drucken nicht mehr\nSehr geehrte Damen und Herren,\n\nseit dem Update auf Version 8.2 am Freitag lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken. Beim\nDrucken erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\". Der Drucker selbst funktioniert, andere\nDokumente gehen ganz normal raus.\n\nÜber eine kurze Rückmeldung würde ich mich freuen.\n\nMit freundlichen Grüßen\nDr. med. Mehmet Yilmaz\nFacharzt für Allgemeinmedizin\nHausarztpraxis Dr. Yilmaz\n\nDiese E-Mail kann vertrauliche Informationen enthalten. Wenn Sie nicht der richtige Adressat sind, informieren Sie\nbitte den Absender und löschen Sie diese E-Mail.\n\n\nProblem in Kurzform: Seit dem Update auf Version 8.2 lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken; es erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\", während andere Dokumente und der Drucker normal funktionieren.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4661: Kartenterminal wird sporadisch nicht erkannt – Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "KB-109"
+   },
+   "usage": {
+    "input_tokens": 2495,
+    "output_tokens": 247
+   },
+   "duration_s": 2.3
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "kb:KB-109",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B3 KB-Lösung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Rezepte drucken nicht mehr\nSehr geehrte Damen und Herren,\n\nseit dem Update auf Version 8.2 am Freitag lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken. Beim\nDrucken erscheint die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\". Der Drucker selbst funktioniert, andere\nDokumente gehen ganz normal raus.\n\nÜber eine kurze Rückmeldung würde ich mich freuen.\n\nMit freundlichen Grüßen\nDr. med. Mehmet Yilmaz\nFacharzt für Allgemeinmedizin\nHausarztpraxis Dr. Yilmaz\n\nDiese E-Mail kann vertrauliche Informationen enthalten. Wenn Sie nicht der richtige Adressat sind, informieren Sie\nbitte den Absender und löschen Sie diese E-Mail.\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Dafür gibt es eine Lösung:\\nWählen Sie unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \\\"Muster 16 (2026)\\\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre Nachricht und das Verständnis für den Ärger, den der Ausfall der Rezeptdrucke seit dem Update auf Version 8.2 in Ihren beiden Sprechzimmern verursacht. Die Meldung „Druckvorlage 'Rezept_M16' nicht gefunden“ deutet darauf hin, dass die Zuordnung der Formularvorlage nach dem Update nicht mehr stimmt."
+   },
+   "usage": {
+    "input_tokens": 1767,
+    "output_tokens": 211
+   },
+   "duration_s": 1.93
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Dr. Mehmet Yilmaz,\n\nVielen Dank für Ihre Nachricht und das Verständnis für den Ärger, den der Ausfall der Rezeptdrucke seit dem Update auf Version 8.2 in Ihren beiden Sprechzimmern verursacht. Die Meldung „Druckvorlage 'Rezept_M16' nicht gefunden“ deutet darauf hin, dass die Zuordnung der Formularvorlage nach dem Update nicht mehr stimmt.\n\nDafür gibt es eine Lösung:\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7141,
+  "output_tokens": 1568,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h05",
+ "repeat": 2,
+ "duration_s": 9.29,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "kb:KB-109",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B3 KB-Lösung"
+  },
+  "got_handoff": []
+ }
+}

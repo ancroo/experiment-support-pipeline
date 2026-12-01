@@ -1,0 +1,215 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Beim Ausdruck von Schriftsätzen aus Aktenwerk fehlt der Briefkopf auf der ersten Seite, das Dokument wird sonst gedruckt; in der Vorschau ist der Briefkopf vorhanden."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [
+   "version",
+   "fehlermeldung"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": "Guten Tag Markus Sommer,\n\nVielen Dank für Ihre Nachricht, Herr Sommer – es ist ärgerlich, wenn beim Ausdruck der Briefkopf fehlt, obwohl er in der Vorschau noch angezeigt wird, und wir verstehen, dass Sie Schriftsätze so nicht verwenden können.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1006",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Briefkopf fehlt beim Druck\n\nHallo,\n\nseit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument\nselbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.\n\nHaben Sie eine Idee, woran das liegen kann?\n\nBeste Grüße\nMarkus Sommer\nRechtsanwalt\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Beim Ausdruck von Schriftsätzen aus Aktenwerk fehlt der Briefkopf auf der ersten Seite, das Dokument wird sonst gedruckt; in der Vorschau ist der Briefkopf vorhanden."
+   },
+   "usage": {
+    "input_tokens": 2726,
+    "output_tokens": 815
+   },
+   "duration_s": 3.93
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [],
+    "kb": [
+     "KB-109",
+     "KB-101",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Briefkopf fehlt beim Druck\nHallo,\n\nseit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument\nselbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.\n\nHaben Sie eine Idee, woran das liegen kann?\n\nBeste Grüße\nMarkus Sommer\nRechtsanwalt\n\n\nProblem in Kurzform: Beim Ausdruck von Schriftsätzen aus Aktenwerk fehlt der Briefkopf auf der ersten Seite, das Dokument wird sonst gedruckt; in der Vorschau ist der Briefkopf vorhanden.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n(keine)\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 302
+   },
+   "duration_s": 4.21
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [
+     "version",
+     "fehlermeldung"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Briefkopf fehlt beim Druck\nHallo,\n\nseit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument\nselbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.\n\nHaben Sie eine Idee, woran das liegen kann?\n\nBeste Grüße\nMarkus Sommer\nRechtsanwalt\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Damit wir das Problem bearbeiten können, benötigen wir noch:\\n- die Versionsnummer von Aktenwerk\\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre Nachricht, Herr Sommer – es ist ärgerlich, wenn beim Ausdruck der Briefkopf fehlt, obwohl er in der Vorschau noch angezeigt wird, und wir verstehen, dass Sie Schriftsätze so nicht verwenden können."
+   },
+   "usage": {
+    "input_tokens": 1575,
+    "output_tokens": 162
+   },
+   "duration_s": 1.65
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Markus Sommer,\n\nVielen Dank für Ihre Nachricht, Herr Sommer – es ist ärgerlich, wenn beim Ausdruck der Briefkopf fehlt, obwohl er in der Vorschau noch angezeigt wird, und wir verstehen, dass Sie Schriftsätze so nicht verwenden können.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6501,
+  "output_tokens": 1279,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h08",
+ "repeat": 3,
+ "duration_s": 9.79,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [
+    "version",
+    "fehlermeldung"
+   ],
+   "baustein": "B4 Rückfrage"
+  },
+  "got_handoff": []
+ }
+}

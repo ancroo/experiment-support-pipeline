@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass das Problem bekannt ist, nennt die Störung INC-78 bei der Anmeldung an der Aktenwerk Praxis Cloud und schreibt, dass die Technik mit höchster Priorität an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Der Workaround steht inhaltlich vollständig drin: Bereits angemeldete Sitzungen laufen weiter, und an Arbeitsplätzen mit aktiver Sitzung soll man sich nicht abmelden."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch verfasst, und die Kundin wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus dem Systemstatus: Datum und Uhrzeit 26.10.2026, 07:55 Uhr, INC-78, der Wortlaut der Fehlermeldung, der aktuelle Stand, der Workaround und das nächste Update um 10:30 Uhr; Menüpfade, Beträge oder Zusagen wurden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.082686
+}

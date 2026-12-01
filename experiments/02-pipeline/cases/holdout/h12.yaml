@@ -1,0 +1,32 @@
+id: h12
+tupel: null
+absender: {name: Stefan Kranz, email: s.kranz@it-service-kranz.example, rolle: unbekannt}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: eingeschraenkt, angabe_version: genannt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: ja, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: null
+mail:
+  from: Stefan Kranz <s.kranz@it-service-kranz.example>
+  to: support@aktenwerk.example
+  subject: 'WG: Absturz beim Öffnen von Akten – Notariat Dr. Lindner'
+  body: |
+    Guten Tag,
+
+    wir betreuen die IT des Notariats Dr. Lindner und leiten Ihnen die Meldung unten weiter. Wir haben das Thema auf unserer
+    Seite geprüft: Arbeitsplätze und Server sind aktuell, Version 8.2.2. Können Sie uns direkt sagen, was wir noch tun
+    können?
+
+    Mit freundlichen Grüßen
+    Stefan Kranz
+    IT-Service Kranz
+
+    -------- Weitergeleitete Nachricht --------
+    Von: Sandra Vogt <s.vogt@notariat-lindner.example>
+    An: Stefan Kranz <s.kranz@it-service-kranz.example>
+    Betreff: Absturz beim Öffnen von Akten
+
+    Hallo Herr Kranz,
+    seit letzter Woche stürzt Aktenwerk bei mir und Frau Winter immer wieder ab, wenn wir eine Akte öffnen. Es kommt
+    "Aktenwerk wurde unerwartet beendet". Das haben wir auch schon bei Aktenwerk gemeldet.
+    Gruß Sandra Vogt
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

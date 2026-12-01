@@ -1,0 +1,64 @@
+id: h04
+split: dev
+title: B2 bekanntes Ticket, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: James O'Connor <it@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Patient record crash - additional information for our open case
+  body: 'Hi,
+
+
+    following up on the crash we reported last week when switching to the patient record. Some more details from our side
+
+    that may help your developers:
+
+
+    - Aktenwerk Praxis 8.2.1, clients on Windows 11 23H2, terminal server on Windows Server 2022
+
+    - It still happens since Friday on at least 5 of our 14 workstations, both on the terminal server and on local clients
+
+    - Error shown before the client closes: "System.NullReferenceException in AW.Praxis.Kartei.Load"
+
+    - Appointments, billing and the waiting room display keep working, only opening the patient record crashes the client
+
+
+    The event log entries are available if needed, just let me know where to upload them.
+
+
+    Best regards
+
+    James O''Connor
+
+    IT, MedZentrum Nord MVZ
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - it@medzentrum-nord.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: "Unsere Technik analysiert den Absturz mit
+    hoher Priorität."'
+pipeline_expected:
+  handoff: []
+  match: ticket:T-4670
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B2 bekanntes Ticket

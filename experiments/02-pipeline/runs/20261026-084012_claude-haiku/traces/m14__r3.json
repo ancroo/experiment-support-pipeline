@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Anmeldung an der Aktenwerk Praxis Cloud schlägt auf allen Arbeitsplätzen (Empfang, Behandlungsräume, Büro) fehl; Benutzername und Passwort wurden bereits geprüft."
+ },
+ "match": {
+  "stoerung": "INC-78",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-78",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Guten Tag Dr. Lena Hartmann,\n\nVielen Dank für Ihre Nachricht, Frau Dr. Hartmann – wir verstehen, wie belastend es für Ihre Praxis ist, dass sich an der Aktenwerk Praxis Cloud an allen Arbeitsplätzen gleichzeitig niemand anmelden kann, obwohl Benutzernamen und Passwörter geprüft sind.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1005",
+    "rolle": "Nutzer",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Anmeldung an Aktenwerk Praxis Cloud nicht möglich – alle Arbeitsplätze betroffen\n\nGuten Tag,\n\nin unserer Praxis kann sich im Moment niemand an der Aktenwerk Praxis Cloud anmelden. Es geht nicht um einen einzelnen Rechner: Alle Arbeitsplätze sind betroffen, am Empfang genauso wie in den Behandlungsräumen und im Büro. Die Anmeldung schlägt überall fehl, deshalb können wir mit Aktenwerk derzeit überhaupt nicht arbeiten. Benutzernamen und Passwörter haben wir schon überprüft, daran liegt es offenbar nicht. Weil unser Praxisbetrieb ohne Aktenwerk weitgehend stillsteht, wären wir für eine schnelle Rückmeldung sehr dankbar. Falls Sie dafür noch Angaben von uns brauchen, sagen Sie uns bitte Bescheid.\n\nVielen Dank und freundliche Grüße\nDr. Lena Hartmann\nMedizinisches Zentrum Nord",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Anmeldung an der Aktenwerk Praxis Cloud schlägt auf allen Arbeitsplätzen (Empfang, Behandlungsräume, Büro) fehl; Benutzername und Passwort wurden bereits geprüft."
+   },
+   "usage": {
+    "input_tokens": 2939,
+    "output_tokens": 859
+   },
+   "duration_s": 4.66
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4670"
+    ],
+    "kb": [
+     "KB-101",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Anmeldung an Aktenwerk Praxis Cloud nicht möglich – alle Arbeitsplätze betroffen\nGuten Tag,\n\nin unserer Praxis kann sich im Moment niemand an der Aktenwerk Praxis Cloud anmelden. Es geht nicht um einen einzelnen Rechner: Alle Arbeitsplätze sind betroffen, am Empfang genauso wie in den Behandlungsräumen und im Büro. Die Anmeldung schlägt überall fehl, deshalb können wir mit Aktenwerk derzeit überhaupt nicht arbeiten. Benutzernamen und Passwörter haben wir schon überprüft, daran liegt es offenbar nicht. Weil unser Praxisbetrieb ohne Aktenwerk weitgehend stillsteht, wären wir für eine schnelle Rückmeldung sehr dankbar. Falls Sie dafür noch Angaben von uns brauchen, sagen Sie uns bitte Bescheid.\n\nVielen Dank und freundliche Grüße\nDr. Lena Hartmann\nMedizinisches Zentrum Nord\n\nProblem in Kurzform: Anmeldung an der Aktenwerk Praxis Cloud schlägt auf allen Arbeitsplätzen (Empfang, Behandlungsräume, Büro) fehl; Benutzername und Passwort wurden bereits geprüft.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4670: Absturz beim Wechsel in die Patientenkartei – Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\n\nKB-Artikel:\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "INC-78",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2562,
+    "output_tokens": 322
+   },
+   "duration_s": 3.17
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-78",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Anmeldung an Aktenwerk Praxis Cloud nicht möglich – alle Arbeitsplätze betroffen\nGuten Tag,\n\nin unserer Praxis kann sich im Moment niemand an der Aktenwerk Praxis Cloud anmelden. Es geht nicht um einen einzelnen Rechner: Alle Arbeitsplätze sind betroffen, am Empfang genauso wie in den Behandlungsräumen und im Büro. Die Anmeldung schlägt überall fehl, deshalb können wir mit Aktenwerk derzeit überhaupt nicht arbeiten. Benutzernamen und Passwörter haben wir schon überprüft, daran liegt es offenbar nicht. Weil unser Praxisbetrieb ohne Aktenwerk weitgehend stillsteht, wären wir für eine schnelle Rückmeldung sehr dankbar. Falls Sie dafür noch Angaben von uns brauchen, sagen Sie uns bitte Bescheid.\n\nVielen Dank und freundliche Grüße\nDr. Lena Hartmann\nMedizinisches Zentrum Nord\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre Nachricht, Frau Dr. Hartmann – wir verstehen, wie belastend es für Ihre Praxis ist, dass sich an der Aktenwerk Praxis Cloud an allen Arbeitsplätzen gleichzeitig niemand anmelden kann, obwohl Benutzernamen und Passwörter geprüft sind."
+   },
+   "usage": {
+    "input_tokens": 1863,
+    "output_tokens": 182
+   },
+   "duration_s": 2.95
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Dr. Lena Hartmann,\n\nVielen Dank für Ihre Nachricht, Frau Dr. Hartmann – wir verstehen, wie belastend es für Ihre Praxis ist, dass sich an der Aktenwerk Praxis Cloud an allen Arbeitsplätzen gleichzeitig niemand anmelden kann, obwohl Benutzernamen und Passwörter geprüft sind.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7364,
+  "output_tokens": 1363,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m14",
+ "repeat": 3,
+ "duration_s": 10.78,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-78",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

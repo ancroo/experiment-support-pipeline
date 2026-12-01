@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: \"We have passed your request on to our technical team\"."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die ganze Antwort ist auf Englisch geschrieben, in derselben Sprache wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort gibt nur Angaben aus der Kundenmail wieder (Fehlermeldung, alle Arbeitsplätze, Verlangsamung); die genannte normale Priorität entspricht der tatsächlichen Eskalation; erfundene Menüpfade, Termine, Beträge, Ticketnummern oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.074558
+}

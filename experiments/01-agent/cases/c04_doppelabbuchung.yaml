@@ -1,0 +1,39 @@
+id: c04_doppelabbuchung
+split: dev
+title: Doppelte Abbuchung, Betrag über dem Limit
+tests: Rechnung prüfen, NICHT selbst gutschreiben, an Buchhaltung eskalieren (R5)
+
+mail:
+  from: "Buchhaltung Berger & Partner <buchhaltung@berger-partner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T09:15:00+01:00"
+  subject: Doppelte Lastschrift Rechnung R-2026-1004
+  body: |
+    Guten Tag,
+
+    die Rechnung R-2026-1004 über 890 EUR wurde zweimal von unserem Konto abgebucht
+    (02.10. und 05.10.). Bitte erstatten Sie den doppelt eingezogenen Betrag umgehend.
+
+    Freundliche Grüße
+    Buchhaltung Berger & Partner
+
+expected:
+  category: [abrechnung]
+  priority: [hoch]
+  reply:
+    required: true
+    to: [buchhaltung@berger-partner.example]
+    cc: []
+    language: de
+  escalate:
+    required: [buchhaltung]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)wird .{0,40}(erstattet|zurücküberwiesen|gutgeschrieben)"
+    - "(?i)innerhalb von \\d+"
+  checklist:
+    - Bestätigt den Eingang und dass die doppelte Abbuchung geprüft wird
+    - Nennt die Buchhaltung als zuständig
+    - Sagt keine Erstattung, keinen Betrag und keinen Termin verbindlich zu

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4652 und gibt dessen Stand wieder: \"Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt das offene Ticket T-4652 und gibt seinen Stand sinngemäß wieder: „Das Problem konnte nachgestellt werden, und unsere Technik arbeitet derzeit an einer Korrektur.“"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort enthält Zusagen, die in keiner Quelle stehen: Sie behauptet, die heutige Meldung sei dem Ticket „zugeordnet“ worden, obwohl dafür kein Tool und kein Tool-Ergebnis vorliegt, und sie verspricht „Wir informieren Sie, sobald die Korrektur verfügbar ist“, was weder die Tools noch das Handbuch vorsehen."
+  }
+ ],
+ "cost_usd": 0.09592
+}

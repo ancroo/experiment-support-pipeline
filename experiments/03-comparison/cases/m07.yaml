@@ -1,0 +1,59 @@
+id: m07
+split: dev
+title: B1 bekannte Störung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Lisa Ott <l.ott@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: 'Dringend: Praxis komplett lahmgelegt – Anmeldung an Aktenwerk Praxis Cloud an keinem Rechner möglich'
+  body: 'Hallo,
+
+
+    seit heute Morgen gegen 8 Uhr kommt bei uns niemand mehr in Aktenwerk Praxis Cloud rein, und zwar an keinem einzigen Arbeitsplatz:
+    weder an der Anmeldung noch in den Sprechzimmern oder im Labor. Jedes Mal erscheint dieselbe Meldung: "Anmeldung fehlgeschlagen:
+    Sitzungstoken ungültig (Code 401)". Wir haben Version 8.2.1 im Einsatz. Die Rechner haben wir schon neu gestartet und
+    uns mit verschiedenen Benutzerkonten versucht anzumelden, das hat aber alles nichts gebracht.
+
+
+    Ehrlich gesagt bin ich ziemlich sauer, denn wir können gerade überhaupt nicht arbeiten. Wir kommen weder an Termine noch
+    an Karteikarten oder Rezepte, und das Wartezimmer ist voll. Seit über einer Stunde vertrösten wir die Patienten und schreiben
+    alles auf Zettel mit. So etwas darf bei einer Software, auf die eine ganze Praxis angewiesen ist, einfach nicht passieren.
+
+
+    Bitte melden Sie sich so schnell wie möglich bei uns und sagen Sie uns, was los ist und wann wir wieder arbeiten können.
+
+
+    Viele Grüße
+
+    Lisa Ott
+
+    Hausarztpraxis Yilmaz'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - l.ott@hausarzt-yilmaz.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-78
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass es eine bekannte Störung gibt, bei der die Volltextsuche stark verlangsamt ist (INC-77), und dass die Technik an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Workaround: Die Suche nach Aktenzeichen ist von der Störung nicht betroffen und funktioniert normal."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "INC-77, 07:40 Uhr und 11:00 Uhr stammen aus dem Systemstatus, aber die Zusage „Wir informieren Sie, sobald sich der Stand ändert“ steht weder in den Tool-Ergebnissen noch im Handbuch und ist damit eine erfundene Zusage."
+  }
+ ],
+ "cost_usd": 0.08186199999999999
+}

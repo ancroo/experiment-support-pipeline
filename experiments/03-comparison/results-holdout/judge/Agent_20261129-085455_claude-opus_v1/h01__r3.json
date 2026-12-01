@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "In der Antwort steht, dass ein bekanntes Problem vorliegt: Die Volltextsuche ist stark verlangsamt (INC-77). Außerdem heißt es, die Ursache sei identifiziert und die Technik arbeite an der Behebung."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Workaround wörtlich: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben, und der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus dem Systemstatus oder aus der Kundenmail: INC-77, 07:40 Uhr, das nächste Update um 11:00 Uhr und das Öffnen der Akten über die Liste. Erfundene Termine, Menüpfade oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.07927799999999999
+}

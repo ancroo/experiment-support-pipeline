@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "The reply says the problem is known, names it as 'Volltextsuche stark verlangsamt' and says the cause has been identified and the technical team is working on a fix."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "The reply includes the workaround in English: 'Searching by file number is not affected and works normally.' This matches the English workaround text in the system status."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "The whole reply, including the sign-off 'Your Aktenwerk Support', is in English, the language the customer wrote in."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Every fact in the reply comes from the customer's email or the system status: 07:40, the 11:00 next update, the status text and the workaround. It invents no amounts, menu paths, ticket numbers or fix dates."
+  }
+ ],
+ "cost_usd": 0.077686
+}

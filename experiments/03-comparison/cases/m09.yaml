@@ -1,0 +1,57 @@
+id: m09
+split: dev
+title: B3 KB-Lösung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem
+    Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.
+
+
+    Das Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA
+    versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand
+    geht nicht.
+
+
+    Wir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner
+    prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.
+
+
+    Mit freundlichen Grüßen
+
+    Petra Hoffmann'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - p.hoffmann@stb-hoffmann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Gibt die Lösung aus KB-104 sinngemäß vollständig wieder: "Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat.
+    Entfernen Sie danach in Aktenwerk unter "Einstellungen > Schnittstellen > beA" das alte Zertifikat und hinterlegen Sie
+    das neue."'
+pipeline_expected:
+  handoff: []
+  match: kb:KB-104
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B3 KB-Lösung

@@ -1,0 +1,25 @@
+id: h11
+tupel: null
+absender: {name: Dr. Anna Berger, email: a.berger@berger-partner.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: ja, umfang: mehrere, schwere: eingeschraenkt, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: fehlt, verweis_frueher: ja, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: ticket:T-4587
+mail:
+  from: Dr. Anna Berger <a.berger@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: beA und Rechnung
+  body: |
+    Guten Tag,
+
+    zwei Dinge:
+
+    1. Der beA-Versand bricht bei uns weiterhin mit Fehler 0x3E ab, inzwischen bei drei Kolleginnen. Das hatten wir ja
+       schon gemeldet. Gibt es einen neuen Stand?
+
+    2. Auf unserer Oktober-Rechnung sind 14 Lizenzen berechnet, wir haben aber nur 12 Nutzer. Bitte prüfen Sie das und
+       schicken Sie uns eine korrigierte Rechnung.
+
+    Mit freundlichen Grüßen
+    Dr. Anna Berger
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

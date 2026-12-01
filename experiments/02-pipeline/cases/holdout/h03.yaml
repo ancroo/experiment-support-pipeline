@@ -1,0 +1,24 @@
+id: h03
+tupel: null
+absender: {name: Lisa Ott, email: l.ott@hausarzt-yilmaz.example, rolle: Nutzer}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: ein_arbeitsplatz, schwere: eingeschraenkt, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: ja, drohung: keine, ton: veraergert, sprache: de}
+  abgleich: ticket:T-4661
+mail:
+  from: Lisa Ott <l.ott@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: 'Schon wieder: Kartenterminal'
+  body: |
+    Hallo,
+
+    wir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal
+    das Kartenterminal nicht erkannt ("Kein Kartenterminal gefunden"), mitten in der vollen Sprechstunde. Die Patienten
+    stehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.
+
+    Ehrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?
+
+    Viele Grüße
+    Lisa Ott
+    Praxis Dr. Yilmaz
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

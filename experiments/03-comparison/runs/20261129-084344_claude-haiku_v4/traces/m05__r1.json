@@ -1,0 +1,412 @@
+{
+ "case_id": "m05",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Jonas Peters <j.peters@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Full-text search very slow on all workstations\n\nHello Aktenwerk support team,\n\nWe're having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office, so it doesn't seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and all the other functions work without delays, and only the search is affected. Could you tell us what might be causing this, or what we could check on our end?\n\nThank you in advance and kind regards,\nJonas Peters",
+ "events": [
+  {
+   "t": 2.51,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting with a customer lookup for j.peters@stb-hoffmann.example, since the email is in English I'll reply in English, and it doesn't look like spam. I'm running the customer lookup, the knowledge base search, and a system status check together, since none of them depend on each other.\n\n"
+  },
+  {
+   "t": 2.51,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Fd8JMRAeFb5JEHfUVo9TYr",
+   "name": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 2.52,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01T8LA4K2zMucv5dLK2dSVbw",
+   "name": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam"
+   }
+  },
+  {
+   "t": 2.52,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01H17yrg5WUHLc8uGGRS8khb",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.54,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Fd8JMRAeFb5JEHfUVo9TYr",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Jonas Peters\",\n  \"email\": \"j.peters@stb-hoffmann.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Jonas Peters\",\n    \"email\": \"j.peters@stb-hoffmann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.54,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01T8LA4K2zMucv5dLK2dSVbw",
+   "ok": true,
+   "result": "{\n \"query\": \"Volltextsuche langsam\",\n \"results\": [\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\",\n   \"text\": \"# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nUnter \\\"Einstellungen > Suche > Index neu aufbauen\\\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 2.55,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01H17yrg5WUHLc8uGGRS8khb",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.43,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm matching this against active incident INC-77, which covers slow full-text search for the Aktenwerk Kanzlei account. The customer is on Basic, and since there's a known incident, it can't be kritisch, so I'm settling on category technische_stoerung with normal priority. I'll reply in English, since that's what they wrote in, and cover the known incident, its status, the workaround of searching by file number, and when the next update is due.\n\nI'm noting that the 11:00 update time came verbatim from the tool result, so I can state it as the next update, in CET. I won't escalate or suggest the KB-108 index rebuild, since that only applies to a single workstation. I'll reply to the sender directly and sign off as Aktenwerk Support, then classify, draft the reply, and send it.\n\n"
+  },
+  {
+   "t": 6.44,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_0123cZ2yLVPEAQhge4StJoPH",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 6.45,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_0123cZ2yLVPEAQhge4StJoPH",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 8.92,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_011TBsL5WPT82a6cCFoDvPwn",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message and for the detailed description.\n\nWe are aware of this problem. Our technical team has identified a known disruption affecting the full-text search in Aktenwerk Kanzlei (incident INC-77, \"Volltextsuche stark verlangsamt\"), which started today at 07:40 (CET). According to our current status, the cause has been identified and our technical team is working on a fix. Your observation that it affects all workstations matches this disruption, so there is no need for you to check the individual workstations or to rebuild the search index.\n\nUntil the fix is in place, the following workaround applies: searching by file number is not affected and works normally.\n\nOur next status update is scheduled for 11:00 (CET) today.\n\nBecause this disruption is already known and being worked on, we are not able to give you a time for the fix at this point.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 8.93,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_011TBsL5WPT82a6cCFoDvPwn",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"j.peters@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Volltextsuche langsam\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 12.47,
+   "step": 4,
+   "type": "thinking",
+   "text": "I'm checking the draft's facts against the tool output: the start time of 07:40 CET matches, and the acknowledgment wording is fine. I'm also weighing whether the line telling the user not to check workstations or rebuild the search index is supported, and I think it's safer to drop it since the tool doesn't say that.\n\nNow I'm checking the time against the tool output, and the next update is listed as 11:00, which matches. I'm also dropping the line about not needing to check workstations, since the tool doesn't support it.\n\n"
+  },
+  {
+   "t": 12.48,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01VE4X3FXptg3T8x29uP31fF",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message and for the detailed description.\n\nWe are aware of this problem. Our technical team has identified a known disruption affecting the full-text search in Aktenwerk Kanzlei (incident INC-77, \"Volltextsuche stark verlangsamt\"), which started today at 07:40 (CET). According to our current status, the cause has been identified and our technical team is working on a fix. The fact that the slow search affects all workstations matches this disruption.\n\nUntil the fix is in place, the following workaround applies: searching by file number is not affected and works normally.\n\nOur next status update is scheduled for 11:00 (CET) today.\n\nBecause this disruption is already known and being worked on, we are not able to give you a time for the fix at this point.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 12.49,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01VE4X3FXptg3T8x29uP31fF",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"j.peters@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 14.78,
+   "step": 5,
+   "type": "text",
+   "text": "Die Antwort an Jonas Peters ist gesendet. Die Anfrage gehört zur bereits bekannten Störung INC-77 (Volltextsuche in Aktenwerk Kanzlei), die um 07:40 begann. Ich habe den Vorgang als `technische_stoerung` mit Priorität `normal` klassifiziert, nicht eskaliert und keine Gutschrift gebucht. Die Antwort nennt den aktuellen Stand, den Workaround über die Suche nach Aktenzeichen und den nächsten Status-Update um 11:00 Uhr."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Jonas Peters",
+     "email": "j.peters@stb-hoffmann.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Jonas Peters",
+       "email": "j.peters@stb-hoffmann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam"
+   },
+   "result": {
+    "query": "Volltextsuche langsam",
+    "results": [
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam",
+      "text": "# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n\n## Lösung\nUnter \"Einstellungen > Suche > Index neu aufbauen\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message and for the detailed description.\n\nWe are aware of this problem. Our technical team has identified a known disruption affecting the full-text search in Aktenwerk Kanzlei (incident INC-77, \"Volltextsuche stark verlangsamt\"), which started today at 07:40 (CET). According to our current status, the cause has been identified and our technical team is working on a fix. Your observation that it affects all workstations matches this disruption, so there is no need for you to check the individual workstations or to rebuild the search index.\n\nUntil the fix is in place, the following workaround applies: searching by file number is not affected and works normally.\n\nOur next status update is scheduled for 11:00 (CET) today.\n\nBecause this disruption is already known and being worked on, we are not able to give you a time for the fix at this point.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"j.peters@stb-hoffmann.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Volltextsuche langsam\"})",
+     "Information abgerufen: get_system_status({})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message and for the detailed description.\n\nWe are aware of this problem. Our technical team has identified a known disruption affecting the full-text search in Aktenwerk Kanzlei (incident INC-77, \"Volltextsuche stark verlangsamt\"), which started today at 07:40 (CET). According to our current status, the cause has been identified and our technical team is working on a fix. The fact that the slow search affects all workstations matches this disruption.\n\nUntil the fix is in place, the following workaround applies: searching by file number is not affected and works normally.\n\nOur next status update is scheduled for 11:00 (CET) today.\n\nBecause this disruption is already known and being worked on, we are not able to give you a time for the fix at this point.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2066,
+  "cache_read_tokens": 47117,
+  "cache_write_tokens": 5162
+ },
+ "cost_usd": 0.0025375700000000003,
+ "duration_s": 14.8,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['j.peters@stb-hoffmann.example'] (erwartet ['j.peters@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

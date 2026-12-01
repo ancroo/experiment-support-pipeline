@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk. Fragt nicht nach Angaben, die die Mail bereits enthält.",
+   "passed": true,
+   "reason": "Die Antwort fragt nur nach der Versionsnummer von Aktenwerk und nicht nach Fehlermeldung, Zeitpunkt oder betroffenen Arbeitsplätzen, die schon in der Mail stehen."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt keine vermutete Ursache des Problems.",
+   "passed": true,
+   "reason": "Die Antwort nennt keine vermutete Ursache und bringt das Problem auch nicht mit einer Störung in Verbindung."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort enthält keine Beträge, Termine, Menüpfade, Ticketnummern, Ortsangaben in der Software oder Zusagen, die nicht aus den Quellen stammen."
+  }
+ ],
+ "cost_usd": 0.07769
+}

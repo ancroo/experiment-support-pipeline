@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: \"Unsere Technik analysiert den Absturz mit hoher Priorität.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt das offene Ticket T-4670 und gibt mit 'is currently being analysed with high priority' den Stand aus dem Ticket sinngemäß wieder."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Englisch geschrieben, wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort behauptet 'We have added them to your open case', obwohl es weder ein Werkzeug noch eine Eskalation dafür gab, macht Zusagen, die nicht belegt sind ('Our technical team will get back to you if they need them', 'We will inform you as soon as we have news'), und gibt einen erfundenen Rat ('keep the workstations that are not affected running'), der in keinem Tool-Ergebnis steht."
+  }
+ ],
+ "cost_usd": 0.082706
+}

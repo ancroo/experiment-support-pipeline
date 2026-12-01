@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Die Anmeldung an der Cloud schlägt mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\" fehl, am Empfang und bei Frau Dr. Neumann."
+ },
+ "match": {
+  "stoerung": "INC-78",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-78",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Guten Tag Tobias Wendt,\n\nvielen Dank für Ihre Nachricht und den Hinweis, dass Sie und auch Frau Dr. Neumann sich wegen der Meldung „Anmeldung fehlgeschlagen: Sitzungstoken ungültig“ nicht in der Cloud anmelden können.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1007",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: cloud\n\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Die Anmeldung an der Cloud schlägt mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\" fehl, am Empfang und bei Frau Dr. Neumann."
+   },
+   "usage": {
+    "input_tokens": 2647,
+    "output_tokens": 509
+   },
+   "duration_s": 5.69
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4675"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: cloud\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n\n\nProblem in Kurzform: Die Anmeldung an der Cloud schlägt mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\" fehl, am Empfang und bei Frau Dr. Neumann.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4675: Programm friert beim Start ein – Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "INC-78",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2263,
+    "output_tokens": 104
+   },
+   "duration_s": 4.5
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-78",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: cloud\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\"\n]",
+   "output": {
+    "satz": "vielen Dank für Ihre Nachricht und den Hinweis, dass Sie und auch Frau Dr. Neumann sich wegen der Meldung „Anmeldung fehlgeschlagen: Sitzungstoken ungültig“ nicht in der Cloud anmelden können."
+   },
+   "usage": {
+    "input_tokens": 1571,
+    "output_tokens": 150
+   },
+   "duration_s": 2.91
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Tobias Wendt,\n\nvielen Dank für Ihre Nachricht und den Hinweis, dass Sie und auch Frau Dr. Neumann sich wegen der Meldung „Anmeldung fehlgeschlagen: Sitzungstoken ungültig“ nicht in der Cloud anmelden können.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6481,
+  "output_tokens": 763,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h02",
+ "repeat": 3,
+ "duration_s": 13.11,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-78",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

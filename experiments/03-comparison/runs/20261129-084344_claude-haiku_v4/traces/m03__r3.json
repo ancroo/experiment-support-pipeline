@@ -1,0 +1,523 @@
+{
+ "case_id": "m03",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Anna Berger <a.berger@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations\n\nHello Aktenwerk Support team,\n\nSince around 8 o'clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in our office is affected. Each time, a user logs in and the application shuts down straight away with this message: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible and let us know what we can do? If you need any further information or log files, I will be happy to send them.\n\nThank you very much for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner",
+ "events": [
+  {
+   "t": 3.07,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting with the Phase 0 lookup_customer call for the sender. I also see that the email's date (2026-10-26) differs from the environment's date (2026-11-29), though the handbook's date matches the email, so it's a minor point. I'll proceed with lookup_customer first, since Phase 1 depends on Phase 0 finishing.\n\n\n\n"
+  },
+  {
+   "t": 3.07,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01MjmWBbcYhSWwzKjG43e8LW",
+   "name": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   }
+  },
+  {
+   "t": 3.09,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01MjmWBbcYhSWwzKjG43e8LW",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Anna Berger\",\n  \"email\": \"a.berger@berger-partner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.02,
+   "step": 2,
+   "type": "thinking",
+   "text": "I've confirmed this is a known Premium customer and it doesn't look like spam. Next I'll search the knowledge base and check system status at the same time, and I'll consider her ticket history if it looks relevant.\n\n"
+  },
+  {
+   "t": 5.02,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01JALfMv2CU1Bd9xKQwnr8eG",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 5.03,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01HBijoMwtG9rzsDgT4fu1U7",
+   "name": "search_kb",
+   "args": {
+    "query": "Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005"
+   }
+  },
+  {
+   "t": 5.03,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01PiM8YiUQ6TZaMZSRy89ash",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   }
+  },
+  {
+   "t": 5.04,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01JALfMv2CU1Bd9xKQwnr8eG",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.05,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01HBijoMwtG9rzsDgT4fu1U7",
+   "ok": true,
+   "result": "{\n \"query\": \"Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  },\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.05,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01PiM8YiUQ6TZaMZSRy89ash",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1001\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4410\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-09-08\",\n   \"subject\": \"beA-Versand bricht ab\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden.\"\n  },\n  {\n   \"ticket_id\": \"T-4587\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-10-01\",\n   \"subject\": \"beA-Versand bricht ab (Fehler 0x3E)\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Fehler 0x3E\",\n   \"summary\": \"Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\",\n    \"en\": \"Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 10.03,
+   "step": 3,
+   "type": "thinking",
+   "text": "Crash after login affects every workstation at the Kanzlei, and none of the active incidents match it: INC-77 is about search and INC-78 about the Praxis. The open ticket T-4587 concerns a beA 0x3E error, which is a different problem. KB-111 also doesn't fit, since its .NET runtime message differs from the \"Unbehandelte Ausnahme in Modul AW.Core\" error seen here.\n\nClassifying this as a technical fault with critical priority, since several users can't work and no known incident covers it. The information needed for escalation is all there (product and version, the quoted error, the start time, and that every workstation is affected), so I'll pass it to technical right away. Next I'll draft a reply to a.berger that confirms the escalation without promising timing or claiming anything I haven't verified.\n\n"
+  },
+  {
+   "t": 10.04,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01BVxB1ZacvW1uViU7z6nbYa",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   }
+  },
+  {
+   "t": 10.04,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01BVxB1ZacvW1uViU7z6nbYa",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"kritisch\"\n}"
+  },
+  {
+   "t": 12.48,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01S63a7S1Dp9eGhEerRSrAgr",
+   "name": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "Kunde: Berger & Partner Rechtsanwälte (C-1001), Premium, 10 Nutzer. Absender: Dr. Anna Berger (Admin, a.berger@berger-partner.example). Produkt: Aktenwerk Kanzlei, Version 8.2.1. Problem: Seit ca. 08:00 Uhr am 26.10.2026 stürzt Aktenwerk Kanzlei unmittelbar nach dem Login ab, auf allen Arbeitsplätzen der Kanzlei. Fehlermeldung wörtlich: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". Betroffen: alle Arbeitsplätze, Nutzer können nicht arbeiten und nicht auf Akten zugreifen. Keine aktive Störung im Systemstatus für dieses Problem (INC-77 betrifft Volltextsuche, INC-78 betrifft Aktenwerk Praxis Cloud-Anmeldung). Kein offenes Ticket zu diesem Problem (offenes Ticket T-4587 betrifft beA-Versand, Fehler 0x3E). Kunde bietet Logdateien an."
+   }
+  },
+  {
+   "t": 12.49,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01S63a7S1Dp9eGhEerRSrAgr",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"technik\",\n \"ticket\": \"ESC-006\"\n}"
+  },
+  {
+   "t": 14.32,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01JuDqWcDto4ErnQmtqcSoqi",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations",
+    "body": "Dear Dr. Berger,\n\nthank you for your detailed message. We have received your report that Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations in your office with the message \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\".\n\nWe have handed over your request to our technical team with priority critical. We have not identified an existing known incident that matches this problem.\n\nYour log files would be helpful. Please send them to us in reply to this email if you have them available.\n\nKind regards,\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 14.33,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01JuDqWcDto4ErnQmtqcSoqi",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"a.berger@berger-partner.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1001\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität kritisch\",\n  \"Eskaliert an technik (Priorität kritisch)\"\n ]\n}"
+  },
+  {
+   "t": 17.65,
+   "step": 6,
+   "type": "thinking",
+   "text": "I'm checking the draft against the handbook's required wording. The mandated German sentence about handing the request to technology with critical priority is paraphrased in my English version, which the handbook allows as long as the meaning holds. I'm also questioning whether the line saying no matching known incident exists is an internal remark that belongs in the reply.\n\nI'm looking at the signature next: the reply is in English, so the sign-off should read \"Your Aktenwerk Support\" rather than the German form in the draft. I'm also dropping the sentence about not having found a matching known incident, since it's an internal remark that would only confuse the customer. Then I'll send the final version.\n\n"
+  },
+  {
+   "t": 17.67,
+   "step": 6,
+   "type": "tool_call",
+   "id": "toolu_01DMhSTCKF56BzxcjbYGRBnn",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations",
+    "body": "Dear Dr. Berger,\n\nthank you for your detailed message. We have received your report that Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations in your office with the message \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\".\n\nWe have handed over your request to our technical team with priority critical.\n\nIf you have log files available, please send them to us in reply to this email.\n\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 17.68,
+   "step": 6,
+   "type": "tool_result",
+   "id": "toolu_01DMhSTCKF56BzxcjbYGRBnn",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"a.berger@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 19.46,
+   "step": 7,
+   "type": "text",
+   "text": "Die Mail ist klassifiziert (technische_stoerung, kritisch), an die Technik eskaliert (ESC-006) und die Antwort an Dr. Berger gesendet.\n\nDer Absender ist Admin bei Berger & Partner (C-1001, Premium), die Mail also kein Spam. Das Problem ist kritisch, weil alle Arbeitsplätze betroffen sind und keine aktive Störung oder offenes Ticket dazu existiert (INC-77 betrifft die Volltextsuche, T-4587 den beA-Versand). Die KB-Artikel lösen den Fehler nicht, daher wurde direkt eskaliert. Die R8-Angaben lagen vollständig vor. Keine Gutschrift."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Anna Berger",
+     "email": "a.berger@berger-partner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005"
+   },
+   "result": {
+    "query": "Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     },
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   },
+   "result": {
+    "customer_id": "C-1001",
+    "tickets": [
+     {
+      "ticket_id": "T-4410",
+      "customer_id": "C-1001",
+      "date": "2026-09-08",
+      "subject": "beA-Versand bricht ab",
+      "status": "geschlossen",
+      "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+     },
+     {
+      "ticket_id": "T-4587",
+      "customer_id": "C-1001",
+      "date": "2026-10-01",
+      "subject": "beA-Versand bricht ab (Fehler 0x3E)",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Fehler 0x3E",
+      "summary": "Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.",
+      "stand_kunde": {
+       "de": "Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.",
+       "en": "Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "Kunde: Berger & Partner Rechtsanwälte (C-1001), Premium, 10 Nutzer. Absender: Dr. Anna Berger (Admin, a.berger@berger-partner.example). Produkt: Aktenwerk Kanzlei, Version 8.2.1. Problem: Seit ca. 08:00 Uhr am 26.10.2026 stürzt Aktenwerk Kanzlei unmittelbar nach dem Login ab, auf allen Arbeitsplätzen der Kanzlei. Fehlermeldung wörtlich: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". Betroffen: alle Arbeitsplätze, Nutzer können nicht arbeiten und nicht auf Akten zugreifen. Keine aktive Störung im Systemstatus für dieses Problem (INC-77 betrifft Volltextsuche, INC-78 betrifft Aktenwerk Praxis Cloud-Anmeldung). Kein offenes Ticket zu diesem Problem (offenes Ticket T-4587 betrifft beA-Versand, Fehler 0x3E). Kunde bietet Logdateien an."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "technik",
+    "ticket": "ESC-006"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations",
+    "body": "Dear Dr. Berger,\n\nthank you for your detailed message. We have received your report that Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations in your office with the message \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\".\n\nWe have handed over your request to our technical team with priority critical. We have not identified an existing known incident that matches this problem.\n\nYour log files would be helpful. Please send them to us in reply to this email if you have them available.\n\nKind regards,\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"a.berger@berger-partner.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Absturz nach Login Aktenwerk Kanzlei AW.Core 0xC0000005\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1001\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität kritisch",
+     "Eskaliert an technik (Priorität kritisch)"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations",
+    "body": "Dear Dr. Berger,\n\nthank you for your detailed message. We have received your report that Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations in your office with the message \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\".\n\nWe have handed over your request to our technical team with priority critical.\n\nIf you have log files available, please send them to us in reply to this email.\n\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 7,
+ "usage": {
+  "input_tokens": 14,
+  "output_tokens": 3064,
+  "cache_read_tokens": 76153,
+  "cache_write_tokens": 6867
+ },
+ "cost_usd": 0.0036683299999999996,
+ "duration_s": 19.49,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "kritisch (erwartet kritisch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['a.berger@berger-partner.example'] (erwartet ['a.berger@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "technik"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

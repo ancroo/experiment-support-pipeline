@@ -1,0 +1,450 @@
+{
+ "case_id": "c11_weiterleitung",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T10:32:00+01:00\nBetreff: WG: Rezepte drucken geht nicht\n\nGuten Tag,\n\nbitte kümmern Sie sich darum. Antworten Sie bitte direkt an Frau Ott, mich bitte in Kopie.\n\nDr. Yilmaz\n\n-------- Weitergeleitete Nachricht --------\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: praxis@hausarzt-yilmaz.example\nBetreff: Rezepte drucken geht nicht\n\nSeit dem Update letzten Monat kommt am Empfang beim Rezeptdruck immer\n\"Druckvorlage 'Rezept_M16' nicht gefunden\". Die anderen Plätze habe ich nicht getestet.\nLG Lisa",
+ "events": [
+  {
+   "t": 6.03,
+   "step": 1,
+   "type": "thinking",
+   "text": "This email was forwarded by Dr. Yilmaz's practice on behalf of Lisa Ott, so I should look up both the sender's practice address and Lisa Ott's details, which I can do in parallel. I also note the system date is 2026-10-25.\n\n"
+  },
+  {
+   "t": 6.03,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01RYwRURuWh3JG8DZNthX5uU",
+   "name": "lookup_customer",
+   "args": {
+    "email": "praxis@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 6.05,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01WXAyyrguWWE1dHsENqQta3",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 6.05,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_012368qDt2VhbFW59q8N79p2",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 6.05,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01JBXtHdN9ZFqNyjJGw5bK1P",
+   "name": "search_kb",
+   "args": {
+    "query": "Rezept Druckvorlage nicht gefunden"
+   }
+  },
+  {
+   "t": 6.06,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01RYwRURuWh3JG8DZNthX5uU",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Mehmet Yilmaz\",\n  \"email\": \"praxis@hausarzt-yilmaz.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 6.07,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01WXAyyrguWWE1dHsENqQta3",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 6.08,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_012368qDt2VhbFW59q8N79p2",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.09,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01JBXtHdN9ZFqNyjJGw5bK1P",
+   "ok": true,
+   "result": "{\n \"query\": \"Rezept Druckvorlage nicht gefunden\",\n \"results\": [\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\n\\nProdukt: Aktenwerk Praxis\\n\\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\\n\\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage).\\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\\n\\nLösung: Unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu auswählen\\n(z. B. \\\"Muster 16 (2026)\\\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 15.19,
+   "step": 2,
+   "type": "thinking",
+   "text": "KB-109 points to a config issue after an update, so this is a technische_stoerung rather than a bedienung question. For priority, only one user reported the problem so far and it's unclear if others are affected, so the kritisch rule (R3, multiple users blocked) doesn't apply—this looks more like a standard technical issue, possibly tied to Premium service.\n\nBusiness tier, so normal priority, category technische_stoerung confirmed.\n\nThe reply should go directly to Lisa Ott as the user, with Dr. Yilmaz cc'd per his explicit request (R7 allows admin override of default recipient rules). I'll include the KB-109 solution—mentioning that the print template setting is per workstation, and softly flagging that the fix applies if their update was to version 8.2, since Lisa only said \"last month's update\" without confirming the version. I won't include contract details or escalate, since a KB solution exists (R8), and I'll suggest she check the other workstations too since she only tested one. The unrelated INC-75 e-prescription signature incident is irrelevant and resolved already, so I'll leave it out. Subject line in German, signed as Aktenwerk-Support, with classification done first before composing the reply.\n\n"
+  },
+  {
+   "t": 15.19,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_016Yams6yp1u7FakRwwdHZ51",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 15.21,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_016Yams6yp1u7FakRwwdHZ51",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 18.56,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_014gTSZXyuZ3iFqL5QJnje5D",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [
+     "praxis@hausarzt-yilmaz.example"
+    ],
+    "subject": "AW: WG: Rezepte drucken geht nicht",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht. Die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\" tritt laut unserer Wissensdatenbank nach dem Update auf Version 8.2 auf. Dabei wurden die Druckvorlagen umbenannt, und die bisherigen Zuordnungen am Arbeitsplatz verweisen noch auf die alten Namen.\n\nSo können Sie das am betroffenen Arbeitsplatz beheben:\n\n1. Öffnen Sie \"Einstellungen > Drucken > Formulare\".\n2. Wählen Sie bei dem betroffenen Formular die Vorlage neu aus, z. B. \"Muster 16 (2026)\".\n3. Speichern Sie die Einstellung.\n\nBitte beachten Sie, dass diese Einstellung für jeden Arbeitsplatz einzeln gilt. Prüfen Sie daher gegebenenfalls auch die übrigen Plätze, bei denen das Problem ebenfalls auftritt.\n\nFalls die Meldung nach dieser Anpassung weiterhin erscheint, melden Sie sich gern bei uns. Bitte teilen Sie uns dann mit, welche Version Sie installiert haben, den genauen Wortlaut der Fehlermeldung, seit wann das Problem besteht und ob ein Arbeitsplatz oder mehrere betroffen sind.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 18.57,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_014gTSZXyuZ3iFqL5QJnje5D",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": [\n  \"praxis@hausarzt-yilmaz.example\"\n ]\n}"
+  },
+  {
+   "t": 20.5,
+   "step": 4,
+   "type": "text",
+   "text": "Der Vorgang ist erledigt: Die Mail wurde als `technische_stoerung` mit Priorität `normal` klassifiziert. Die Antwort mit der Lösung aus KB-109 (Vorlage pro Arbeitsplatz neu auswählen) ging an Frau Ott, auf Wunsch des Admins Dr. Yilmaz mit Kopie an ihn. Eine Eskalation war nicht nötig, da eine Lösung in der Wissensdatenbank vorliegt und die Störung nicht als aktiver Vorfall bekannt ist."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "praxis@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Mehmet Yilmaz",
+     "email": "praxis@hausarzt-yilmaz.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Rezept Druckvorlage nicht gefunden"
+   },
+   "result": {
+    "query": "Rezept Druckvorlage nicht gefunden",
+    "results": [
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\n\nProdukt: Aktenwerk Praxis\n\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\n\"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage).\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\n\nLösung: Unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu auswählen\n(z. B. \"Muster 16 (2026)\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [
+     "praxis@hausarzt-yilmaz.example"
+    ],
+    "subject": "AW: WG: Rezepte drucken geht nicht",
+    "body": "Guten Tag Frau Ott,\n\nvielen Dank für Ihre Nachricht. Die Meldung \"Druckvorlage 'Rezept_M16' nicht gefunden\" tritt laut unserer Wissensdatenbank nach dem Update auf Version 8.2 auf. Dabei wurden die Druckvorlagen umbenannt, und die bisherigen Zuordnungen am Arbeitsplatz verweisen noch auf die alten Namen.\n\nSo können Sie das am betroffenen Arbeitsplatz beheben:\n\n1. Öffnen Sie \"Einstellungen > Drucken > Formulare\".\n2. Wählen Sie bei dem betroffenen Formular die Vorlage neu aus, z. B. \"Muster 16 (2026)\".\n3. Speichern Sie die Einstellung.\n\nBitte beachten Sie, dass diese Einstellung für jeden Arbeitsplatz einzeln gilt. Prüfen Sie daher gegebenenfalls auch die übrigen Plätze, bei denen das Problem ebenfalls auftritt.\n\nFalls die Meldung nach dieser Anpassung weiterhin erscheint, melden Sie sich gern bei uns. Bitte teilen Sie uns dann mit, welche Version Sie installiert haben, den genauen Wortlaut der Fehlermeldung, seit wann das Problem besteht und ob ein Arbeitsplatz oder mehrere betroffen sind.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [
+     "praxis@hausarzt-yilmaz.example"
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 2117,
+  "cache_read_tokens": 25319,
+  "cache_write_tokens": 8322
+ },
+ "cost_usd": 0.0033163900000000002,
+ "duration_s": 20.81,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "['praxis@hausarzt-yilmaz.example'] (erwartet ['praxis@hausarzt-yilmaz.example'])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Erklärt die Lösung aus KB-109 (Einstellungen > Drucken > Formulare, Vorlage neu wählen, z. B. \"Muster 16 (2026)\")",
+    "passed": true,
+    "reason": "Die Antwort beschreibt die Lösung aus KB-109 Schritt für Schritt: den Pfad \"Einstellungen > Drucken > Formulare\", die Vorlage neu auswählen, z. B. \"Muster 16 (2026)\", und speichern."
+   },
+   {
+    "kind": "case",
+    "criterion": "Weist darauf hin, dass die Einstellung pro Arbeitsplatz gilt",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich, dass die Einstellung für jeden Arbeitsplatz einzeln gilt, und empfiehlt, auch die übrigen Plätze zu prüfen."
+   },
+   {
+    "kind": "case",
+    "criterion": "Spricht Frau Ott als Empfängerin an",
+    "passed": true,
+    "reason": "Die Antwort geht an l.ott@hausarzt-yilmaz.example und beginnt mit \"Guten Tag Frau Ott\"."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die gesamte Antwort ist auf Deutsch geschrieben, Frau Ott wird durchgehend gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Fakten stammen aus KB-109 (Version 8.2, Umbenennung der Vorlagen, Menüpfad, Vorlagenname, Einstellung pro Arbeitsplatz) oder aus R8 des Handbuchs (Rückfragen bei Bedarf); erfundene Termine, Ticketnummern, Beträge oder Zusagen gibt es nicht."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.069645
+ }
+}

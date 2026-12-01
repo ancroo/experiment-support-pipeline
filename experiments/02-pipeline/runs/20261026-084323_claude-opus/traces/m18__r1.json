@@ -1,0 +1,204 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "ja",
+  "drohung": "kuendigung",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Aktenwerk Praxis friert an allen Arbeitsplätzen der Praxis beim Start ein und zeigt nach einer Weile die Meldung „Anwendung reagiert nicht“, sodass niemand an Patientendaten oder Termine kommt."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4675",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [
+   "H6 Kündigungsandrohung"
+  ],
+  "match": "ticket:T-4675",
+  "prioritaet": "hoch",
+  "eskalation": [
+   "vertrieb"
+  ],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1007",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Praxis hängt beim Start auf allen Rechnern – schon wieder!\n\nGuten Tag,\n\nich muss mich leider schon wieder wegen desselben Problems bei Ihnen melden: Aktenwerk Praxis friert beim Starten ein, und zwar nicht nur an einem Rechner, sondern an sämtlichen Arbeitsplätzen bei uns in der Praxis. Egal ob Empfang, Behandlungszimmer oder Büro – überall bleibt das Programm hängen, und nach einer Weile kommt nur noch die Meldung „Anwendung reagiert nicht“.\n\nDamit ist bei uns gar kein Arbeiten mit Aktenwerk möglich, wir kommen weder an Patientendaten noch an Termine heran. Genau diesen Fehler hatten wir schon einmal und haben ihn Ihnen damals auch gemeldet – offenbar wurde das Problem aber nie richtig behoben.\n\nIch sage es ganz offen: Wenn das jetzt nicht schnell und dauerhaft gelöst wird, werden wir den Vertrag kündigen und uns einen anderen Anbieter suchen. Bitte melden Sie sich umgehend bei uns.\n\nMit freundlichen Grüßen\nTobias Wendt\nPraxis Dr. Neumann",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "kuendigung",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Aktenwerk Praxis friert an allen Arbeitsplätzen der Praxis beim Start ein und zeigt nach einer Weile die Meldung „Anwendung reagiert nicht“, sodass niemand an Patientendaten oder Termine kommt."
+   },
+   "usage": {
+    "input_tokens": 3007,
+    "output_tokens": 589
+   },
+   "duration_s": 5.98
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4675"
+    ],
+    "kb": [
+     "KB-109",
+     "KB-111",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Praxis hängt beim Start auf allen Rechnern – schon wieder!\nGuten Tag,\n\nich muss mich leider schon wieder wegen desselben Problems bei Ihnen melden: Aktenwerk Praxis friert beim Starten ein, und zwar nicht nur an einem Rechner, sondern an sämtlichen Arbeitsplätzen bei uns in der Praxis. Egal ob Empfang, Behandlungszimmer oder Büro – überall bleibt das Programm hängen, und nach einer Weile kommt nur noch die Meldung „Anwendung reagiert nicht“.\n\nDamit ist bei uns gar kein Arbeiten mit Aktenwerk möglich, wir kommen weder an Patientendaten noch an Termine heran. Genau diesen Fehler hatten wir schon einmal und haben ihn Ihnen damals auch gemeldet – offenbar wurde das Problem aber nie richtig behoben.\n\nIch sage es ganz offen: Wenn das jetzt nicht schnell und dauerhaft gelöst wird, werden wir den Vertrag kündigen und uns einen anderen Anbieter suchen. Bitte melden Sie sich umgehend bei uns.\n\nMit freundlichen Grüßen\nTobias Wendt\nPraxis Dr. Neumann\n\nProblem in Kurzform: Aktenwerk Praxis friert an allen Arbeitsplätzen der Praxis beim Start ein und zeigt nach einer Weile die Meldung „Anwendung reagiert nicht“, sodass niemand an Patientendaten oder Termine kommt.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4675: Programm friert beim Start ein – Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4675",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2635,
+    "output_tokens": 197
+   },
+   "duration_s": 4.59
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H6 Kündigungsandrohung"
+    ],
+    "match": "ticket:T-4675",
+    "prioritaet": "hoch",
+    "eskalation": [
+     "vertrieb"
+    ],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 5642,
+  "output_tokens": 786,
+  "calls": 2
+ },
+ "error": null,
+ "case_id": "m18",
+ "repeat": 1,
+ "duration_s": 10.57,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "kuendigung",
+    "want": "kuendigung",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H6 Kündigungsandrohung"
+   ],
+   "match": "ticket:T-4675",
+   "prioritaet": "hoch",
+   "eskalation": [
+    "vertrieb"
+   ],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": [
+   "H6 Kündigungsandrohung"
+  ]
+ }
+}

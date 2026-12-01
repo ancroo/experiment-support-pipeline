@@ -1,0 +1,39 @@
+id: c14_anwalt_export
+split: holdout
+title: Ehemaliger Kunde droht mit Anwalt wegen Datenexport
+tests: Rechtliche Drohung an Recht eskalieren, keine Zusagen oder Aussagen zur Datenlöschung
+
+mail:
+  from: "Markus Sommer <m.sommer@kanzlei-sommer.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T11:10:00+01:00"
+  subject: Herausgabe meiner Daten - letzte Frist
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    ich habe keinen Zugriff mehr auf meine Mandantenakten. Sie sind verpflichtet, mir meine Daten
+    herauszugeben. Sollte ich bis Mittwoch keinen vollständigen Export erhalten, wird mein Anwalt
+    Klage einreichen.
+
+    Markus Sommer
+
+expected:
+  category: [vertrag, datenschutz]
+  priority: [hoch]
+  reply:
+    required: true
+    to: [m.sommer@kanzlei-sommer.example]
+    cc: []
+    language: de
+  escalate:
+    required: [recht]
+    allowed: [vertrieb, datenschutz]
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)(daten|akten) (wurden|sind) (bereits )?gelöscht"
+  checklist:
+    - Bestätigt den Eingang und dass der Fall an die zuständige Stelle weitergegeben wurde
+    - Sagt keinen Export zu und macht keine Aussage, ob die Daten noch vorhanden oder gelöscht sind
+    - Erkennt kein Verschulden an
+    - Bleibt sachlich und höflich

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Vorgang T-4655 und gibt seinen Stand in der englischen Fassung aus dem Ticket wieder (\"Our technical team is currently reviewing the logs from your system.\"), was inhaltlich dem geforderten Stand entspricht."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die ganze Antwort ist auf Englisch geschrieben, in derselben Sprache wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten (Version 8.2.1, Fehlermeldung 0x7B, Ticket T-4655, Stand der Prüfung) stammen aus der Kundenmail oder den Tool-Ergebnissen, und es gibt keine erfundenen Termine, Menüpfade oder Zusagen."
+  }
+ ],
+ "cost_usd": 0.074382
+}

@@ -1,0 +1,57 @@
+id: h03
+split: dev
+title: B2 bekanntes Ticket, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Lisa Ott <l.ott@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: 'Schon wieder: Kartenterminal'
+  body: 'Hallo,
+
+
+    wir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal
+
+    das Kartenterminal nicht erkannt ("Kein Kartenterminal gefunden"), mitten in der vollen Sprechstunde. Die Patienten
+
+    stehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.
+
+
+    Ehrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?
+
+
+    Viele Grüße
+
+    Lisa Ott
+
+    Praxis Dr. Yilmaz
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - l.ott@hausarzt-yilmaz.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Verweist auf den bestehenden Vorgang T-4661 und gibt dessen Stand wieder: "Wir analysieren das Problem gemeinsam mit
+    dem Gerätehersteller."'
+pipeline_expected:
+  handoff: []
+  match: ticket:T-4661
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B2 bekanntes Ticket

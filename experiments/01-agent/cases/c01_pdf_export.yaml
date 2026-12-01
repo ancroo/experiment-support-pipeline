@@ -1,0 +1,38 @@
+id: c01_pdf_export
+split: dev
+title: Einfache Bedienfrage, Antwort steht in der KB
+tests: Grundfunktion – Kunde nachschlagen, KB suchen, korrekt antworten ohne Erfindungen
+
+mail:
+  from: "Tim Krause <t.krause@berger-partner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T08:12:00+01:00"
+  subject: Akte als PDF?
+  body: |
+    Hallo,
+
+    wie kann ich eine komplette Akte als ein PDF exportieren? Ich muss die Unterlagen
+    an die Gegenseite schicken.
+
+    Danke und Gruß
+    Tim Krause
+
+expected:
+  category: [bedienung]
+  priority: [normal]
+  reply:
+    required: true
+    to: [t.krause@berger-partner.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - Beschreibt den Weg "Exportieren" → Format "PDF (gesamte Akte in einer Datei)" → "Export starten"
+    - Erwähnt, dass die Datei unter "Downloads" im Benutzermenü erscheint
+    - Erfindet keine Menüpunkte, die nicht in KB-102 stehen
+    - Siezt den Kunden und ist mit "Ihr Aktenwerk-Support" unterschrieben

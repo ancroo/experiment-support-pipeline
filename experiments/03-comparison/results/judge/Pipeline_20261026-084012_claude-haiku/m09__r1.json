@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-104 sinngemäß vollständig wieder: \"Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\"",
+   "passed": true,
+   "reason": "Die Antwort gibt die Lösung aus KB-104 wörtlich und vollständig wieder: neues Kartenzertifikat beim Kartenanbieter beantragen, dann unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat entfernen und das neue hinterlegen."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist durchgehend auf Deutsch geschrieben."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Der einzige Menüpfad stammt aus KB-104, und es kommen keine erfundenen Beträge, Termine, Ticketnummern oder Zusagen vor; der Hinweis, dass nur der eigene Arbeitsplatz betroffen ist, gibt lediglich die Angaben aus der Kundenmail wieder."
+  }
+ ],
+ "cost_usd": 0.07927
+}

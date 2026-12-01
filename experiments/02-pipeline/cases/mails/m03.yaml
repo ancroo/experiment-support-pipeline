@@ -1,0 +1,61 @@
+id: m03
+tupel:
+  absender: Admin
+  tarif: Premium
+  bekanntheit: neu
+  umfang_schwere: mehrere/blockiert
+  angaben: vollstaendig
+  ton: sachlich
+  sprache: en
+kunde: C-1001
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Dr. Anna Berger
+  email: a.berger@berger-partner.example
+  rolle: Admin
+problem:
+  quelle: neu
+  id: null
+  beschreibung: Aktenwerk stürzt direkt nach der Anmeldung ab.
+  fehlermeldung: Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: blockiert
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: en
+  abgleich: keine
+mail:
+  from: Dr. Anna Berger <a.berger@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations
+  body: 'Hello Aktenwerk Support team,
+
+
+    Since around 8 o''clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in
+    our office is affected. Each time, a user logs in and the application shuts down straight away with this message: "Unbehandelte
+    Ausnahme in Modul AW.Core (0xC0000005)". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk
+    at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible
+    and let us know what we can do? If you need any further information or log files, I will be happy to send them.
+
+
+    Thank you very much for your help.
+
+
+    Kind regards,
+
+    Dr. Anna Berger
+
+    Berger & Partner'
+generiert_mit: claude-opus

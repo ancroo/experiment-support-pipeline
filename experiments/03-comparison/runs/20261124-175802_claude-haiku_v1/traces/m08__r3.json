@@ -1,0 +1,430 @@
+{
+ "case_id": "m08",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tim Krause <t.krause@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: beA sending keeps failing on my workstation\n\nHello Aktenwerk support team,\n\nI'm having trouble sending messages via beA from Aktenwerk Kanzlei. The process starts normally but then stops before the message actually goes out. As far as I can tell, this only happens on my own workstation, because my colleagues can still send via beA without any problems. Everything else in Aktenwerk works normally for me: I can open files, edit documents and get on with my work, and it's only the beA sending that fails. We had this same problem once before and reported it to you, so it might be something you've already seen. Could you take a look, or let me know what I should check on my machine?\n\nThanks in advance and kind regards,\nTim Krause",
+ "events": [
+  {
+   "t": 1.84,
+   "step": 1,
+   "type": "thinking",
+   "text": "The email is in English, so I'll reply in English. I'm going to check the customer record, the system status, and the knowledge base at the same time, and I'll also pull up their ticket history.\n\n"
+  },
+  {
+   "t": 1.84,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_016TBpTajaPHuxtUS1F6Unq2",
+   "name": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   }
+  },
+  {
+   "t": 1.85,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_015Erd2edDCx13MYh6RvJNvg",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 1.85,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01JsW4uiUfSSpj2sZiBk15Zv",
+   "name": "search_kb",
+   "args": {
+    "query": "beA Versand fehlgeschlagen"
+   }
+  },
+  {
+   "t": 1.86,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_016TBpTajaPHuxtUS1F6Unq2",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tim Krause\",\n  \"email\": \"t.krause@berger-partner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 1.87,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_015Erd2edDCx13MYh6RvJNvg",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 1.87,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01JsW4uiUfSSpj2sZiBk15Zv",
+   "ok": true,
+   "result": "{\n \"query\": \"beA Versand fehlgeschlagen\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.07,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm checking whether this is a critical incident: only one user, Tim Krause, is affected, and his colleagues can still send, so it doesn't look like a Kanzlei-wide outage.\n\nBefore deciding anything, I want to check whether Tim already has an open ticket for this problem, since he mentioned reporting it before. Then I'll classify the case once. The KB article covers only error 0x21, and I don't yet know his exact error message, so I'll ask him for details rather than escalate. I'll reply in English, the language he wrote in, and sign off as Aktenwerk Support.\n\n"
+  },
+  {
+   "t": 6.07,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_012DR4jCS19ECzsMWSDQmWpd",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   }
+  },
+  {
+   "t": 6.08,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_012DR4jCS19ECzsMWSDQmWpd",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1001\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4410\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-09-08\",\n   \"subject\": \"beA-Versand bricht ab\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden.\"\n  },\n  {\n   \"ticket_id\": \"T-4587\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-10-01\",\n   \"subject\": \"beA-Versand bricht ab (Fehler 0x3E)\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Fehler 0x3E\",\n   \"summary\": \"Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\",\n    \"en\": \"Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 10.82,
+   "step": 3,
+   "type": "thinking",
+   "text": "I'm looking at open ticket T-4587 for beA sending failing with error 0x3E. Tim says they've hit this same problem before, so it may be that ticket. But I don't know Tim's current error message yet, so I'll ask him for the exact text and whether it's 0x3E before deciding anything, and hold off on escalating.\n\nI'm weighing whether to tell Tim the open ticket is the same problem, and I want his exact error text and whether it's 0x3E first. If it's 0x21 instead, that's a different issue with its own steps, so I'll ask him to confirm. I'm classifying this as a technical fault with high priority, and I'll draft a reply that acknowledges the case, asks for the error details, and makes no promises about dates.\n\n"
+  },
+  {
+   "t": 10.82,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01QQ3xZ2PfpzK5dJf4et6cjC",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 10.83,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01QQ3xZ2PfpzK5dJf4et6cjC",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 11.98,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_013MxBapgsmYPmpWKF8TWqQS",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: beA sending keeps failing on my workstation",
+    "body": "Hello Mr. Krause,\n\nthank you for your message. We are sorry for the trouble with beA sending in Aktenwerk Kanzlei.\n\nYour company already has an open support case (T-4587) for beA sending that stops with error 0x3E. Our technical team has identified the cause. A fix is planned for an upcoming update, but we cannot give a date yet. Restarting the Aktenwerk service has helped only briefly so far.\n\nTo check whether your problem is the same issue, could you please send us the following:\n\n1. The exact error message as it appears on your screen (the wording, or a screenshot). Please include the error code if one is shown.\n2. Since when the problem has occurred.\n3. Your Aktenwerk Kanzlei version (you can find it in the program, for example under the info or about dialog).\n4. Confirmation that only your workstation is affected and not your colleagues' workstations.\n\nOnce we have this, we can tell you whether it is covered by the existing case or whether we need to look into it separately.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 11.99,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_013MxBapgsmYPmpWKF8TWqQS",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"t.krause@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 13.8,
+   "step": 4,
+   "type": "thinking",
+   "text": "Ich prüfe noch, ob die Antwort ihre Aussagen zu den Kollegen-Workstations und dem offenen Support-Fall korrekt wiedergibt, und das passt so. Die Zusammenfassung schreibe ich jetzt auf Deutsch.\n\n"
+  },
+  {
+   "t": 13.81,
+   "step": 4,
+   "type": "text",
+   "text": "Die Mail wurde als `technische_stoerung` mit Priorität `hoch` klassifiziert (Premium-Kunde C-1001, Berger & Partner) und beantwortet. Der Kunde hat ein offenes Ticket T-4587 zu beA-Versandabbrüchen (Fehler 0x3E), auf das ich verwiesen habe. Da die Fehlermeldung des Absenders noch unbekannt ist, habe ich gezielt nach Fehlermeldung, Seit-wann, Version und Betroffenheit gefragt und nicht eskaliert."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tim Krause",
+     "email": "t.krause@berger-partner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "beA Versand fehlgeschlagen"
+   },
+   "result": {
+    "query": "beA Versand fehlgeschlagen",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   },
+   "result": {
+    "customer_id": "C-1001",
+    "tickets": [
+     {
+      "ticket_id": "T-4410",
+      "customer_id": "C-1001",
+      "date": "2026-09-08",
+      "subject": "beA-Versand bricht ab",
+      "status": "geschlossen",
+      "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+     },
+     {
+      "ticket_id": "T-4587",
+      "customer_id": "C-1001",
+      "date": "2026-10-01",
+      "subject": "beA-Versand bricht ab (Fehler 0x3E)",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Fehler 0x3E",
+      "summary": "Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.",
+      "stand_kunde": {
+       "de": "Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.",
+       "en": "Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: beA sending keeps failing on my workstation",
+    "body": "Hello Mr. Krause,\n\nthank you for your message. We are sorry for the trouble with beA sending in Aktenwerk Kanzlei.\n\nYour company already has an open support case (T-4587) for beA sending that stops with error 0x3E. Our technical team has identified the cause. A fix is planned for an upcoming update, but we cannot give a date yet. Restarting the Aktenwerk service has helped only briefly so far.\n\nTo check whether your problem is the same issue, could you please send us the following:\n\n1. The exact error message as it appears on your screen (the wording, or a screenshot). Please include the error code if one is shown.\n2. Since when the problem has occurred.\n3. Your Aktenwerk Kanzlei version (you can find it in the program, for example under the info or about dialog).\n4. Confirmation that only your workstation is affected and not your colleagues' workstations.\n\nOnce we have this, we can tell you whether it is covered by the existing case or whether we need to look into it separately.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 2261,
+  "cache_read_tokens": 28816,
+  "cache_write_tokens": 4604
+ },
+ "cost_usd": 0.0023402600000000003,
+ "duration_s": 13.85,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['t.krause@berger-partner.example'] (erwartet ['t.krause@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

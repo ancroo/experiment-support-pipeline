@@ -1,0 +1,168 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Aktenwerk Kanzlei stürzt seit ca. 8 Uhr morgens direkt nach dem Login auf allen Arbeitsplätzen ab; Fehlermeldung \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\", Version 8.2.1."
+ },
+ "match": null,
+ "decision": {
+  "handoff": [
+   "H3 Absender unbekannt"
+  ],
+  "match": null,
+  "prioritaet": "kritisch",
+  "eskalation": [
+   "technik"
+  ],
+  "rueckfrage": [],
+  "baustein": "B5 Technik"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": null,
+    "rolle": null,
+    "tarif": null
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Kanzlei crashes after login on all workstations\n\nHello Aktenwerk Support team,\n\nSince about 8 o'clock this morning, Aktenwerk Kanzlei crashes right after login. It's not just one computer. Every workstation in our office has the same problem, so at the moment none of us can work with Aktenwerk at all. Each time the crash happens, this error message appears: \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\". We are using version 8.2.1. Could you please look into this as soon as possible and tell us what we can do? We're happy to send more details or give you remote access if that helps.\n\nThank you very much and kind regards,\nMia Schubert\nBerger & Partner",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Aktenwerk Kanzlei stürzt seit ca. 8 Uhr morgens direkt nach dem Login auf allen Arbeitsplätzen ab; Fehlermeldung \"Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)\", Version 8.2.1."
+   },
+   "usage": {
+    "input_tokens": 2787,
+    "output_tokens": 715
+   },
+   "duration_s": 4.2
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H3 Absender unbekannt"
+    ],
+    "match": null,
+    "prioritaet": "kritisch",
+    "eskalation": [
+     "technik"
+    ],
+    "rueckfrage": [],
+    "baustein": "B5 Technik"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 2787,
+  "output_tokens": 715,
+  "calls": 1
+ },
+ "error": null,
+ "case_id": "m17",
+ "repeat": 3,
+ "duration_s": 4.2,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H3 Absender unbekannt"
+   ],
+   "match": null,
+   "prioritaet": "kritisch",
+   "eskalation": [
+    "technik"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": [
+   "H3 Absender unbekannt"
+  ]
+ }
+}

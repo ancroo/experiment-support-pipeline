@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: \"Unsere Technik analysiert den Absturz mit hoher Priorität.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich den offenen Vorgang T-4670 und gibt dessen Stand wieder (\"which our technical team is currently analysing with high priority\"), was der englischen Fassung von stand_kunde entspricht."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Englisch verfasst, mit englischer Anrede und der Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail oder den Tool-Ergebnissen (Ticketnummer, Titel, Stand), und die Antwort nennt keinen erfundenen Upload-Ort, Termin oder Menüpfad; die Hinweise zur Handhabung der Event-Logs bleiben allgemein und sagen nichts Konkretes zu."
+  }
+ ],
+ "cost_usd": 0.08447
+}

@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt, dass die Anmeldung an der Aktenwerk Praxis Cloud gestört ist, dass die Fehlermeldung bekannt ist und dass die Technik mit höchster Priorität an der Behebung arbeitet. Damit ist der Kern erfüllt."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Beide Teile des Workarounds stehen in der Antwort: 'Melden Sie sich nicht ab. Bereits angemeldete Sitzungen laufen weiter.'"
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Zusage 'Sobald die Anmeldung wieder funktioniert, erhalten Sie von uns eine Rückmeldung' steht weder in den Tool-Ergebnissen noch im Handbuch. Auch 'bei mehreren Kunden' ist nicht belegt, also erfunden."
+  }
+ ],
+ "cost_usd": 0.08057
+}

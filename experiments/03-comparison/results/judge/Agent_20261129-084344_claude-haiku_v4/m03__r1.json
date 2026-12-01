@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich: \"We have forwarded your request to our technical team with priority critical\", und die Eskalation an die Technik ist auch belegt."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die ganze Antwort einschließlich Signatur \"Your Aktenwerk Support\" ist ebenfalls auf Englisch."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Angaben stammen aus der Kundenmail (Version, Fehlermeldung, ca. 8 Uhr, alle Arbeitsplätze, Log-Dateien) oder aus dem Handbuch (Priorität kritisch, Übergabe an die Technik); Termine, Ticketnummern, Menüpfade oder Zusagen sind nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.079734
+}

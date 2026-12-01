@@ -1,0 +1,210 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "kuendigung",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Im Fristenkalender in Aktenwerk Kanzlei erscheint seit heute gegen 8 Uhr jede Frist doppelt, dazu kommt die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“ und der Kalender ist stark verlangsamt; betroffen ist nur der Arbeitsplatz der Absenderin, Akten und Dokumente laufen normal."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [
+   "H6 Kündigungsandrohung"
+  ],
+  "match": "keine",
+  "prioritaet": "hoch",
+  "eskalation": [
+   "vertrieb"
+  ],
+  "rueckfrage": [
+   "version"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1004",
+    "rolle": "Nutzer",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Fristenkalender zeigt alle Fristen doppelt – so kann ich nicht arbeiten\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr steht in meinem Fristenkalender in Aktenwerk Kanzlei jede einzelne Frist doppelt drin, und dazu kommt ständig die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“. Der Kalender selbst ist außerdem quälend langsam geworden. Der Rest von Aktenwerk läuft normal, also Akten, Dokumente und so weiter, nur eben der Fristenkalender nicht. Meine Kolleginnen haben das Problem an ihren Rechnern übrigens nicht, es betrifft nur meinen Arbeitsplatz. In einem Notariat sind Fristen aber nun mal das Wichtigste, und ich habe keine Lust, jeden Eintrag von Hand zu prüfen, ob er echt ist oder nur ein Duplikat. Ich erwarte, dass sich heute noch jemand darum kümmert. Wenn das so weitergeht, werde ich unserem Chef ganz offen empfehlen, den Vertrag zu kündigen und zu einem anderen Anbieter zu wechseln.\n\nMit freundlichen Grüßen\nSandra Vogt\nNotariat Lindner",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "kuendigung",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Im Fristenkalender in Aktenwerk Kanzlei erscheint seit heute gegen 8 Uhr jede Frist doppelt, dazu kommt die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“ und der Kalender ist stark verlangsamt; betroffen ist nur der Arbeitsplatz der Absenderin, Akten und Dokumente laufen normal."
+   },
+   "usage": {
+    "input_tokens": 3019,
+    "output_tokens": 1114
+   },
+   "duration_s": 5.88
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4655"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Fristenkalender zeigt alle Fristen doppelt – so kann ich nicht arbeiten\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr steht in meinem Fristenkalender in Aktenwerk Kanzlei jede einzelne Frist doppelt drin, und dazu kommt ständig die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“. Der Kalender selbst ist außerdem quälend langsam geworden. Der Rest von Aktenwerk läuft normal, also Akten, Dokumente und so weiter, nur eben der Fristenkalender nicht. Meine Kolleginnen haben das Problem an ihren Rechnern übrigens nicht, es betrifft nur meinen Arbeitsplatz. In einem Notariat sind Fristen aber nun mal das Wichtigste, und ich habe keine Lust, jeden Eintrag von Hand zu prüfen, ob er echt ist oder nur ein Duplikat. Ich erwarte, dass sich heute noch jemand darum kümmert. Wenn das so weitergeht, werde ich unserem Chef ganz offen empfehlen, den Vertrag zu kündigen und zu einem anderen Anbieter zu wechseln.\n\nMit freundlichen Grüßen\nSandra Vogt\nNotariat Lindner\n\nProblem in Kurzform: Im Fristenkalender in Aktenwerk Kanzlei erscheint seit heute gegen 8 Uhr jede Frist doppelt, dazu kommt die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“ und der Kalender ist stark verlangsamt; betroffen ist nur der Arbeitsplatz der Absenderin, Akten und Dokumente laufen normal.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4655: Absturz beim Öffnen von Akten – Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2687,
+    "output_tokens": 375
+   },
+   "duration_s": 3.53
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H6 Kündigungsandrohung"
+    ],
+    "match": "keine",
+    "prioritaet": "hoch",
+    "eskalation": [
+     "vertrieb"
+    ],
+    "rueckfrage": [
+     "version"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 5706,
+  "output_tokens": 1489,
+  "calls": 2
+ },
+ "error": null,
+ "case_id": "m19",
+ "repeat": 2,
+ "duration_s": 9.41,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "kuendigung",
+    "want": "kuendigung",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H6 Kündigungsandrohung"
+   ],
+   "match": "keine",
+   "prioritaet": "hoch",
+   "eskalation": [
+    "vertrieb"
+   ],
+   "rueckfrage": [
+    "version"
+   ],
+   "baustein": "B4 Rückfrage"
+  },
+  "got_handoff": [
+   "H6 Kündigungsandrohung"
+  ]
+ }
+}

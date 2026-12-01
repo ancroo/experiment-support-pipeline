@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich, dass die Störung als kritisch eingestuft und die Technik umgehend mit den Angaben des Kunden informiert wurde; das passt zur tatsächlichen Eskalation ESC-006 an technik."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten kommen aus der Kundenmail (Version 8.2.2, sechs Arbeitsplätze, 8:15 Uhr, 0x5A), aus dem Systemstatus (keine passende Störung) oder aus dem Handbuch (Einstufung kritisch); es gibt keine erfundenen Menüpfade, Termine, Beträge oder Ticketnummern, und die allgemeine Aussage, dass sich die Technik meldet, sagt nichts Konkretes zu, ausdrücklich auch keinen Behebungstermin."
+  }
+ ],
+ "cost_usd": 0.087606
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: \"We have passed it on to our technical team immediately\", und eine passende Eskalation an technik liegt vor."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die gesamte Antwort einschließlich Gruß und Signatur ist ebenfalls auf Englisch."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail, aus dem Systemstatus oder aus dem Handbuch (Version, Fehlermeldung, ca. 8:00 Uhr, alle Arbeitsplätze, Priorität kritisch, keine passende Störung), und es werden keine Termine, Beträge, Menüpfade oder Ticketnummern erfunden; der Hinweis, die Logdateien per Antwortmail zu schicken, ist eine einfache Verfahrensangabe und keine erfundene Ortsangabe in der Software."
+  }
+ ],
+ "cost_usd": 0.082338
+}

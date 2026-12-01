@@ -1,0 +1,89 @@
+{
+ "case_id": "m20",
+ "repeat": 2,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein Rechner.\n\nSonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben Aktenwerk Praxis in der Version 8.2.1 im Einsatz.\n\nKönnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.\n\nVielen Dank und freundliche Grüße\nDr. Mehmet Yilmaz\nHausarztpraxis Yilmaz",
+ "events": [
+  {
+   "t": 0.58,
+   "step": 1,
+   "type": "text",
+   "text": "You've hit your session limit · resets 9:20pm (Europe/Berlin)"
+  }
+ ],
+ "actions": [],
+ "steps": 1,
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0
+ },
+ "cost_usd": 0,
+ "duration_s": 0.6,
+ "error": "ResultError: Claude Code returned an error result: You've hit your session limit · resets 9:20pm (Europe/Berlin) (exit code: 1)",
+ "grade": {
+  "passed": false,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": false,
+    "detail": "0 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": false,
+    "detail": "None (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": false,
+    "detail": "None (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": false,
+    "detail": "0 Antworten",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": false,
+    "detail": "fehlt: ['technik']",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 1
+  },
+  "tool_calls": 0,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

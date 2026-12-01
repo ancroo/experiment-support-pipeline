@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort bezeichnet die verlangsamte Volltextsuche ausdrücklich als bekannte Störung (INC-77) und schreibt, dass das technische Team an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Der Workaround wird inhaltlich korrekt genannt: Die Suche nach Aktenzeichen (file number) ist nicht betroffen und funktioniert normal."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die gesamte Antwort einschließlich Signatur ist auf Englisch."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus dem Systemstatus: Beginn 7:40 Uhr, INC-77, Status, Workaround und nächstes Update um 11:00 Uhr; es gibt keinen Behebungstermin, keine erfundenen Menüpfade und keine weiteren Zusagen."
+  }
+ ],
+ "cost_usd": 0.079374
+}

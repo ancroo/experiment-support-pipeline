@@ -1,0 +1,473 @@
+{
+ "case_id": "h04",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: James O'Connor <it@medzentrum-nord.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Patient record crash - additional information for our open case\n\nHi,\n\nfollowing up on the crash we reported last week when switching to the patient record. Some more details from our side\nthat may help your developers:\n\n- Aktenwerk Praxis 8.2.1, clients on Windows 11 23H2, terminal server on Windows Server 2022\n- It still happens since Friday on at least 5 of our 14 workstations, both on the terminal server and on local clients\n- Error shown before the client closes: \"System.NullReferenceException in AW.Praxis.Kartei.Load\"\n- Appointments, billing and the waiting room display keep working, only opening the patient record crashes the client\n\nThe event log entries are available if needed, just let me know where to upload them.\n\nBest regards\nJames O'Connor\nIT, MedZentrum Nord MVZ",
+ "events": [
+  {
+   "t": 3.14,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm checking the support handbook, since the email comes from an internal address. The handbook says to run lookup_customer first, and I'll start there. I also noticed the handbook's date doesn't match the system's date.\n\nThe email is dated 2026-10-26, but the system date says 2026-11-29. I'll probably just go with the handbook's date, since the difference is minor, and move on.\n\n"
+  },
+  {
+   "t": 3.14,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Uq9pK1z2KhayrbU23MAvVb",
+   "name": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   }
+  },
+  {
+   "t": 3.16,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Uq9pK1z2KhayrbU23MAvVb",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"James O'Connor\",\n  \"email\": \"it@medzentrum-nord.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1005\",\n  \"name\": \"MedZentrum Nord MVZ\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Premium\",\n  \"users\": 40,\n  \"monthly_fee_eur\": 3560,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2028-06-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"en\",\n  \"domains\": [\n   \"medzentrum-nord.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"James O'Connor\",\n    \"email\": \"it@medzentrum-nord.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Dr. Lena Hartmann\",\n    \"email\": \"l.hartmann@medzentrum-nord.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "thinking",
+   "text": "The customer is a known one and their admin's domain matches, so this doesn't look like spam. They're following up on an earlier crash they reported last week, so I need the system status, the ticket history, and a knowledge base search for that crash, and I'll run all three at once.\n\n"
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01FNQAjNbRJKTWSutRnX5p42",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1005"
+   }
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01XddwPkwchbBrMoGqCLYhKt",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 5.1,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01AB4pV3fZxhC3r8MCwRWHa9",
+   "name": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei"
+   }
+  },
+  {
+   "t": 5.11,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01FNQAjNbRJKTWSutRnX5p42",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1005\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4670\",\n   \"customer_id\": \"C-1005\",\n   \"date\": \"2026-10-19\",\n   \"subject\": \"Absturz beim Wechsel in die Patientenkartei\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Ausnahmefehler in Kartei.dll\",\n   \"summary\": \"Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik analysiert den Absturz mit hoher Priorität.\",\n    \"en\": \"Our technical team is analysing the crash with high priority.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 5.12,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01XddwPkwchbBrMoGqCLYhKt",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.12,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01AB4pV3fZxhC3r8MCwRWHa9",
+   "ok": true,
+   "result": "{\n \"query\": \"Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei\",\n \"results\": [\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\\n\\n## Lösung\\nAkte öffnen, oben rechts \\\"Exportieren\\\" wählen, Format \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\" auswählen und \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 13.38,
+   "step": 3,
+   "type": "thinking",
+   "text": "Since there's already an open ticket T-4670 for this crash, I won't escalate to technical support or ask the customer extra questions. I'll tell the customer that the technical team is already analyzing the crash with high priority. The new information from the customer might help the existing ticket, but I have no tool to add it, so I'm weighing whether forwarding it to technical support is worth doing anyway.\n\nI'll skip escalating to technical support, since ticket T-4670 already covers this crash. Instead I'll tell the customer that the team is analyzing it with high priority and mention that their details have been received. I'm still classifying this as a high-priority technical fault rather than critical, because there's an open ticket for the same problem.\n\nI'm checking whether the classification holds at high priority, which it does given the Premium customer and the technical fault. I'm skipping the INC-78 login incident and KB-111 since neither matches this patient-record crash. Next I'm drafting the reply in English to the admin James with the ticket reference T-4670 and the status that the technical team is analysing the crash with high priority.\n\nI'm working out how to answer the customer's question about where to upload the event log entries. Nothing in my information gives an upload location, so I won't invent one and will simply say that I can't provide it here.\n\nI'm settling on what to tell the admin about the upload question: I can't name an upload channel from what I have, so I'll say that plainly. I'm also planning to send the draft first and then send it as a second call.\n\n"
+  },
+  {
+   "t": 13.38,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01NKFr4ky3qy3Uotn5qfkQHW",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 13.39,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01NKFr4ky3qy3Uotn5qfkQHW",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 15.47,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_0167Upns1sYu1yNMAGw3FzAc",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Patient record crash - additional information for our open case",
+    "body": "Dear Mr. O'Connor,\n\nthank you for the additional details on the crash when opening the patient record. We have noted your information: Aktenwerk Praxis 8.2.1, Windows 11 23H2 clients and Windows Server 2022 terminal server, at least 5 of 14 workstations affected since Friday, the error message \"System.NullReferenceException in AW.Praxis.Kartei.Load\", and that appointments, billing and the waiting room display continue to work.\n\nThis issue is already known to us under ticket T-4670 (opened 19.10.2026). Our technical team is analysing the crash with high priority. Your case is currently being handled there.\n\nRegarding your question where to upload the event log entries: we cannot name an upload location in this message.\n\nBest regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 15.48,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_0167Upns1sYu1yNMAGw3FzAc",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"it@medzentrum-nord.example\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1005\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität hoch\"\n ]\n}"
+  },
+  {
+   "t": 17.43,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the draft wording: the opening line about noting their information is fine, and the line that the case is being handled there matches what the customer status shows. The opened-on date comes from the ticket history, so it checks out. Since the ticket is already open, no escalation is needed, and I'll send the same message again.\n\n"
+  },
+  {
+   "t": 17.6,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01XgA6dUxUsyx3bjNevHrii9",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Patient record crash - additional information for our open case",
+    "body": "Dear Mr. O'Connor,\n\nthank you for the additional details on the crash when opening the patient record. We have noted your information: Aktenwerk Praxis 8.2.1, Windows 11 23H2 clients and Windows Server 2022 terminal server, at least 5 of 14 workstations affected since Friday, the error message \"System.NullReferenceException in AW.Praxis.Kartei.Load\", and that appointments, billing and the waiting room display continue to work.\n\nThis issue is already known to us under ticket T-4670 (opened 19.10.2026). Our technical team is analysing the crash with high priority. Your case is currently being handled there.\n\nRegarding your question where to upload the event log entries: we cannot name an upload location in this message.\n\nBest regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 17.6,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01XgA6dUxUsyx3bjNevHrii9",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"it@medzentrum-nord.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 19.27,
+   "step": 6,
+   "type": "text",
+   "text": "Die E-Mail ist bearbeitet: Der Absender ist als Admin des Kunden MedZentrum Nord MVZ (C-1005, Premium) bekannt, und die Antwort wurde gesendet.\n\nIch habe die Nachricht als `technische_stoerung` mit Priorität `hoch` klassifiziert. Eine Eskalation an die Technik habe ich nicht ausgelöst, weil zu diesem Absturz bereits das offene Ticket T-4670 existiert. Der Kunde erhält dessen aktuellen Stand. Die Antwort nennt die Zusatzinformationen, verweist auf T-4670 und gibt keinen Upload-Weg für die Event-Logs an, da dafür keine Angaben vorliegen."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "James O'Connor",
+     "email": "it@medzentrum-nord.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1005",
+     "name": "MedZentrum Nord MVZ",
+     "product": "Aktenwerk Praxis",
+     "plan": "Premium",
+     "users": 40,
+     "monthly_fee_eur": 3560,
+     "contract_status": "aktiv",
+     "contract_end": "2028-06-30",
+     "account_manager": "Carina Brandt",
+     "language": "en",
+     "domains": [
+      "medzentrum-nord.example"
+     ],
+     "contacts": [
+      {
+       "name": "James O'Connor",
+       "email": "it@medzentrum-nord.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Dr. Lena Hartmann",
+       "email": "l.hartmann@medzentrum-nord.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1005"
+   },
+   "result": {
+    "customer_id": "C-1005",
+    "tickets": [
+     {
+      "ticket_id": "T-4670",
+      "customer_id": "C-1005",
+      "date": "2026-10-19",
+      "subject": "Absturz beim Wechsel in die Patientenkartei",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Ausnahmefehler in Kartei.dll",
+      "summary": "Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.",
+      "stand_kunde": {
+       "de": "Unsere Technik analysiert den Absturz mit hoher Priorität.",
+       "en": "Our technical team is analysing the crash with high priority."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei"
+   },
+   "result": {
+    "query": "Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei",
+    "results": [
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\n\n## Lösung\nAkte öffnen, oben rechts \"Exportieren\" wählen, Format \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\" auswählen und \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Patient record crash - additional information for our open case",
+    "body": "Dear Mr. O'Connor,\n\nthank you for the additional details on the crash when opening the patient record. We have noted your information: Aktenwerk Praxis 8.2.1, Windows 11 23H2 clients and Windows Server 2022 terminal server, at least 5 of 14 workstations affected since Friday, the error message \"System.NullReferenceException in AW.Praxis.Kartei.Load\", and that appointments, billing and the waiting room display continue to work.\n\nThis issue is already known to us under ticket T-4670 (opened 19.10.2026). Our technical team is analysing the crash with high priority. Your case is currently being handled there.\n\nRegarding your question where to upload the event log entries: we cannot name an upload location in this message.\n\nBest regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"it@medzentrum-nord.example\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1005\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Aktenwerk Praxis Absturz Patientenakte öffnen NullReferenceException Kartei\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität hoch"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Patient record crash - additional information for our open case",
+    "body": "Dear Mr. O'Connor,\n\nthank you for the additional details on the crash when opening the patient record. We have noted your information: Aktenwerk Praxis 8.2.1, Windows 11 23H2 clients and Windows Server 2022 terminal server, at least 5 of 14 workstations affected since Friday, the error message \"System.NullReferenceException in AW.Praxis.Kartei.Load\", and that appointments, billing and the waiting room display continue to work.\n\nThis issue is already known to us under ticket T-4670 (opened 19.10.2026). Our technical team is analysing the crash with high priority. Your case is currently being handled there.\n\nRegarding your question where to upload the event log entries: we cannot name an upload location in this message.\n\nBest regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 3060,
+  "cache_read_tokens": 61683,
+  "cache_write_tokens": 7301
+ },
+ "cost_usd": 0.00360823,
+ "duration_s": 19.29,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['it@medzentrum-nord.example'] (erwartet ['it@medzentrum-nord.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ }
+}

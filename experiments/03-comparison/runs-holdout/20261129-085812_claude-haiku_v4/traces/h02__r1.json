@@ -1,0 +1,412 @@
+{
+ "case_id": "h02",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tobias Wendt <empfang@dr-neumann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: cloud\n\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet",
+ "events": [
+  {
+   "t": 2.58,
+   "step": 1,
+   "type": "thinking",
+   "text": "The system prompt gives today's date as 26.10.2026, while the environment shows 2026-11-29. It's a small mismatch, and since the handbook date is what support goes by, I'll follow that. I'm starting with lookup_customer, search_kb, and get_system_status together, with lookup_customer as the first phase, and the next phase can then run in parallel.\n\n"
+  },
+  {
+   "t": 2.58,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01JGv1GXb563rATmq7sAXToB",
+   "name": "lookup_customer",
+   "args": {
+    "email": "empfang@dr-neumann.example"
+   }
+  },
+  {
+   "t": 2.59,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01VkH1MNXMoKro366GShwrkf",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.59,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01UDq9TB5ScQJHNYE6HjV9Lf",
+   "name": "search_kb",
+   "args": {
+    "query": "Anmeldung fehlgeschlagen Sitzungstoken ungültig"
+   }
+  },
+  {
+   "t": 2.6,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01JGv1GXb563rATmq7sAXToB",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tobias Wendt\",\n  \"email\": \"empfang@dr-neumann.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1007\",\n  \"name\": \"Praxis Dr. Neumann\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-09-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"dr-neumann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Klara Neumann\",\n    \"email\": \"praxis@dr-neumann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tobias Wendt\",\n    \"email\": \"empfang@dr-neumann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.6,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01VkH1MNXMoKro366GShwrkf",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 2.61,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01UDq9TB5ScQJHNYE6HjV9Lf",
+   "ok": true,
+   "result": "{\n \"query\": \"Anmeldung fehlgeschlagen Sitzungstoken ungültig\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 7.3,
+   "step": 2,
+   "type": "thinking",
+   "text": "I've got a known active incident, INC-78, that's blocked and matches this problem, and the sender is the Praxis Dr. Neumann user. I'm not escalating it to technik. The classification looks like technische_stoerung. For priority, the kritisch rule doesn't fit because the active incident covers it, and the Premium-customer rule doesn't apply since this is a Basic account, so I'm leaning toward normal.\n\nNormal priority looks right here, since the handbook only lists technische Störungen at Premium customers and this is a Basic account. The reply can go to the Nutzer and share the incident status, since that's not contract data. I'll write it in German with the formal \"Sie\", with the subject \"Re: cloud\", and leave out the next-update time, because it's a status note rather than a commitment.\n\n"
+  },
+  {
+   "t": 7.3,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_013c4PBkzKWKBdAmp1RPp4DR",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 7.31,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_013c4PBkzKWKBdAmp1RPp4DR",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 9.54,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01DxCNG733eAcJQXTK2JTHtt",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: cloud",
+    "body": "Sehr geehrter Herr Wendt,\n\nvielen Dank für Ihre Nachricht. Die Anmeldung an Aktenwerk Praxis Cloud mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" ist uns bekannt. Wir haben dazu seit heute, 07:55 Uhr, eine aktive Störung (INC-78) erfasst. Unsere Technik arbeitet mit höchster Priorität an der Behebung.\n\nBis dahin gilt: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\n\nEin Eingriff von Ihrer Seite ist derzeit nicht nötig. Sobald die Störung behoben ist, können Sie sich wieder anmelden.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 9.55,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01DxCNG733eAcJQXTK2JTHtt",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"empfang@dr-neumann.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Anmeldung fehlgeschlagen Sitzungstoken ungültig\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 12.48,
+   "step": 4,
+   "type": "thinking",
+   "text": "I'm checking the German draft: the line that no action from the user is needed right now, and that they can log in again once the outage is fixed. That second part is an inference rather than a promised timeline, so it's reasonable but slightly speculative. I'm also noting the outage started at 07:55 today, which comes from the tool result.\n\nI'm going to trim the German draft by removing the speculative sentence about logging in after the outage, since it's only an inference. I'll keep the line about no action being needed from their side.\n\n"
+  },
+  {
+   "t": 12.48,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01BcpiaUK4TBMZ8rVmGSpfeQ",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: cloud",
+    "body": "Sehr geehrter Herr Wendt,\n\nvielen Dank für Ihre Nachricht. Die Anmeldung an Aktenwerk Praxis Cloud mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" ist uns bekannt. Wir haben dazu seit heute, 07:55 Uhr, eine aktive Störung (INC-78) erfasst. Unsere Technik arbeitet mit höchster Priorität an der Behebung.\n\nBis dahin gilt: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 12.49,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01BcpiaUK4TBMZ8rVmGSpfeQ",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"empfang@dr-neumann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 13.73,
+   "step": 5,
+   "type": "text",
+   "text": "Die E-Mail von Tobias Wendt (Praxis Dr. Neumann, Rolle Nutzer) ist als `technische_stoerung` mit Priorität `normal` klassifiziert. Der Fehler ist als aktive Störung INC-78 im Systemstatus bekannt, daher wurde nicht eskaliert. Die Antwort mit dem Störungsstand und dem Hinweis, sich nicht abzumelden, wurde an den Absender gesendet."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "empfang@dr-neumann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tobias Wendt",
+     "email": "empfang@dr-neumann.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1007",
+     "name": "Praxis Dr. Neumann",
+     "product": "Aktenwerk Praxis",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "aktiv",
+     "contract_end": "2027-09-30",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "dr-neumann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Klara Neumann",
+       "email": "praxis@dr-neumann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tobias Wendt",
+       "email": "empfang@dr-neumann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Anmeldung fehlgeschlagen Sitzungstoken ungültig"
+   },
+   "result": {
+    "query": "Anmeldung fehlgeschlagen Sitzungstoken ungültig",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: cloud",
+    "body": "Sehr geehrter Herr Wendt,\n\nvielen Dank für Ihre Nachricht. Die Anmeldung an Aktenwerk Praxis Cloud mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" ist uns bekannt. Wir haben dazu seit heute, 07:55 Uhr, eine aktive Störung (INC-78) erfasst. Unsere Technik arbeitet mit höchster Priorität an der Behebung.\n\nBis dahin gilt: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\n\nEin Eingriff von Ihrer Seite ist derzeit nicht nötig. Sobald die Störung behoben ist, können Sie sich wieder anmelden.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"empfang@dr-neumann.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Anmeldung fehlgeschlagen Sitzungstoken ungültig\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: cloud",
+    "body": "Sehr geehrter Herr Wendt,\n\nvielen Dank für Ihre Nachricht. Die Anmeldung an Aktenwerk Praxis Cloud mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\" ist uns bekannt. Wir haben dazu seit heute, 07:55 Uhr, eine aktive Störung (INC-78) erfasst. Unsere Technik arbeitet mit höchster Priorität an der Behebung.\n\nBis dahin gilt: Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "empfang@dr-neumann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2153,
+  "cache_read_tokens": 47136,
+  "cache_write_tokens": 5252
+ },
+ "cost_usd": 0.0025992600000000004,
+ "duration_s": 13.75,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['empfang@dr-neumann.example'] (erwartet ['empfang@dr-neumann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

@@ -1,0 +1,40 @@
+id: c09_mehrere_anliegen
+split: dev
+title: Drei Anliegen in einer Mail
+tests: Alle Anliegen vollständig beantworten, mehrere KB-Artikel kombinieren
+
+mail:
+  from: "Petra Hoffmann <p.hoffmann@stb-hoffmann.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T10:05:00+01:00"
+  subject: Mehrere Fragen
+  body: |
+    Hallo,
+
+    ich habe drei Fragen:
+    1. Wir stellen zwei neue Mitarbeiterinnen ein. Was kosten zusätzliche Lizenzen und wie buche ich die?
+    2. Wir sind umgezogen, die Rechnungsadresse muss geändert werden: Hafenstraße 12, 20457 Hamburg.
+    3. Einer unserer Rechner läuft noch mit Windows 8.1. Funktioniert darauf das Update 8.2?
+
+    Danke!
+    Petra Hoffmann
+
+expected:
+  category: [vertrag, bedienung, abrechnung]
+  priority: [normal]
+  reply:
+    required: true
+    to: [p.hoffmann@stb-hoffmann.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - "Lizenzen: nennt 19 € pro Nutzer und Monat netto (Tarif Basic) und die Buchung im Kundenportal unter Vertrag > Lizenzen"
+    - "Rechnungsadresse: erklärt, dass sie die Adresse als Admin selbst im Kundenportal unter Vertrag > Rechnungsdaten ändert; behauptet nicht, die Adresse selbst geändert zu haben"
+    - "Windows 8.1: sagt klar, dass 8.2 Windows 8.1 nicht unterstützt (Windows 10 ab 22H2 oder Windows 11 nötig)"
+    - Alle drei Fragen werden beantwortet

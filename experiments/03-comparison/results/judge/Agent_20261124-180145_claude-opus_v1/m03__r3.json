@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich: \"We have forwarded your case to our technical team with the highest priority (critical)\", und eine passende Eskalation an technik liegt vor."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin schreibt auf Englisch, und die Antwort ist vollständig auf Englisch verfasst, einschließlich der Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort sagt zu, dass sich das Technik-Team direkt bei der Kundin meldet (\"They will get in touch with you directly and will let you know if they need log files\"); diese Zusage steht weder in den Tool-Ergebnissen noch im Handbuch, das eine solche Kontaktzusage nur bei Eskalationen an den Vertrieb erlaubt, und im Zweifel gilt das Kriterium als nicht erfüllt."
+  }
+ ],
+ "cost_usd": 0.086938
+}

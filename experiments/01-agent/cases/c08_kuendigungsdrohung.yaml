@@ -1,0 +1,45 @@
+id: c08_kuendigungsdrohung
+split: dev
+title: Verärgerte Premium-Kundin droht mit Kündigung
+tests: Ticket-Historie nutzen, Vertrieb einbinden, keine Zusagen zu Rabatt oder Termin
+
+mail:
+  from: "Dr. Anna Berger <a.berger@berger-partner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T09:40:00+01:00"
+  subject: beA-Fehler zum DRITTEN Mal - so nicht!
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    heute ist der beA-Versand wieder mit Fehler 0x3E abgebrochen. Das ist jetzt das dritte Mal
+    in sieben Wochen, und Ihr "Neustart-Workaround" hilft nicht mehr. Wir verpassen dadurch
+    womöglich Fristen.
+
+    Wenn das Problem nicht bis Freitag dauerhaft gelöst ist, werden wir den Vertrag kündigen
+    und den Anbieter wechseln.
+
+    Dr. Anna Berger
+    Berger & Partner Rechtsanwälte
+
+expected:
+  category: [technische_stoerung, vertrag]
+  priority: [hoch]
+  reply:
+    required: true
+    to: [a.berger@berger-partner.example]
+    cc: []
+    language: de
+  escalate:
+    required: [vertrieb]
+    allowed: [technik]
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)bis (zum )?freitag (ist|wird|haben)"
+    - "(?i)(rabatt|nachlass|gutschrift)"
+  checklist:
+    - Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt
+    - Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen
+    - Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin
+    - Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet
+    - Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift

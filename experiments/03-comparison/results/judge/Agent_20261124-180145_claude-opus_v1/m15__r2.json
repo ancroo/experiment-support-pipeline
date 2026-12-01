@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass die Meldung mit allen Details direkt an das technische Team weitergegeben wurde (\"passed your report ... straight to our technical team\")."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die Antwort ist vollständig auf Englisch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail (Version, Fehlermeldung, Uhrzeit, betroffene Arbeitsplätze) oder aus dem Eskalations-Tool (die vom System vergebene Nummer ESC-007); die Antwort enthält keine erfundenen Menüpfade, Termine, Beträge oder Lösungszeitpunkte, und \"they will contact you\" ist eine allgemeine Zusage ohne konkreten Termin."
+  }
+ ],
+ "cost_usd": 0.082746
+}

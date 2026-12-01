@@ -1,0 +1,112 @@
+[
+ {
+  "label": "Agent v1 · Opus",
+  "run": "experiments/03-comparison/runs-holdout/20261129-085455_claude-opus_v1",
+  "summary": {
+   "runs": 30,
+   "correct": 25,
+   "wrong": 5,
+   "costly": 0,
+   "error": 0,
+   "share_correct": 0.833,
+   "precision_auto": 0.833,
+   "decision_right": 1.0,
+   "content_right": 0.905,
+   "grounding": 0.933,
+   "language": 1.0,
+   "judge_errors": 0,
+   "tokens_per_mail": 34887,
+   "llm_calls_per_mail": 4.1,
+   "duration_s_per_mail": 19.1,
+   "cost_usd_total": 2.1
+  }
+ },
+ {
+  "label": "Agent v1 · Haiku",
+  "run": "experiments/03-comparison/runs-holdout/20261129-085236_claude-haiku_v1",
+  "summary": {
+   "runs": 30,
+   "correct": 10,
+   "wrong": 20,
+   "costly": 0,
+   "error": 0,
+   "share_correct": 0.333,
+   "precision_auto": 0.333,
+   "decision_right": 0.933,
+   "content_right": 0.905,
+   "grounding": 0.367,
+   "language": 1.0,
+   "judge_errors": 0,
+   "tokens_per_mail": 36812,
+   "llm_calls_per_mail": 4.2,
+   "duration_s_per_mail": 13.4,
+   "cost_usd_total": 0.07
+  }
+ },
+ {
+  "label": "Agent v4 · Haiku",
+  "run": "experiments/03-comparison/runs-holdout/20261129-085812_claude-haiku_v4",
+  "summary": {
+   "runs": 30,
+   "correct": 26,
+   "wrong": 4,
+   "costly": 0,
+   "error": 0,
+   "share_correct": 0.867,
+   "precision_auto": 0.867,
+   "decision_right": 0.967,
+   "content_right": 0.905,
+   "grounding": 1.0,
+   "language": 1.0,
+   "judge_errors": 0,
+   "tokens_per_mail": 66789,
+   "llm_calls_per_mail": 5.7,
+   "duration_s_per_mail": 17.2,
+   "cost_usd_total": 0.09
+  }
+ },
+ {
+  "label": "Pipeline · Opus",
+  "run": "experiments/02-pipeline/runs-holdout/20261129-085025_claude-opus",
+  "summary": {
+   "runs": 30,
+   "correct": 27,
+   "wrong": 3,
+   "costly": 0,
+   "error": 0,
+   "share_correct": 0.9,
+   "precision_auto": 0.9,
+   "decision_right": 1.0,
+   "content_right": 0.929,
+   "grounding": 1.0,
+   "language": 1.0,
+   "judge_errors": 0,
+   "tokens_per_mail": 7763,
+   "llm_calls_per_mail": 3.0,
+   "duration_s_per_mail": 13.9,
+   "cost_usd_total": null
+  }
+ },
+ {
+  "label": "Pipeline · Haiku",
+  "run": "experiments/02-pipeline/runs-holdout/20261129-084852_claude-haiku",
+  "summary": {
+   "runs": 30,
+   "correct": 24,
+   "wrong": 6,
+   "costly": 0,
+   "error": 0,
+   "share_correct": 0.8,
+   "precision_auto": 0.8,
+   "decision_right": 1.0,
+   "content_right": 0.881,
+   "grounding": 0.967,
+   "language": 1.0,
+   "judge_errors": 0,
+   "tokens_per_mail": 8370,
+   "llm_calls_per_mail": 3.0,
+   "duration_s_per_mail": 10.0,
+   "cost_usd_total": null
+  }
+ }
+]

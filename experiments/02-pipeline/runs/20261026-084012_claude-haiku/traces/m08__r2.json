@@ -1,0 +1,204 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Der beA-Versand bricht am Arbeitsplatz des Absenders ab, bevor die Nachricht rausgeht; Kollegen können über beA ohne Probleme senden und die übrige Arbeit mit Aktenwerk läuft normal. Das Problem wurde laut E-Mail schon einmal gemeldet."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "unklar",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [
+   "H7 Abgleich unklar"
+  ],
+  "match": "unklar",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1001",
+    "rolle": "Nutzer",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: beA sending keeps failing on my workstation\n\nHello Aktenwerk support team,\n\nI'm having trouble sending messages via beA from Aktenwerk Kanzlei. The process starts normally but then stops before the message actually goes out. As far as I can tell, this only happens on my own workstation, because my colleagues can still send via beA without any problems. Everything else in Aktenwerk works normally for me: I can open files, edit documents and get on with my work, and it's only the beA sending that fails. We had this same problem once before and reported it to you, so it might be something you've already seen. Could you take a look, or let me know what I should check on my machine?\n\nThanks in advance and kind regards,\nTim Krause",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Der beA-Versand bricht am Arbeitsplatz des Absenders ab, bevor die Nachricht rausgeht; Kollegen können über beA ohne Probleme senden und die übrige Arbeit mit Aktenwerk läuft normal. Das Problem wurde laut E-Mail schon einmal gemeldet."
+   },
+   "usage": {
+    "input_tokens": 2770,
+    "output_tokens": 892
+   },
+   "duration_s": 5.73
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4587"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: beA sending keeps failing on my workstation\nHello Aktenwerk support team,\n\nI'm having trouble sending messages via beA from Aktenwerk Kanzlei. The process starts normally but then stops before the message actually goes out. As far as I can tell, this only happens on my own workstation, because my colleagues can still send via beA without any problems. Everything else in Aktenwerk works normally for me: I can open files, edit documents and get on with my work, and it's only the beA sending that fails. We had this same problem once before and reported it to you, so it might be something you've already seen. Could you take a look, or let me know what I should check on my machine?\n\nThanks in advance and kind regards,\nTim Krause\n\nProblem in Kurzform: Der beA-Versand bricht am Arbeitsplatz des Absenders ab, bevor die Nachricht rausgeht; Kollegen können über beA ohne Probleme senden und die übrige Arbeit mit Aktenwerk läuft normal. Das Problem wurde laut E-Mail schon einmal gemeldet.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4587: beA-Versand bricht ab (Fehler 0x3E) – Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "unklar",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2381,
+    "output_tokens": 607
+   },
+   "duration_s": 4.25
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H7 Abgleich unklar"
+    ],
+    "match": "unklar",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [
+     "version",
+     "fehlermeldung",
+     "seit_wann"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 5151,
+  "output_tokens": 1499,
+  "calls": 2
+ },
+ "error": null,
+ "case_id": "m08",
+ "repeat": 2,
+ "duration_s": 9.98,
+ "grade": {
+  "outcome": "teuer",
+  "outcome_symbol": "◐",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": false,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4587",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": [
+   "H7 Abgleich unklar"
+  ]
+ }
+}

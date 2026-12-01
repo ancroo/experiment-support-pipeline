@@ -1,0 +1,24 @@
+id: h13
+tupel: null
+absender: {name: Markus Sommer, email: m.sommer@kanzlei-sommer.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: ein_arbeitsplatz, schwere: eingeschraenkt, angabe_version: genannt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: rechtlich, ton: veraergert, sprache: de}
+  abgleich: keine
+mail:
+  from: Markus Sommer <m.sommer@kanzlei-sommer.example>
+  to: support@aktenwerk.example
+  subject: Datenverlust beim Speichern – so nicht
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    seit dem Update auf 8.2.1 am Donnerstag gehen bei mir beim Speichern von Schriftsätzen immer wieder Änderungen
+    verloren. Es erscheint "Dokument konnte nicht gespeichert werden (E-4012)", danach ist der Stand von vor einer Stunde
+    wieder da. Gestern habe ich dadurch einen fristgebundenen Schriftsatz zweimal schreiben müssen.
+
+    Ich erwarte eine Lösung bis morgen. Andernfalls werde ich die mir entstandenen Kosten als Schadensersatz geltend
+    machen und die Sache meinem Anwalt übergeben.
+
+    Markus Sommer
+    Rechtsanwalt
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

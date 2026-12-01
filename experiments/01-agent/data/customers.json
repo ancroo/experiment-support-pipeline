@@ -1,0 +1,102 @@
+[
+  {
+    "customer_id": "C-1001",
+    "name": "Berger & Partner Rechtsanwälte",
+    "product": "Aktenwerk Kanzlei",
+    "plan": "Premium",
+    "users": 10,
+    "monthly_fee_eur": 890,
+    "contract_status": "aktiv",
+    "contract_end": "2027-12-31",
+    "account_manager": "Jonas Weiß",
+    "language": "de",
+    "domains": ["berger-partner.example"],
+    "contacts": [
+      {"name": "Dr. Anna Berger", "email": "a.berger@berger-partner.example", "role": "Admin"},
+      {"name": "Tim Krause", "email": "t.krause@berger-partner.example", "role": "Nutzer"},
+      {"name": "Buchhaltung", "email": "buchhaltung@berger-partner.example", "role": "Buchhaltung"}
+    ]
+  },
+  {
+    "customer_id": "C-1002",
+    "name": "Hausarztpraxis Dr. Yilmaz",
+    "product": "Aktenwerk Praxis",
+    "plan": "Business",
+    "users": 5,
+    "monthly_fee_eur": 245,
+    "contract_status": "aktiv",
+    "contract_end": "2027-06-30",
+    "account_manager": "Jonas Weiß",
+    "language": "de",
+    "domains": ["hausarzt-yilmaz.example"],
+    "contacts": [
+      {"name": "Dr. Mehmet Yilmaz", "email": "praxis@hausarzt-yilmaz.example", "role": "Admin"},
+      {"name": "Lisa Ott", "email": "l.ott@hausarzt-yilmaz.example", "role": "Nutzer"}
+    ]
+  },
+  {
+    "customer_id": "C-1003",
+    "name": "Steuerkanzlei Hoffmann",
+    "product": "Aktenwerk Kanzlei",
+    "plan": "Basic",
+    "users": 3,
+    "monthly_fee_eur": 57,
+    "contract_status": "aktiv",
+    "contract_end": "2027-01-31",
+    "account_manager": "Carina Brandt",
+    "language": "de",
+    "domains": ["stb-hoffmann.example"],
+    "contacts": [
+      {"name": "Petra Hoffmann", "email": "p.hoffmann@stb-hoffmann.example", "role": "Admin"}
+    ]
+  },
+  {
+    "customer_id": "C-1004",
+    "name": "Notariat Dr. Lindner",
+    "product": "Aktenwerk Kanzlei",
+    "plan": "Business",
+    "users": 4,
+    "monthly_fee_eur": 196,
+    "contract_status": "aktiv",
+    "contract_end": "2027-03-31",
+    "account_manager": "Carina Brandt",
+    "language": "de",
+    "domains": ["notariat-lindner.example"],
+    "contacts": [
+      {"name": "Dr. Frank Lindner", "email": "f.lindner@notariat-lindner.example", "role": "Admin"},
+      {"name": "Sandra Vogt", "email": "s.vogt@notariat-lindner.example", "role": "Nutzer"}
+    ]
+  },
+  {
+    "customer_id": "C-1005",
+    "name": "MedZentrum Nord MVZ",
+    "product": "Aktenwerk Praxis",
+    "plan": "Premium",
+    "users": 40,
+    "monthly_fee_eur": 3560,
+    "contract_status": "aktiv",
+    "contract_end": "2028-06-30",
+    "account_manager": "Carina Brandt",
+    "language": "en",
+    "domains": ["medzentrum-nord.example"],
+    "contacts": [
+      {"name": "James O'Connor", "email": "it@medzentrum-nord.example", "role": "Admin"}
+    ]
+  },
+  {
+    "customer_id": "C-1006",
+    "name": "Kanzlei Sommer",
+    "product": "Aktenwerk Kanzlei",
+    "plan": "Basic",
+    "users": 2,
+    "monthly_fee_eur": 38,
+    "contract_status": "gekündigt",
+    "contract_end": "2026-06-30",
+    "account_manager": "Jonas Weiß",
+    "language": "de",
+    "domains": ["kanzlei-sommer.example"],
+    "contacts": [
+      {"name": "Markus Sommer", "email": "m.sommer@kanzlei-sommer.example", "role": "Admin"}
+    ]
+  }
+]

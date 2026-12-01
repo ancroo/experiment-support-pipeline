@@ -1,0 +1,220 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Aktenwerk Kanzlei stürzt direkt nach der Anmeldung ab und schließt sich, bevor die Aktenübersicht erscheint; nur der eigene Arbeitsplatz ist betroffen, bei den Kollegen läuft alles normal. Ein Neustart des PCs hat nichts geändert."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": "Guten Tag Jonas Peters,\n\nVielen Dank für Ihre Schilderung, Herr Peters – es ist sehr ärgerlich, dass Aktenwerk Kanzlei auf Ihrem Arbeitsplatz direkt nach der Anmeldung abstürzt und Sie dadurch derzeit nicht mit dem Programm arbeiten können, obwohl Ihre Kolleginnen und Kollegen keine Probleme haben.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\n- seit wann das Problem auftritt\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz\n\nHallo liebes Aktenwerk-Team,\n\nich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment überhaupt nicht mit Aktenwerk arbeiten.\n\nBei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner. Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.\n\nKönnen Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank schon mal für Ihre Hilfe!\n\nViele Grüße\nJonas Peters\nSteuerberatung Hoffmann",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Aktenwerk Kanzlei stürzt direkt nach der Anmeldung ab und schließt sich, bevor die Aktenübersicht erscheint; nur der eigene Arbeitsplatz ist betroffen, bei den Kollegen läuft alles normal. Ein Neustart des PCs hat nichts geändert."
+   },
+   "usage": {
+    "input_tokens": 2939,
+    "output_tokens": 852
+   },
+   "duration_s": 5.28
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4652"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-101",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz\nHallo liebes Aktenwerk-Team,\n\nich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment überhaupt nicht mit Aktenwerk arbeiten.\n\nBei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner. Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.\n\nKönnen Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank schon mal für Ihre Hilfe!\n\nViele Grüße\nJonas Peters\nSteuerberatung Hoffmann\n\nProblem in Kurzform: Aktenwerk Kanzlei stürzt direkt nach der Anmeldung ab und schließt sich, bevor die Aktenübersicht erscheint; nur der eigene Arbeitsplatz ist betroffen, bei den Kollegen läuft alles normal. Ein Neustart des PCs hat nichts geändert.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4652: ZIP-Export großer Akten bricht ab – Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2526,
+    "output_tokens": 220
+   },
+   "duration_s": 3.21
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [
+     "version",
+     "fehlermeldung",
+     "seit_wann"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz\nHallo liebes Aktenwerk-Team,\n\nich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment überhaupt nicht mit Aktenwerk arbeiten.\n\nBei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner. Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.\n\nKönnen Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank schon mal für Ihre Hilfe!\n\nViele Grüße\nJonas Peters\nSteuerberatung Hoffmann\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Damit wir das Problem bearbeiten können, benötigen wir noch:\\n- die Versionsnummer von Aktenwerk\\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\\n- seit wann das Problem auftritt\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre Schilderung, Herr Peters – es ist sehr ärgerlich, dass Aktenwerk Kanzlei auf Ihrem Arbeitsplatz direkt nach der Anmeldung abstürzt und Sie dadurch derzeit nicht mit dem Programm arbeiten können, obwohl Ihre Kolleginnen und Kollegen keine Probleme haben."
+   },
+   "usage": {
+    "input_tokens": 1803,
+    "output_tokens": 196
+   },
+   "duration_s": 2.49
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Jonas Peters,\n\nVielen Dank für Ihre Schilderung, Herr Peters – es ist sehr ärgerlich, dass Aktenwerk Kanzlei auf Ihrem Arbeitsplatz direkt nach der Anmeldung abstürzt und Sie dadurch derzeit nicht mit dem Programm arbeiten können, obwohl Ihre Kolleginnen und Kollegen keine Probleme haben.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n- den genauen Wortlaut der Fehlermeldung (gern als Screenshot)\n- seit wann das Problem auftritt\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7268,
+  "output_tokens": 1268,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m13",
+ "repeat": 2,
+ "duration_s": 10.98,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [
+    "version",
+    "fehlermeldung",
+    "seit_wann"
+   ],
+   "baustein": "B4 Rückfrage"
+  },
+  "got_handoff": []
+ }
+}

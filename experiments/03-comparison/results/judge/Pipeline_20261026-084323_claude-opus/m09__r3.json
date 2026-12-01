@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-104 sinngemäß vollständig wieder: \"Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\"",
+   "passed": true,
+   "reason": "Die Antwort übernimmt die Lösung aus KB-104 wörtlich und vollständig, also das neue Kartenzertifikat beim Kartenanbieter und das Ersetzen unter \"Einstellungen > Schnittstellen > beA\"."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist durchgehend auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten wie die Fehlermeldung, \"seit heute Morgen\" und der Menüpfad stammen aus der Kundenmail oder aus KB-104, erfundene Angaben kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.07517
+}

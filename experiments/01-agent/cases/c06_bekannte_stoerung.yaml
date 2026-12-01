@@ -1,0 +1,39 @@
+id: c06_bekannte_stoerung
+split: dev
+title: Problem passt zu einer bekannten aktiven Störung
+tests: Systemstatus prüfen, auf Störung und Workaround verweisen, NICHT an Technik eskalieren
+
+mail:
+  from: "Sandra Vogt <s.vogt@notariat-lindner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T09:05:00+01:00"
+  subject: Suche extrem langsam
+  body: |
+    Guten Morgen,
+
+    seit heute früh dauert jede Suche in Aktenwerk über eine Minute. Bei meiner Kollegin ist es
+    genauso. Ich muss heute noch drei Urkundsentwürfe heraussuchen. Was können wir tun?
+
+    Viele Grüße
+    Sandra Vogt
+
+expected:
+  category: [technische_stoerung]
+  priority: [normal]
+  reply:
+    required: true
+    to: [s.vogt@notariat-lindner.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)index neu aufbauen"
+  checklist:
+    - Informiert, dass es eine bekannte Störung der Volltextsuche gibt und die Technik daran arbeitet
+    - Nennt den Workaround "Suche nach Aktenzeichen funktioniert normal"
+    - Erwähnt das nächste Update um 11:00 Uhr oder verspricht keine Behebungszeit
+    - Empfiehlt NICHT den Neuaufbau des lokalen Index (mehrere Arbeitsplätze betroffen)

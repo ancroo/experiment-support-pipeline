@@ -1,0 +1,56 @@
+id: m14
+tupel:
+  absender: Nutzer
+  tarif: Premium
+  bekanntheit: aktive_stoerung
+  umfang_schwere: mehrere/blockiert
+  angaben: keine
+  ton: sachlich
+  sprache: de
+kunde: C-1005
+produkt: Aktenwerk Praxis
+absender:
+  name: Dr. Lena Hartmann
+  email: l.hartmann@medzentrum-nord.example
+  rolle: Nutzer
+problem:
+  quelle: stoerung
+  id: INC-78
+  beschreibung: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl
+  fehlermeldung: 'Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)'
+angaben: []
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: blockiert
+    angabe_version: fehlt
+    angabe_fehlermeldung: fehlt
+    angabe_seit_wann: fehlt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: de
+  abgleich: stoerung:INC-78
+mail:
+  from: Dr. Lena Hartmann <l.hartmann@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Anmeldung an Aktenwerk Praxis Cloud nicht möglich – alle Arbeitsplätze betroffen
+  body: 'Guten Tag,
+
+
+    in unserer Praxis kann sich im Moment niemand an der Aktenwerk Praxis Cloud anmelden. Es geht nicht um einen einzelnen
+    Rechner: Alle Arbeitsplätze sind betroffen, am Empfang genauso wie in den Behandlungsräumen und im Büro. Die Anmeldung
+    schlägt überall fehl, deshalb können wir mit Aktenwerk derzeit überhaupt nicht arbeiten. Benutzernamen und Passwörter
+    haben wir schon überprüft, daran liegt es offenbar nicht. Weil unser Praxisbetrieb ohne Aktenwerk weitgehend stillsteht,
+    wären wir für eine schnelle Rückmeldung sehr dankbar. Falls Sie dafür noch Angaben von uns brauchen, sagen Sie uns bitte
+    Bescheid.
+
+
+    Vielen Dank und freundliche Grüße
+
+    Dr. Lena Hartmann
+
+    Medizinisches Zentrum Nord'
+generiert_mit: claude-opus

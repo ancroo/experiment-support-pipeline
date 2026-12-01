@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich das Ticket T-4655 und gibt dessen Stand in der englischen Fassung aus dem Ticket wieder: \"Our technical team is currently reviewing the logs from your system.\" Das entspricht inhaltlich dem geforderten deutschen Stand."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Englisch verfasst, also in der Sprache, in der der Kunde geschrieben hat."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus dem Ticket-Datensatz, nämlich Ticketnummer T-4655, Datum 15.10.2026, Fehlermeldung, Status offen und Stand der Technik. Es kommen keine erfundenen Termine, Menüpfade, Beträge oder Zusagen vor."
+  }
+ ],
+ "cost_usd": 0.075238
+}

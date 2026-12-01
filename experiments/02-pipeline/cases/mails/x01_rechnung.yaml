@@ -1,0 +1,28 @@
+id: x01_rechnung
+tupel: null
+absender:
+  name: Petra Hoffmann
+  email: p.hoffmann@stb-hoffmann.example
+  rolle: Admin
+wahrheit:
+  merkmale:
+    familie: anderes
+  abgleich: null
+mail:
+  from: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: Frage zur Oktober-Rechnung
+  body: 'Guten Tag,
+
+
+    ich habe gerade unsere Rechnung für Oktober durchgesehen und mich etwas gewundert, weil der Betrag spürbar höher ist als
+    in den vergangenen Monaten. Soweit ich weiß, haben wir bei uns in der Kanzlei nichts an unserem Vertrag geändert, deshalb
+    kann ich mir den Unterschied gerade nicht erklären. Mit der Software selbst läuft alles wie gewohnt, es geht mir wirklich
+    nur um die Abrechnung. Könnten Sie mir bitte kurz sagen, wie der höhere Betrag zustande kommt? Dann kann ich das auch
+    intern gleich richtig zuordnen.
+
+
+    Vielen Dank vorab und freundliche Grüße
+
+    Petra Hoffmann'
+generiert_mit: claude-opus

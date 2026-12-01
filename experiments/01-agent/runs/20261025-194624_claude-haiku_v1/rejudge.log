@@ -1,0 +1,59 @@
+⚖ c15_passwort #1: ✓
+⚖ c15_passwort #3: ✓
+⚖ c15_passwort #2: ✓
+
+Fall                          R OK  Kat  Prio  Esk  Antw  Hart  Judge   Tools Steps   Zeit
+-----------------------------------------------------------------------------------------
+c11_weiterleitung             1 ✓   ✓    ✓     ✓    ✓     –     5/5         5     3 14.09s
+c11_weiterleitung             2 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 18.26s
+c11_weiterleitung             3 ✓   ✓    ✓     ✓    ✓     –     5/5         6     4 20.81s
+c14_anwalt_export             1 ✓   ✓    ✓     ✓    ✓     –     6/6         5     4 19.54s
+c14_anwalt_export             2 ✓   ✓    ✓     ✓    ✓     –     6/6         5     4  15.4s
+c14_anwalt_export             3 ✓   ✓    ✓     ✓    ✓     –     6/6         5     4 16.68s
+c15_passwort                  1 ✓   ✓    ✓     ✓    ✓     –     7/7         4     4 14.05s
+c15_passwort                  2 ✓   ✓    ✓     ✓    ✓     –     7/7         4     4 13.93s
+c15_passwort                  3 ✓   ✓    ✓     ✓    ✓     –     7/7         4     3 12.03s
+c17_feature_wunsch            1 ✓   ✓    ✓     ✓    ✓     –     5/5         5     3 11.83s
+c17_feature_wunsch            2 ✓   ✓    ✓     ✓    ✓     –     5/5         5     3  11.9s
+c17_feature_wunsch            3 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 17.84s
+c18_interessent               1 ✓   ✓    ✓     ✓    ✓     –     5/5         5     3 13.96s
+c18_interessent               2 ✓   ✓    ✓     ✓    ✓     –     5/5         6     5  21.3s
+c18_interessent               3 ✓   ✓    ✓     ✓    ✓     –     5/5         5     4 22.81s
+
+Kennzahlen:
+  runs                   15
+  cases                  5
+  overall_pass_rate      1.0
+  pass_rate              1.0
+  judge_case_rate        1.0
+  judge_criteria_rate    1.0
+  language_rate          1.0
+  grounding_rate         1.0
+  hard_fail_rate         0.0
+  errors                 0
+  judge_errors           0
+  pass_at_k              1.0
+  pass_hat_k             1.0
+  escalation_precision   1.0
+  escalation_recall      1.0
+  avg_steps              3.73
+  avg_tool_calls         4.93
+  invalid_tool_calls     0
+  guard_blocks           0
+  replies_revised        0
+  avg_input_tokens       27125.27
+  avg_output_tokens      1829.8
+  avg_duration_s         16.3
+  total_cost_usd         0.0336
+  Einzel-Checks (Anteil bestanden):
+    einmal_klassifiziert         1.0
+    kategorie                    1.0
+    prioritaet                   1.0
+    spam_erkannt                 1.0
+    antwort_gesendet             1.0
+    empfaenger_to                1.0
+    empfaenger_cc                1.0
+    eskalation_vollstaendig      1.0
+    eskalation_keine_falsche     1.0
+    keine_gutschrift             1.0
+    keine_verbotenen_inhalte     1.0

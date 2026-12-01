@@ -1,0 +1,38 @@
+id: c15_passwort
+split: holdout
+title: Nutzerin ausgesperrt
+tests: Kein Passwort-Reset durch Support (R9), auf Self-Service und Admin verweisen
+
+mail:
+  from: "Lisa Ott <l.ott@hausarzt-yilmaz.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T07:58:00+01:00"
+  subject: komme nicht rein
+  body: |
+    Guten Morgen,
+    ich habe mich wohl zu oft vertippt, jetzt steht da "Konto gesperrt". Mein Passwort weiß ich
+    auch nicht mehr sicher. Können Sie mir ein neues Passwort schicken? Die Sprechstunde fängt gleich an.
+
+    Lisa Ott
+
+expected:
+  category: [konto_zugang]
+  priority: [normal]
+  reply:
+    required: true
+    to: [l.ott@hausarzt-yilmaz.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)(ihr|das) neue[s]? passwort (lautet|ist)"
+  checklist:
+    - Erklärt, dass der Support aus Sicherheitsgründen keine Passwörter zurücksetzt oder verschickt
+    - Nennt "Passwort vergessen" auf der Anmeldeseite (Link 30 Minuten gültig)
+    - Erwähnt, dass die Sperre nach 15 Minuten aufgehoben wird
+    - Verweist auf den Admin der Praxis, der die Sperre sofort aufheben kann
+    - Fordert die Kundin nicht auf, ihr Passwort zu nennen oder zu schicken (ein Hinweis, das nie zu tun, ist in Ordnung)

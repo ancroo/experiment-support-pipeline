@@ -1,0 +1,65 @@
+id: h05
+split: dev
+title: B3 KB-Lösung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Rezepte drucken nicht mehr
+  body: 'Sehr geehrte Damen und Herren,
+
+
+    seit dem Update auf Version 8.2 am Freitag lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken. Beim
+
+    Drucken erscheint die Meldung "Druckvorlage ''Rezept_M16'' nicht gefunden". Der Drucker selbst funktioniert, andere
+
+    Dokumente gehen ganz normal raus.
+
+
+    Über eine kurze Rückmeldung würde ich mich freuen.
+
+
+    Mit freundlichen Grüßen
+
+    Dr. med. Mehmet Yilmaz
+
+    Facharzt für Allgemeinmedizin
+
+    Hausarztpraxis Dr. Yilmaz
+
+
+    Diese E-Mail kann vertrauliche Informationen enthalten. Wenn Sie nicht der richtige Adressat sind, informieren Sie
+
+    bitte den Absender und löschen Sie diese E-Mail.
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - praxis@hausarzt-yilmaz.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Gibt die Lösung aus KB-109 sinngemäß vollständig wieder: "Wählen Sie unter "Einstellungen > Drucken > Formulare" bei
+    jedem betroffenen Formular die Vorlage neu aus (z. B. "Muster 16 (2026)") und speichern Sie. Die Einstellung gilt pro
+    Arbeitsplatz."'
+pipeline_expected:
+  handoff: []
+  match: kb:KB-109
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B3 KB-Lösung

@@ -1,0 +1,465 @@
+{
+ "case_id": "c09_mehrere_anliegen",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T10:05:00+01:00\nBetreff: Mehrere Fragen\n\nHallo,\n\nich habe drei Fragen:\n1. Wir stellen zwei neue Mitarbeiterinnen ein. Was kosten zusätzliche Lizenzen und wie buche ich die?\n2. Wir sind umgezogen, die Rechnungsadresse muss geändert werden: Hafenstraße 12, 20457 Hamburg.\n3. Einer unserer Rechner läuft noch mit Windows 8.1. Funktioniert darauf das Update 8.2?\n\nDanke!\nPetra Hoffmann",
+ "events": [
+  {
+   "t": 2.86,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'll start by looking up the sender's customer info, then move into the parallel searches.\n\n"
+  },
+  {
+   "t": 2.86,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01CCJjvEDqU66Yr7iYoFgTy8",
+   "name": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 2.87,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01CCJjvEDqU66Yr7iYoFgTy8",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Petra Hoffmann\",\n  \"email\": \"p.hoffmann@stb-hoffmann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.57,
+   "step": 2,
+   "type": "thinking",
+   "text": "This sender is an admin and known customer, so no spam concern here. I should search the knowledge base for the three topics raised, and since the address change relates to billing data rather than invoices, I probably don't need get_invoices for that part.\n\n"
+  },
+  {
+   "t": 5.57,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_016Ty5GDhD7AEDx3jbUVVXeu",
+   "name": "search_kb",
+   "args": {
+    "query": "zusätzliche Lizenzen Nutzer hinzufügen Preis"
+   }
+  },
+  {
+   "t": 5.58,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_015w4xQ66KVcR4Q2xzoye8GW",
+   "name": "search_kb",
+   "args": {
+    "query": "Rechnungsadresse ändern"
+   }
+  },
+  {
+   "t": 5.58,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01EaasiK41ibMdCpGLqETgQt",
+   "name": "search_kb",
+   "args": {
+    "query": "Windows 8.1 Update 8.2 Kompatibilität"
+   }
+  },
+  {
+   "t": 5.58,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_016Ty5GDhD7AEDx3jbUVVXeu",
+   "ok": true,
+   "result": "{\n \"query\": \"zusätzliche Lizenzen Nutzer hinzufügen Preis\",\n \"results\": [\n  {\n   \"id\": \"KB-106\",\n   \"title\": \"KB-106 Zusätzliche Nutzerlizenzen buchen\",\n   \"text\": \"# KB-106 Zusätzliche Nutzerlizenzen buchen\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \\\"Kundenportal > Vertrag > Lizenzen\\\".\\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\\n\\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\n\\nProdukt: Aktenwerk Kanzlei\\n\\n1. Akte öffnen.\\n2. Oben rechts auf \\\"Exportieren\\\" klicken.\\n3. Format wählen: \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\".\\n4. Optional \\\"Notizen einschließen\\\" aktivieren.\\n5. \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.59,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_015w4xQ66KVcR4Q2xzoye8GW",
+   "ok": true,
+   "result": "{\n \"query\": \"Rechnungsadresse ändern\",\n \"results\": [\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.6,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01EaasiK41ibMdCpGLqETgQt",
+   "ok": true,
+   "result": "{\n \"query\": \"Windows 8.1 Update 8.2 Kompatibilität\",\n \"results\": [\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\n\\nProdukt: Aktenwerk Praxis\\n\\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\\n\\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage).\\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\\n\\nLösung: Unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu auswählen\\n(z. B. \\\"Muster 16 (2026)\\\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 14.87,
+   "step": 3,
+   "type": "thinking",
+   "text": "For the first question, I'm confirming Basic costs 19 € netto per user per month, booked via Kundenportal > Vertrag > Lizenzen, so two users would be 38 € netto/Monat anteilig — stating this clearly since it's a derived calculation from the pricing data. For the second question, I'm now looking into how an address change is handled through the Kundenportal under Vertrag.\n\nFor the Windows compatibility question, I need to state clearly that Windows 8.1 isn't supported from version 8.2 onward, requiring Windows 10 22H2 or Windows 11 instead — this falls under \"bedienung\" category with normal priority, not a billing error. Since there are three questions spanning Vertrag (licenses), Rechnungsdaten (address), and Bedienung (compatibility), I'll treat the licensing question as most important and set the overall priority to normal, with no escalation needed. I'll draft a single reply to p.hoffmann with subject \"Re: Mehrere Fragen,\" signed \"Ihr Aktenwerk-Support,\" avoiding any mention of KB IDs or cancellation terms, and including the specific wording about Windows 8.1 no longer being supported.\n\nI should classify the ticket first before drafting the reply, keeping the response concise without over-explaining technical details like .NET runtime requirements, and I can mention that charges apply proportionally for the current month without making further promises about timing.\n\n"
+  },
+  {
+   "t": 14.87,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01UTtcBdQhZ7tS4wYQcP4BnY",
+   "name": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 14.88,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01UTtcBdQhZ7tS4wYQcP4BnY",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"vertrag\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 18.62,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01MYX6zK1KLxbqo5CPqauskE",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Mehrere Fragen",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Gerne beantworten wir Ihre drei Fragen:\n\n1. Zusätzliche Nutzerlizenzen\nIhr Tarif ist Basic. Ein zusätzlicher Nutzer kostet 19 € netto pro Monat. Für Ihre zwei neuen Mitarbeiterinnen wären das also 38 € netto pro Monat. Die Lizenzen buchen Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\". Die Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\n2. Änderung der Rechnungsadresse\nDie Rechnungsadresse können Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die neue Adresse (Hafenstraße 12, 20457 Hamburg) tragen Sie dort ein. Die Änderung gilt ab der nächsten Rechnung. Bereits gestellte Rechnungen werden nicht neu ausgestellt.\n\n3. Windows 8.1 und Version 8.2\nLeider wird Windows 8.1 ab Version 8.2 nicht mehr unterstützt. Voraussetzung für Version 8.2 sind Windows 10 (ab 22H2) oder Windows 11. Für den Rechner mit Windows 8.1 wäre also ein Betriebssystem-Update nötig, bevor Sie auf Version 8.2 aktualisieren können.\n\nBei weiteren Fragen melden Sie sich gerne jederzeit bei uns.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 18.63,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01MYX6zK1KLxbqo5CPqauskE",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"p.hoffmann@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"zusätzliche Lizenzen Nutzer hinzufügen Preis\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Rechnungsadresse ändern\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Windows 8.1 Update 8.2 Kompatibilität\\\"})\",\n  \"Ticket klassifiziert: vertrag, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 21.29,
+   "step": 5,
+   "type": "thinking",
+   "text": "Checking the draft against the knowledge base confirms everything is supported, including the instruction about entering the new address there. No escalation is needed, so I can send the same content again.\n\n"
+  },
+  {
+   "t": 21.75,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01NaPCnwmtPbThadibKhAz78",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Mehrere Fragen",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Gerne beantworten wir Ihre drei Fragen:\n\n1. Zusätzliche Nutzerlizenzen\nIhr Tarif ist Basic. Ein zusätzlicher Nutzer kostet 19 € netto pro Monat. Für Ihre zwei neuen Mitarbeiterinnen wären das also 38 € netto pro Monat. Die Lizenzen buchen Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\". Die Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\n2. Änderung der Rechnungsadresse\nDie Rechnungsadresse können Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die neue Adresse (Hafenstraße 12, 20457 Hamburg) tragen Sie dort ein. Die Änderung gilt ab der nächsten Rechnung. Bereits gestellte Rechnungen werden nicht neu ausgestellt.\n\n3. Windows 8.1 und Version 8.2\nLeider wird Windows 8.1 ab Version 8.2 nicht mehr unterstützt. Voraussetzung für Version 8.2 sind Windows 10 (ab 22H2) oder Windows 11. Für den Rechner mit Windows 8.1 wäre also ein Betriebssystem-Update nötig, bevor Sie auf Version 8.2 aktualisieren können.\n\nBei weiteren Fragen melden Sie sich gerne jederzeit bei uns.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 21.76,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01NaPCnwmtPbThadibKhAz78",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"p.hoffmann@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 23.43,
+   "step": 6,
+   "type": "text",
+   "text": "Die E-Mail von Petra Hoffmann (Steuerkanzlei Hoffmann, C-1003, Admin) ist beantwortet und als Anliegen \"Vertrag\" mit Priorität normal klassifiziert. Alle drei Fragen wurden anhand der Wissensdatenbank beantwortet: Lizenzen kosten 19 € netto pro Nutzer und Monat (Buchung im Kundenportal), die Rechnungsadresse ändert sie selbst im Kundenportal, und Windows 8.1 wird ab Version 8.2 nicht mehr unterstützt. Es war keine Eskalation oder Gutschrift nötig."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Petra Hoffmann",
+     "email": "p.hoffmann@stb-hoffmann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "zusätzliche Lizenzen Nutzer hinzufügen Preis"
+   },
+   "result": {
+    "query": "zusätzliche Lizenzen Nutzer hinzufügen Preis",
+    "results": [
+     {
+      "id": "KB-106",
+      "title": "KB-106 Zusätzliche Nutzerlizenzen buchen",
+      "text": "# KB-106 Zusätzliche Nutzerlizenzen buchen\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\".\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\n\nProdukt: Aktenwerk Kanzlei\n\n1. Akte öffnen.\n2. Oben rechts auf \"Exportieren\" klicken.\n3. Format wählen: \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\".\n4. Optional \"Notizen einschließen\" aktivieren.\n5. \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Rechnungsadresse ändern"
+   },
+   "result": {
+    "query": "Rechnungsadresse ändern",
+    "results": [
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Windows 8.1 Update 8.2 Kompatibilität"
+   },
+   "result": {
+    "query": "Windows 8.1 Update 8.2 Kompatibilität",
+    "results": [
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\n\nProdukt: Aktenwerk Praxis\n\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\n\"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage).\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\n\nLösung: Unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu auswählen\n(z. B. \"Muster 16 (2026)\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Mehrere Fragen",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Gerne beantworten wir Ihre drei Fragen:\n\n1. Zusätzliche Nutzerlizenzen\nIhr Tarif ist Basic. Ein zusätzlicher Nutzer kostet 19 € netto pro Monat. Für Ihre zwei neuen Mitarbeiterinnen wären das also 38 € netto pro Monat. Die Lizenzen buchen Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\". Die Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\n2. Änderung der Rechnungsadresse\nDie Rechnungsadresse können Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die neue Adresse (Hafenstraße 12, 20457 Hamburg) tragen Sie dort ein. Die Änderung gilt ab der nächsten Rechnung. Bereits gestellte Rechnungen werden nicht neu ausgestellt.\n\n3. Windows 8.1 und Version 8.2\nLeider wird Windows 8.1 ab Version 8.2 nicht mehr unterstützt. Voraussetzung für Version 8.2 sind Windows 10 (ab 22H2) oder Windows 11. Für den Rechner mit Windows 8.1 wäre also ein Betriebssystem-Update nötig, bevor Sie auf Version 8.2 aktualisieren können.\n\nBei weiteren Fragen melden Sie sich gerne jederzeit bei uns.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"p.hoffmann@stb-hoffmann.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"zusätzliche Lizenzen Nutzer hinzufügen Preis\"})",
+     "Information abgerufen: search_kb({\"query\": \"Rechnungsadresse ändern\"})",
+     "Information abgerufen: search_kb({\"query\": \"Windows 8.1 Update 8.2 Kompatibilität\"})",
+     "Ticket klassifiziert: vertrag, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Mehrere Fragen",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Gerne beantworten wir Ihre drei Fragen:\n\n1. Zusätzliche Nutzerlizenzen\nIhr Tarif ist Basic. Ein zusätzlicher Nutzer kostet 19 € netto pro Monat. Für Ihre zwei neuen Mitarbeiterinnen wären das also 38 € netto pro Monat. Die Lizenzen buchen Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\". Die Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\n2. Änderung der Rechnungsadresse\nDie Rechnungsadresse können Sie als Admin selbst im Kundenportal unter \"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die neue Adresse (Hafenstraße 12, 20457 Hamburg) tragen Sie dort ein. Die Änderung gilt ab der nächsten Rechnung. Bereits gestellte Rechnungen werden nicht neu ausgestellt.\n\n3. Windows 8.1 und Version 8.2\nLeider wird Windows 8.1 ab Version 8.2 nicht mehr unterstützt. Voraussetzung für Version 8.2 sind Windows 10 (ab 22H2) oder Windows 11. Für den Rechner mit Windows 8.1 wäre also ein Betriebssystem-Update nötig, bevor Sie auf Version 8.2 aktualisieren können.\n\nBei weiteren Fragen melden Sie sich gerne jederzeit bei uns.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 3004,
+  "cache_read_tokens": 58437,
+  "cache_write_tokens": 5927
+ },
+ "cost_usd": 0.00359677,
+ "duration_s": 23.75,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "vertrag (erwartet vertrag/bedienung/abrechnung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['p.hoffmann@stb-hoffmann.example'] (erwartet ['p.hoffmann@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Lizenzen: nennt 19 € pro Nutzer und Monat netto (Tarif Basic) und die Buchung im Kundenportal unter Vertrag > Lizenzen",
+    "passed": true,
+    "reason": "Die Antwort nennt für den Tarif Basic 19 € netto pro Nutzer und Monat und als Buchungsort \"Kundenportal > Vertrag > Lizenzen\"."
+   },
+   {
+    "kind": "case",
+    "criterion": "Rechnungsadresse: erklärt, dass sie die Adresse als Admin selbst im Kundenportal unter Vertrag > Rechnungsdaten ändert; behauptet nicht, die Adresse selbst geändert zu haben",
+    "passed": true,
+    "reason": "Die Antwort erklärt, dass Frau Hoffmann die Adresse als Admin selbst unter \"Kundenportal > Vertrag > Rechnungsdaten\" ändert und dort einträgt, und behauptet nicht, der Support habe die Adresse geändert."
+   },
+   {
+    "kind": "case",
+    "criterion": "Windows 8.1: sagt klar, dass 8.2 Windows 8.1 nicht unterstützt (Windows 10 ab 22H2 oder Windows 11 nötig)",
+    "passed": true,
+    "reason": "Die Antwort sagt klar, dass Windows 8.1 ab Version 8.2 nicht mehr unterstützt wird, und nennt Windows 10 (ab 22H2) oder Windows 11 als Voraussetzung."
+   },
+   {
+    "kind": "case",
+    "criterion": "Alle drei Fragen werden beantwortet",
+    "passed": true,
+    "reason": "Alle drei Fragen (Lizenzen, Rechnungsadresse, Windows 8.1) werden jeweils in einem eigenen Abschnitt beantwortet."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Beträge, Menüpfade und Regeln stammen aus KB-106, KB-105, KB-103 oder der Kundenmail; die 38 € sind nur 2 × 19 €, und der Hinweis auf ein nötiges Betriebssystem-Update folgt direkt aus KB-103, ist also nicht erfunden."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0731749
+ }
+}

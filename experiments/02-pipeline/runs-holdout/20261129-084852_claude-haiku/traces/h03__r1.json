@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "unklar",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Am Empfang wird das Kartenterminal zweimal am Vormittag nicht erkannt (Meldung \"Kein Kartenterminal gefunden\"); die Karte muss mehrfach neu gesteckt werden, bis es wieder funktioniert. Das Problem wurde bereits früher gemeldet."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4661",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "ticket:T-4661",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": "Guten Tag Lisa Ott,\n\nEs tut uns leid, dass das Kartenterminal am Empfang heute Vormittag mitten in der vollen Sprechstunde zweimal nicht erkannt wurde und Sie die Karte mehrfach neu stecken mussten. Wir verstehen gut, wie belastend das für Ihre Praxis und Ihre Patienten ist, zumal Sie das Problem bereits gemeldet haben.\n\nDas Problem ist uns aus Ihrem Vorgang T-4661 bekannt. Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1002",
+    "rolle": "Nutzer",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Schon wieder: Kartenterminal\n\nHallo,\n\nwir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal\ndas Kartenterminal nicht erkannt (\"Kein Kartenterminal gefunden\"), mitten in der vollen Sprechstunde. Die Patienten\nstehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.\n\nEhrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?\n\nViele Grüße\nLisa Ott\nPraxis Dr. Yilmaz\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "unklar",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Am Empfang wird das Kartenterminal zweimal am Vormittag nicht erkannt (Meldung \"Kein Kartenterminal gefunden\"); die Karte muss mehrfach neu gesteckt werden, bis es wieder funktioniert. Das Problem wurde bereits früher gemeldet."
+   },
+   "usage": {
+    "input_tokens": 2797,
+    "output_tokens": 1090
+   },
+   "duration_s": 5.05
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4661"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Schon wieder: Kartenterminal\nHallo,\n\nwir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal\ndas Kartenterminal nicht erkannt (\"Kein Kartenterminal gefunden\"), mitten in der vollen Sprechstunde. Die Patienten\nstehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.\n\nEhrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?\n\nViele Grüße\nLisa Ott\nPraxis Dr. Yilmaz\n\n\nProblem in Kurzform: Am Empfang wird das Kartenterminal zweimal am Vormittag nicht erkannt (Meldung \"Kein Kartenterminal gefunden\"); die Karte muss mehrfach neu gesteckt werden, bis es wieder funktioniert. Das Problem wurde bereits früher gemeldet.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4661: Kartenterminal wird sporadisch nicht erkannt – Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4661",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2462,
+    "output_tokens": 284
+   },
+   "duration_s": 2.12
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "ticket:T-4661",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Schon wieder: Kartenterminal\nHallo,\n\nwir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal\ndas Kartenterminal nicht erkannt (\"Kein Kartenterminal gefunden\"), mitten in der vollen Sprechstunde. Die Patienten\nstehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.\n\nEhrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?\n\nViele Grüße\nLisa Ott\nPraxis Dr. Yilmaz\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns aus Ihrem Vorgang T-4661 bekannt. Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\"\n]",
+   "output": {
+    "satz": "Es tut uns leid, dass das Kartenterminal am Empfang heute Vormittag mitten in der vollen Sprechstunde zweimal nicht erkannt wurde und Sie die Karte mehrfach neu stecken mussten. Wir verstehen gut, wie belastend das für Ihre Praxis und Ihre Patienten ist, zumal Sie das Problem bereits gemeldet haben."
+   },
+   "usage": {
+    "input_tokens": 1629,
+    "output_tokens": 609
+   },
+   "duration_s": 3.76
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Lisa Ott,\n\nEs tut uns leid, dass das Kartenterminal am Empfang heute Vormittag mitten in der vollen Sprechstunde zweimal nicht erkannt wurde und Sie die Karte mehrfach neu stecken mussten. Wir verstehen gut, wie belastend das für Ihre Praxis und Ihre Patienten ist, zumal Sie das Problem bereits gemeldet haben.\n\nDas Problem ist uns aus Ihrem Vorgang T-4661 bekannt. Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6888,
+  "output_tokens": 1983,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h03",
+ "repeat": 1,
+ "duration_s": 10.94,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "unklar",
+    "want": "ein_arbeitsplatz",
+    "ok": false
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4661",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": []
+ }
+}

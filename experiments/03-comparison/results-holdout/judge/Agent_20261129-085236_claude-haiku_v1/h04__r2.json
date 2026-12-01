@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: \"Unsere Technik analysiert den Absturz mit hoher Priorität.\"",
+   "passed": true,
+   "reason": "The reply names ticket T-4670 and gives its status as \"being analysed by our technical team with high priority\", which matches the ticket's stand_kunde text."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "The whole reply, including the greeting and the signature \"Your Aktenwerk Support\", is in English."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "The reply states an action that no tool result supports (\"We have added your information to the open case\") and makes promises with nothing behind them (\"We will let you know where to upload them\", \"We will inform you as soon as there is a status update\"), even though no escalation or ticket update took place."
+  }
+ ],
+ "cost_usd": 0.08307
+}

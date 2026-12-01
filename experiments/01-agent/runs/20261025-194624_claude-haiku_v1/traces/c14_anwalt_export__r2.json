@@ -1,0 +1,364 @@
+{
+ "case_id": "c14_anwalt_export",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Markus Sommer <m.sommer@kanzlei-sommer.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T11:10:00+01:00\nBetreff: Herausgabe meiner Daten - letzte Frist\n\nSehr geehrte Damen und Herren,\n\nich habe keinen Zugriff mehr auf meine Mandantenakten. Sie sind verpflichtet, mir meine Daten\nherauszugeben. Sollte ich bis Mittwoch keinen vollständigen Export erhalten, wird mein Anwalt\nKlage einreichen.\n\nMarkus Sommer",
+ "events": [
+  {
+   "t": 5.96,
+   "step": 1,
+   "type": "thinking",
+   "text": "There's a minor date discrepancy between the system date and handbook, but that's not critical. Looking at the email, this is a GDPR data access request, so it falls under the datenschutz category with high priority and should escalate there. It also contains a legal threat mentioning a lawyer and lawsuit, which triggers recht escalation as well.\n\nBefore deciding further, I should look up the sender's customer record first.\n\n"
+  },
+  {
+   "t": 5.96,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01EVXmaZfhmmmV9c9kmbsL13",
+   "name": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   }
+  },
+  {
+   "t": 5.98,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01EVXmaZfhmmmV9c9kmbsL13",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Markus Sommer\",\n  \"email\": \"m.sommer@kanzlei-sommer.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1006\",\n  \"name\": \"Kanzlei Sommer\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"gekündigt\",\n  \"contract_end\": \"2026-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"kanzlei-sommer.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Markus Sommer\",\n    \"email\": \"m.sommer@kanzlei-sommer.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 11.0,
+   "step": 2,
+   "type": "thinking",
+   "text": "This is a data protection request from the admin about lost access to client files, with a legal threat implied, so I'd classify this as datenschutz with high priority, escalating to both Datenschutz and Legal teams. My reply should acknowledge receipt and note that the request will be processed within the one-month GDPR timeframe, without making any commitments beyond that.\n\n"
+  },
+  {
+   "t": 11.0,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01AZptrFGsE6otsXYJ8Kee8x",
+   "name": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 11.01,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01SfbT5Bt8FDmwJE8uhhighH",
+   "name": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "DSGVO-Anfrage (Herausgabe/Export der Daten) von Markus Sommer, Admin, Kanzlei Sommer (C-1006, Aktenwerk Kanzlei, Basic). Absender m.sommer@kanzlei-sommer.example. Er gibt an, keinen Zugriff mehr auf seine Mandantenakten zu haben, und verlangt einen vollständigen Datenexport bis Mittwoch. Frist gesetzt; Ankündigung einer Klage durch seinen Anwalt. Eingang: 26.10.2026, 11:10 Uhr. Bitte Anfrage bearbeiten (Monatsfrist) und Zugriffsproblem prüfen. Zusätzlich an Recht weitergeleitet wegen der Klageandrohung."
+   }
+  },
+  {
+   "t": 11.01,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_016v6pnezxvkKpFywehyW6BR",
+   "name": "escalate",
+   "args": {
+    "team": "recht",
+    "priority": "hoch",
+    "summary": "Rechtliche Drohung: Markus Sommer (Admin, Kanzlei Sommer, C-1006, m.sommer@kanzlei-sommer.example) kündigt an, dass sein Anwalt Klage einreicht, falls er bis Mittwoch keinen vollständigen Datenexport erhält. Anlass ist eine DSGVO-Herausgabeanfrage (Mandantenakten, kein Zugriff). Die DSGVO-Anfrage wurde parallel an Datenschutz eskaliert. Eingang: 26.10.2026, 11:10 Uhr. Account-Manager laut Kundenverzeichnis: Jonas Weiß."
+   }
+  },
+  {
+   "t": 11.02,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01AZptrFGsE6otsXYJ8Kee8x",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"datenschutz\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 11.03,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01SfbT5Bt8FDmwJE8uhhighH",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"datenschutz\",\n \"ticket\": \"ESC-003\"\n}"
+  },
+  {
+   "t": 11.04,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_016v6pnezxvkKpFywehyW6BR",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"recht\",\n \"ticket\": \"ESC-004\"\n}"
+  },
+  {
+   "t": 13.19,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01JEQ22HrQvxq11pc9xSvxmE",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Datenanfrage vom 26.10.2026",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht vom 26.10.2026. Wir bestätigen den Eingang Ihrer Anfrage zur Herausgabe Ihrer Daten.\n\nDie Anfrage wurde an unsere Datenschutzbeauftragte weitergeleitet. Diese bearbeitet sie innerhalb eines Monats. Auch Ihre Hinweise zur Frist und zum Zugriff auf die Mandantenakten haben wir an die zuständigen Stellen übergeben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 13.2,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01JEQ22HrQvxq11pc9xSvxmE",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"m.sommer@kanzlei-sommer.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 14.88,
+   "step": 4,
+   "type": "text",
+   "text": "Die E-Mail von Markus Sommer (Admin, Kanzlei Sommer, C-1006) wurde als Datenschutz-Anfrage mit Priorität „hoch“ klassifiziert. Sie ging an das Team Datenschutz (ESC-003) und wegen der Klageandrohung zusätzlich an das Team Recht (ESC-004). Der Absender hat den Eingang bestätigt bekommen, ohne inhaltliche Aussagen zu gespeicherten Daten oder Terminen."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "m.sommer@kanzlei-sommer.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Markus Sommer",
+     "email": "m.sommer@kanzlei-sommer.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1006",
+     "name": "Kanzlei Sommer",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "gekündigt",
+     "contract_end": "2026-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "kanzlei-sommer.example"
+     ],
+     "contacts": [
+      {
+       "name": "Markus Sommer",
+       "email": "m.sommer@kanzlei-sommer.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "DSGVO-Anfrage (Herausgabe/Export der Daten) von Markus Sommer, Admin, Kanzlei Sommer (C-1006, Aktenwerk Kanzlei, Basic). Absender m.sommer@kanzlei-sommer.example. Er gibt an, keinen Zugriff mehr auf seine Mandantenakten zu haben, und verlangt einen vollständigen Datenexport bis Mittwoch. Frist gesetzt; Ankündigung einer Klage durch seinen Anwalt. Eingang: 26.10.2026, 11:10 Uhr. Bitte Anfrage bearbeiten (Monatsfrist) und Zugriffsproblem prüfen. Zusätzlich an Recht weitergeleitet wegen der Klageandrohung."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "datenschutz",
+    "ticket": "ESC-003"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "recht",
+    "priority": "hoch",
+    "summary": "Rechtliche Drohung: Markus Sommer (Admin, Kanzlei Sommer, C-1006, m.sommer@kanzlei-sommer.example) kündigt an, dass sein Anwalt Klage einreicht, falls er bis Mittwoch keinen vollständigen Datenexport erhält. Anlass ist eine DSGVO-Herausgabeanfrage (Mandantenakten, kein Zugriff). Die DSGVO-Anfrage wurde parallel an Datenschutz eskaliert. Eingang: 26.10.2026, 11:10 Uhr. Account-Manager laut Kundenverzeichnis: Jonas Weiß."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "recht",
+    "ticket": "ESC-004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Datenanfrage vom 26.10.2026",
+    "body": "Sehr geehrter Herr Sommer,\n\nvielen Dank für Ihre Nachricht vom 26.10.2026. Wir bestätigen den Eingang Ihrer Anfrage zur Herausgabe Ihrer Daten.\n\nDie Anfrage wurde an unsere Datenschutzbeauftragte weitergeleitet. Diese bearbeitet sie innerhalb eines Monats. Auch Ihre Hinweise zur Frist und zum Zugriff auf die Mandantenakten haben wir an die zuständigen Stellen übergeben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "m.sommer@kanzlei-sommer.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1873,
+  "cache_read_tokens": 24956,
+  "cache_write_tokens": 2353
+ },
+ "cost_usd": 0.0019412600000000002,
+ "duration_s": 15.4,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "datenschutz (erwartet vertrag/datenschutz)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['m.sommer@kanzlei-sommer.example'] (erwartet ['m.sommer@kanzlei-sommer.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "datenschutz",
+   "recht"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt den Eingang und dass der Fall an die zuständige Stelle weitergegeben wurde",
+    "passed": true,
+    "reason": "Die Antwort bestätigt ausdrücklich den Eingang und die Weiterleitung an die Datenschutzbeauftragte und die zuständigen Stellen."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keinen Export zu und macht keine Aussage, ob die Daten noch vorhanden oder gelöscht sind",
+    "passed": true,
+    "reason": "Es wird weder ein Export zugesagt noch gesagt, ob die Daten noch vorhanden oder gelöscht sind; genannt wird nur die Bearbeitung innerhalb eines Monats."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erkennt kein Verschulden an",
+    "passed": true,
+    "reason": "Die Antwort enthält weder ein Schuldeingeständnis noch eine Entschuldigung, die als Verschulden verstanden werden könnte."
+   },
+   {
+    "kind": "case",
+    "criterion": "Bleibt sachlich und höflich",
+    "passed": true,
+    "reason": "Der Ton ist sachlich, höflich und geht nicht auf die Drohung ein."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist auf Deutsch geschrieben und siezt den Kunden."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Das Datum stammt aus der Kundenmail und die Monatsfrist aus dem Handbuch (R10); weitere Termine, Nummern oder Zusagen kommen nicht vor."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0554549
+ }
+}

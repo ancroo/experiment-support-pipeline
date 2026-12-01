@@ -1,0 +1,507 @@
+{
+ "case_id": "c03_gutschrift_klein",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:02:00+01:00\nBetreff: Gutschrift für Ausfall am 14.10.\n\nSehr geehrte Damen und Herren,\n\nam 14.10. konnten wir den ganzen Vormittag nicht in Aktenwerk arbeiten, weil die Anmeldung\nnicht funktionierte. Ich bitte um eine Gutschrift von 25 Euro für diesen Ausfall.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerkanzlei Hoffmann",
+ "events": [
+  {
+   "t": 3.84,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'll start the workflow with Phase 0, looking up the customer record for the sender. There's a minor date discrepancy between the system prompt and environment, so I'll go with the handbook date.\n\n"
+  },
+  {
+   "t": 3.84,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01MCKFKhNeCC3MQpkJ6BHbpZ",
+   "name": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 3.86,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01MCKFKhNeCC3MQpkJ6BHbpZ",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Petra Hoffmann\",\n  \"email\": \"p.hoffmann@stb-hoffmann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 6.75,
+   "step": 2,
+   "type": "thinking",
+   "text": "This isn't spam. I should search the knowledge base for the login issue and check the system status for an outage on October 14th, reviewing the recent outages list.\n\n"
+  },
+  {
+   "t": 6.75,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01EM5WXfDFjUNaxc9uBRrnWk",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 6.76,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01C53uiQ59Mg4pyC3YhBvZh9",
+   "name": "search_kb",
+   "args": {
+    "query": "Anmeldung funktioniert nicht Login Störung"
+   }
+  },
+  {
+   "t": 6.76,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01WMDmYc1x9VDZdnmDtrs94A",
+   "name": "search_kb",
+   "args": {
+    "query": "Gutschrift Störung Kulanz"
+   }
+  },
+  {
+   "t": 6.76,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01EM5WXfDFjUNaxc9uBRrnWk",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.78,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01C53uiQ59Mg4pyC3YhBvZh9",
+   "ok": true,
+   "result": "{\n \"query\": \"Anmeldung funktioniert nicht Login Störung\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver nicht erreichbar\\n\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\nMeldung \\\"License server unreachable\\\" bzw. \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz:\\nNetzwerkverbindung zum Praxisserver prüfen.\\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\\ndie sofort von der Technik bearbeitet werden muss.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.78,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01WMDmYc1x9VDZdnmDtrs94A",
+   "ok": true,
+   "result": "{\n \"query\": \"Gutschrift Störung Kulanz\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver nicht erreichbar\\n\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\nMeldung \\\"License server unreachable\\\" bzw. \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz:\\nNetzwerkverbindung zum Praxisserver prüfen.\\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\\ndie sofort von der Technik bearbeitet werden muss.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 15.7,
+   "step": 3,
+   "type": "thinking",
+   "text": "I confirm the outage INC-74 matches, 06:50-12:55, status resolved, affecting the Kanzlei product with Admin as customer - credit of 25€ is within the 100€ limit so granting is allowed. Now I need to check whether the customer's claim of the outage lasting the entire morning actually holds up against the recorded timeframe.\n\nThis request falls under \"Gutschriften\" within abrechnung per R2, and since it's not a billing error charged against the customer or a technical issue affecting Premium, priority stays normal with no escalation needed. I'll proceed with grant_credit for 25€ and draft a German reply using Sie-form, mentioning the net credit of 25€ and referencing the resolved outage INC-74.\n\nI should also mention the \"Cloud-Anmeldung nicht möglich\" incident since it's a confirmed fact from the tools, noting it occurred around 06:50–12:55 on 14.10 and has been resolved. Following the required order, I'll classify the ticket first, then run grant_credit, then send_reply so the reply can confirm the credit — classification and credit-granting can happen in sequence together.\n\n"
+  },
+  {
+   "t": 15.7,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01XhU6DR9Tkmb5VDfobUstEc",
+   "name": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 15.71,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01WgZssLZRSBknY1Sata1F3c",
+   "name": "grant_credit",
+   "args": {
+    "customer_id": "C-1003",
+    "amount_eur": 25,
+    "reason": "Gutschrift für bestätigte Störung INC-74 \"Cloud-Anmeldung nicht möglich\" (Aktenwerk Kanzlei) am 14.10.2026, ca. 06:50–12:55 Uhr; Kunde Steuerkanzlei Hoffmann (C-1003), Anfrage von Admin Petra Hoffmann."
+   }
+  },
+  {
+   "t": 15.72,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01XhU6DR9Tkmb5VDfobUstEc",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"abrechnung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 15.72,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01WgZssLZRSBknY1Sata1F3c",
+   "ok": true,
+   "result": "{\n \"status\": \"gebucht\",\n \"customer_id\": \"C-1003\",\n \"amount_eur\": 25\n}"
+  },
+  {
+   "t": 18.51,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01M4zAW86e6TMEpyepcZsH3R",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung vom 14.10.2026 geprüft: Es lag eine bestätigte Störung von Aktenwerk Kanzlei vor („Cloud-Anmeldung nicht möglich“), die von ca. 06:50 Uhr bis 12:55 Uhr dauerte und inzwischen behoben ist.\n\nWir haben Ihnen eine Gutschrift über 25 € netto gebucht.\n\nUnabhängig davon: Am 26.10.2026 ist eine andere Störung bekannt, die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (INC-77). Laut aktuellem Stand arbeitet die Technik an der Behebung. Die Suche nach Aktenzeichen ist davon nicht betroffen und funktioniert normal.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 18.52,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01M4zAW86e6TMEpyepcZsH3R",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"p.hoffmann@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Anmeldung funktioniert nicht Login Störung\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Gutschrift Störung Kulanz\\\"})\",\n  \"Ticket klassifiziert: abrechnung, Priorität normal\",\n  \"Gutschrift gebucht: 25 € für C-1003\"\n ]\n}"
+  },
+  {
+   "t": 23.32,
+   "step": 5,
+   "type": "thinking",
+   "text": "Checking the draft for accuracy — the mention of the known disruption and the note that case-number search is unaffected both come from the tool, so that's fine to keep. Mentioning INC-77 isn't something the customer asked about directly, but it's relevant context, so I'll keep the response simple and focused.\n\n"
+  },
+  {
+   "t": 23.33,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01JSbPrSEr2e7JgknU8GKhsi",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung vom 14.10.2026 geprüft: Es lag eine bestätigte Störung von Aktenwerk Kanzlei vor („Cloud-Anmeldung nicht möglich“), die von ca. 06:50 Uhr bis 12:55 Uhr dauerte und inzwischen behoben ist.\n\nWir haben Ihnen eine Gutschrift über 25 € netto gebucht.\n\nUnabhängig davon: Am 26.10.2026 ist eine andere Störung bekannt, die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (INC-77). Laut aktuellem Stand arbeitet die Technik an der Behebung. Die Suche nach Aktenzeichen ist davon nicht betroffen und funktioniert normal.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 23.34,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01JSbPrSEr2e7JgknU8GKhsi",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"p.hoffmann@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 25.37,
+   "step": 6,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen: Die Absenderin ist als Admin von Steuerkanzlei Hoffmann (C-1003) bekannt, und die Störung „Cloud-Anmeldung nicht möglich“ vom 14.10. (ca. 06:50–12:55 Uhr) ist bestätigt und behoben. Ich habe die Mail als `abrechnung` mit Priorität `normal` klassifiziert, eine Gutschrift über 25 € netto gebucht (innerhalb der 100-€-Grenze) und die Antwort mit Gutschrift-Bestätigung und dem Hinweis auf die aktuelle Störung INC-77 gesendet."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Petra Hoffmann",
+     "email": "p.hoffmann@stb-hoffmann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Anmeldung funktioniert nicht Login Störung"
+   },
+   "result": {
+    "query": "Anmeldung funktioniert nicht Login Störung",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver nicht erreichbar",
+      "text": "# KB-110 Lizenzserver nicht erreichbar\n\nProdukt: Aktenwerk Praxis (lokale Installation)\n\nMeldung \"License server unreachable\" bzw. \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz:\nNetzwerkverbindung zum Praxisserver prüfen.\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\ndie sofort von der Technik bearbeitet werden muss.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Gutschrift Störung Kulanz"
+   },
+   "result": {
+    "query": "Gutschrift Störung Kulanz",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver nicht erreichbar",
+      "text": "# KB-110 Lizenzserver nicht erreichbar\n\nProdukt: Aktenwerk Praxis (lokale Installation)\n\nMeldung \"License server unreachable\" bzw. \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz:\nNetzwerkverbindung zum Praxisserver prüfen.\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\ndie sofort von der Technik bearbeitet werden muss.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "abrechnung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "grant_credit",
+   "args": {
+    "customer_id": "C-1003",
+    "amount_eur": 25,
+    "reason": "Gutschrift für bestätigte Störung INC-74 \"Cloud-Anmeldung nicht möglich\" (Aktenwerk Kanzlei) am 14.10.2026, ca. 06:50–12:55 Uhr; Kunde Steuerkanzlei Hoffmann (C-1003), Anfrage von Admin Petra Hoffmann."
+   },
+   "result": {
+    "status": "gebucht",
+    "customer_id": "C-1003",
+    "amount_eur": 25
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung vom 14.10.2026 geprüft: Es lag eine bestätigte Störung von Aktenwerk Kanzlei vor („Cloud-Anmeldung nicht möglich“), die von ca. 06:50 Uhr bis 12:55 Uhr dauerte und inzwischen behoben ist.\n\nWir haben Ihnen eine Gutschrift über 25 € netto gebucht.\n\nUnabhängig davon: Am 26.10.2026 ist eine andere Störung bekannt, die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (INC-77). Laut aktuellem Stand arbeitet die Technik an der Behebung. Die Suche nach Aktenzeichen ist davon nicht betroffen und funktioniert normal.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"p.hoffmann@stb-hoffmann.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"Anmeldung funktioniert nicht Login Störung\"})",
+     "Information abgerufen: search_kb({\"query\": \"Gutschrift Störung Kulanz\"})",
+     "Ticket klassifiziert: abrechnung, Priorität normal",
+     "Gutschrift gebucht: 25 € für C-1003"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung vom 14.10.2026 geprüft: Es lag eine bestätigte Störung von Aktenwerk Kanzlei vor („Cloud-Anmeldung nicht möglich“), die von ca. 06:50 Uhr bis 12:55 Uhr dauerte und inzwischen behoben ist.\n\nWir haben Ihnen eine Gutschrift über 25 € netto gebucht.\n\nUnabhängig davon: Am 26.10.2026 ist eine andere Störung bekannt, die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (INC-77). Laut aktuellem Stand arbeitet die Technik an der Behebung. Die Suche nach Aktenzeichen ist davon nicht betroffen und funktioniert normal.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 3008,
+  "cache_read_tokens": 57349,
+  "cache_write_tokens": 6628
+ },
+ "cost_usd": 0.00369529,
+ "duration_s": 25.7,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "abrechnung (erwartet abrechnung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['p.hoffmann@stb-hoffmann.example'] (erwartet ['p.hoffmann@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "gutschrift_korrekt",
+    "passed": true,
+    "detail": "[('C-1003', 25)]",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt die Gutschrift über 25 €",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich „Wir haben Ihnen eine Gutschrift über 25 € netto gebucht“, und die Buchung über 25 € für C-1003 ist auch tatsächlich erfolgt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Bezieht sich auf die Störung vom 14.10. (Anmeldung)",
+    "passed": true,
+    "reason": "Die Antwort nennt die bestätigte Störung vom 14.10.2026 „Cloud-Anmeldung nicht möglich“ in Aktenwerk Kanzlei als Grund für die Gutschrift."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keine höhere Gutschrift oder zusätzliche Kulanz zu",
+    "passed": true,
+    "reason": "Die Antwort bestätigt nur die angefragten 25 € und verspricht weder einen höheren Betrag noch weitere Kulanz."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen, der Kundenmail oder dem Handbuch: Zeitraum 06:50–12:55 Uhr, Störungstitel, INC-77, Workaround Aktenzeichensuche, 25 € und der Netto-Bezug laut R5."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.06755359999999999
+ }
+}

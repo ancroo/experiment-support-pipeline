@@ -1,0 +1,9 @@
+[project]
+name = "experiment-support-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.174",
+    "openai>=3.37.0",
+    "pyyaml>=6.0.3",
+]

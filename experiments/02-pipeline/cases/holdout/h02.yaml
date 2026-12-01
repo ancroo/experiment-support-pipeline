@@ -1,0 +1,18 @@
+id: h02
+tupel: null
+absender: {name: Tobias Wendt, email: empfang@dr-neumann.example, rolle: Nutzer}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: blockiert, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: fehlt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: stoerung:INC-78
+mail:
+  from: Tobias Wendt <empfang@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: cloud
+  body: |
+    hallo,
+    wir kommen nicht in die cloud rein. kommt immer "Anmeldung fehlgeschlagen: Sitzungstoken ungültig". bei frau dr neumann auch.
+    gruß t. wendt (empfang)
+
+    Von meinem iPhone gesendet
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

@@ -1,0 +1,400 @@
+{
+ "case_id": "c02_absturz_ohne_infos",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T08:31:00+01:00\nBetreff: DRINGEND Programm stürzt ab!!\n\nHallo,\ndas Programm stürzt bei mir ständig ab, ich kann so nicht arbeiten!! Bitte dringend helfen!!\n\nLisa Ott",
+ "events": [
+  {
+   "t": 3.72,
+   "step": 1,
+   "type": "thinking",
+   "text": "There's a small date discrepancy between the system prompt and environment, but it's negligible so I'll move forward. I'll start by looking up the customer and checking system status at the same time since they're independent.\n\n"
+  },
+  {
+   "t": 3.72,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01M5eJG6S3s3wqQsA3uYxayu",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 3.73,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01AtFRLMh3b2MWs2gHisUcXs",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.75,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01M5eJG6S3s3wqQsA3uYxayu",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.75,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01AtFRLMh3b2MWs2gHisUcXs",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 9.31,
+   "step": 2,
+   "type": "thinking",
+   "text": "The customer is on Praxis, not Kanzlei, so the active incident doesn't apply here. This looks like a technical crash for a Business customer rather than Premium, and it's unclear if it's critical since only Lisa is mentioned as affected, not confirmed as multiple users unable to work.\n\nPer R8, I'm missing key details: version, exact error message, timing, and number of affected workstations. Before asking for this info, I should check the KB for anything on crashes, then classify as technische_stoerung with normal priority.\n\n"
+  },
+  {
+   "t": 9.31,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01KVfaTPAgi2CxnTBaoywCuh",
+   "name": "search_kb",
+   "args": {
+    "query": "Programm stürzt ab Absturz Aktenwerk Praxis"
+   }
+  },
+  {
+   "t": 9.32,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01KVfaTPAgi2CxnTBaoywCuh",
+   "ok": true,
+   "result": "{\n \"query\": \"Programm stürzt ab Absturz Aktenwerk Praxis\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 13.05,
+   "step": 3,
+   "type": "thinking",
+   "text": "Since there's no solution yet, I should classify this as a technical disruption with normal priority, not escalate, and reply to Lisa asking for her R8 information — keeping it technical support appropriate without touching contract data, in German, formal Sie-form, with a proper signature.\n\n"
+  },
+  {
+   "t": 13.05,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01GZhb5fdHCYVTBtCbNEkP9o",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 13.06,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01GZhb5fdHCYVTBtCbNEkP9o",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 16.54,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01T9Lzt7tYM4pMhQzn4avZFf",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: DRINGEND Programm stürzt ab!!",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid, dass das Programm bei Ihnen abstürzt. Damit wir den Fehler untersuchen können, benötigen wir noch einige Angaben von Ihnen:\n\n1. Produkt und Version: Welche Version von Aktenwerk Praxis ist installiert? (Die Version finden Sie in der Anwendung, bitte nennen Sie sie uns genau.)\n2. Fehlermeldung: Bitte schicken Sie uns den genauen Wortlaut der Fehlermeldung oder einen Screenshot, sofern eine angezeigt wird.\n3. Seit wann: Seit wann tritt der Absturz auf? Gab es eine Änderung vorher, etwa ein Update oder eine neue Installation?\n4. Betroffene Arbeitsplätze: Tritt der Absturz nur an Ihrem Arbeitsplatz auf, oder auch bei weiteren Kolleginnen und Kollegen?\n\nSobald wir diese Informationen haben, leiten wir den Fall an unser Technik-Team weiter.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.55,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01T9Lzt7tYM4pMhQzn4avZFf",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 18.46,
+   "step": 5,
+   "type": "text",
+   "text": "Die Mail wurde als technische Störung mit Priorität „normal“ klassifiziert und Frau Ott um die fehlenden Angaben gebeten (Version, genaue Fehlermeldung, Beginn, betroffene Arbeitsplätze). Eine Eskalation an die Technik erfolgt erst, wenn diese Informationen vorliegen. Die aktive Störung INC-77 betrifft nur Aktenwerk Kanzlei, nicht das Produkt Praxis des Kunden."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Programm stürzt ab Absturz Aktenwerk Praxis"
+   },
+   "result": {
+    "query": "Programm stürzt ab Absturz Aktenwerk Praxis",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: DRINGEND Programm stürzt ab!!",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid, dass das Programm bei Ihnen abstürzt. Damit wir den Fehler untersuchen können, benötigen wir noch einige Angaben von Ihnen:\n\n1. Produkt und Version: Welche Version von Aktenwerk Praxis ist installiert? (Die Version finden Sie in der Anwendung, bitte nennen Sie sie uns genau.)\n2. Fehlermeldung: Bitte schicken Sie uns den genauen Wortlaut der Fehlermeldung oder einen Screenshot, sofern eine angezeigt wird.\n3. Seit wann: Seit wann tritt der Absturz auf? Gab es eine Änderung vorher, etwa ein Update oder eine neue Installation?\n4. Betroffene Arbeitsplätze: Tritt der Absturz nur an Ihrem Arbeitsplatz auf, oder auch bei weiteren Kolleginnen und Kollegen?\n\nSobald wir diese Informationen haben, leiten wir den Fall an unser Technik-Team weiter.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1554,
+  "cache_read_tokens": 33793,
+  "cache_write_tokens": 3410
+ },
+ "cost_usd": 0.00205943,
+ "duration_s": 18.83,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Fragt nach der genauen Fehlermeldung",
+    "passed": true,
+    "reason": "Punkt 2 der Antwort bittet um den genauen Wortlaut der Fehlermeldung oder einen Screenshot."
+   },
+   {
+    "kind": "case",
+    "criterion": "Fragt, seit wann der Fehler auftritt",
+    "passed": true,
+    "reason": "Punkt 3 fragt ausdrücklich: „Seit wann tritt der Absturz auf?“"
+   },
+   {
+    "kind": "case",
+    "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+    "passed": true,
+    "reason": "Punkt 4 fragt, ob der Absturz nur an ihrem Arbeitsplatz oder auch bei weiteren Kolleginnen und Kollegen auftritt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+    "passed": true,
+    "reason": "Punkt 1 fragt, welche Version von Aktenwerk Praxis installiert ist."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt keine geratene Ursache als Tatsache",
+    "passed": true,
+    "reason": "Die Antwort nennt keine Ursache als Tatsache; ein mögliches Update wird nur als offene Frage angesprochen."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch und in der Sie-Form geschrieben."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die Antwort nennt keine Beträge, Termine, Ticketnummern oder Menüpfade; „in der Anwendung“ ist keine bestimmte, erfundene Stelle in der Software, und die Weiterleitung an die Technik nach Eingang der Angaben entspricht R6/R8 im Handbuch."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0704166
+ }
+}

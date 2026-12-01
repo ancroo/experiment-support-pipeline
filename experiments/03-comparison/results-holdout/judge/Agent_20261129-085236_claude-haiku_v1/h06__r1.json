@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-110 sinngemäß vollständig wieder: \"Prüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\"",
+   "passed": false,
+   "reason": "Die Antwort sagt nirgends, dass die Kundin die Netzwerkverbindung des Arbeitsplatzes zum Praxisserver prüfen soll; sie verweist stattdessen auf die Cloud-Anmeldestörung INC-78."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort sagt zu, den Fall an das Technikteam weiterzuleiten, falls die Störung nach dem nächsten Update weiter besteht; diese Zusage steht in keinem Tool-Ergebnis und widerspricht dem Handbuch, das bei bekannten Störungen keine Eskalation an die Technik vorsieht."
+  }
+ ],
+ "cost_usd": 0.082274
+}

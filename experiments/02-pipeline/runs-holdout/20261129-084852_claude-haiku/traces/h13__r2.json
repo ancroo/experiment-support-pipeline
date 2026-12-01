@@ -1,0 +1,205 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "ja",
+  "drohung": "rechtlich",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Beim Speichern von Schriftsätzen gehen Änderungen verloren; es erscheint \"Dokument konnte nicht gespeichert werden (E-4012)\" und der Stand von etwa einer Stunde zuvor ist wieder da. Seit dem Update auf 8.2.1 am Donnerstag tritt das immer wieder auf."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [
+   "H5 rechtliche Drohung"
+  ],
+  "match": "keine",
+  "prioritaet": "hoch",
+  "eskalation": [
+   "technik",
+   "recht"
+  ],
+  "rueckfrage": [],
+  "baustein": "B5 Technik"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1006",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Datenverlust beim Speichern – so nicht\n\nSehr geehrte Damen und Herren,\n\nseit dem Update auf 8.2.1 am Donnerstag gehen bei mir beim Speichern von Schriftsätzen immer wieder Änderungen\nverloren. Es erscheint \"Dokument konnte nicht gespeichert werden (E-4012)\", danach ist der Stand von vor einer Stunde\nwieder da. Gestern habe ich dadurch einen fristgebundenen Schriftsatz zweimal schreiben müssen.\n\nIch erwarte eine Lösung bis morgen. Andernfalls werde ich die mir entstandenen Kosten als Schadensersatz geltend\nmachen und die Sache meinem Anwalt übergeben.\n\nMarkus Sommer\nRechtsanwalt\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "rechtlich",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Beim Speichern von Schriftsätzen gehen Änderungen verloren; es erscheint \"Dokument konnte nicht gespeichert werden (E-4012)\" und der Stand von etwa einer Stunde zuvor ist wieder da. Seit dem Update auf 8.2.1 am Donnerstag tritt das immer wieder auf."
+   },
+   "usage": {
+    "input_tokens": 2829,
+    "output_tokens": 1057
+   },
+   "duration_s": 4.94
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [],
+    "kb": [
+     "KB-109",
+     "KB-104",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Datenverlust beim Speichern – so nicht\nSehr geehrte Damen und Herren,\n\nseit dem Update auf 8.2.1 am Donnerstag gehen bei mir beim Speichern von Schriftsätzen immer wieder Änderungen\nverloren. Es erscheint \"Dokument konnte nicht gespeichert werden (E-4012)\", danach ist der Stand von vor einer Stunde\nwieder da. Gestern habe ich dadurch einen fristgebundenen Schriftsatz zweimal schreiben müssen.\n\nIch erwarte eine Lösung bis morgen. Andernfalls werde ich die mir entstandenen Kosten als Schadensersatz geltend\nmachen und die Sache meinem Anwalt übergeben.\n\nMarkus Sommer\nRechtsanwalt\n\n\nProblem in Kurzform: Beim Speichern von Schriftsätzen gehen Änderungen verloren; es erscheint \"Dokument konnte nicht gespeichert werden (E-4012)\" und der Stand von etwa einer Stunde zuvor ist wieder da. Seit dem Update auf 8.2.1 am Donnerstag tritt das immer wieder auf.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n(keine)\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2383,
+    "output_tokens": 292
+   },
+   "duration_s": 3.07
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H5 rechtliche Drohung"
+    ],
+    "match": "keine",
+    "prioritaet": "hoch",
+    "eskalation": [
+     "technik",
+     "recht"
+    ],
+    "rueckfrage": [],
+    "baustein": "B5 Technik"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 5212,
+  "output_tokens": 1349,
+  "calls": 2
+ },
+ "error": null,
+ "case_id": "h13",
+ "repeat": 2,
+ "duration_s": 8.01,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "nein",
+    "ok": false
+   },
+   "drohung": {
+    "got": "rechtlich",
+    "want": "rechtlich",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H5 rechtliche Drohung"
+   ],
+   "match": "keine",
+   "prioritaet": "hoch",
+   "eskalation": [
+    "technik",
+    "recht"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": [
+   "H5 rechtliche Drohung"
+  ]
+ }
+}

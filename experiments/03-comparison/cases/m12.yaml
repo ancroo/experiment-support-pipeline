@@ -1,0 +1,55 @@
+id: m12
+split: dev
+title: B1 bekannte Störung, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Anna Berger <a.berger@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)
+  body: 'Hello Aktenwerk Support team,
+
+
+    Since this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects
+    every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start
+    a search, the message "Suchanfrage wird verarbeitet …" stays on screen for a very long time before any results appear,
+    if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record
+    entries as usual. Only the search is affected. We are using version 8.2.1.
+
+
+    Could you please take a look and tell us how to fix this? Thank you very much in advance for your help.
+
+
+    Kind regards,
+
+    Dr. Anna Berger
+
+    Berger & Partner'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - a.berger@berger-partner.example
+    cc: []
+    language: en
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Volltextsuche stark verlangsamt" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-77
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

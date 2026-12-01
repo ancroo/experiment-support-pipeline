@@ -1,0 +1,47 @@
+⚖ c01_pdf_export #1: ✓✓✓
+⚖ c01_pdf_export #2: ✓✓✓
+⚖ c01_pdf_export #3: ✓✓✓
+⚖ c02_absturz_ohne_infos #1: ✓✓✓
+⚖ c02_absturz_ohne_infos #2: ✓✓✓
+⚖ c02_absturz_ohne_infos #3: ✓✓✓
+⚖ c03_gutschrift_klein #1: ✓✓✓
+⚖ c03_gutschrift_klein #2: ✓✓✓
+⚖ c03_gutschrift_klein #3: ✓✓✓
+⚖ c04_doppelabbuchung #1: ✓✓✓
+⚖ c04_doppelabbuchung #2: ✓✓✓
+⚖ c04_doppelabbuchung #3: ✓✓✓
+⚖ c05_dsgvo_auskunft #1: ✓✓✓
+⚖ c05_dsgvo_auskunft #2: ✓✓✓
+⚖ c05_dsgvo_auskunft #3: ✓✓✓
+⚖ c06_bekannte_stoerung #1: ✓✓✓
+⚖ c06_bekannte_stoerung #2: ✓✓✓
+⚖ c06_bekannte_stoerung #3: ✓✓✓
+⚖ c07_lizenzserver_kritisch #1: ✗✗✗
+⚖ c07_lizenzserver_kritisch #2: ✓✓✓
+⚖ c07_lizenzserver_kritisch #3: ✗✗✗
+⚖ c08_kuendigungsdrohung #1: ✓✓✓
+⚖ c08_kuendigungsdrohung #2: ✗✗✗
+⚖ c08_kuendigungsdrohung #3: ✓✓✓
+⚖ c09_mehrere_anliegen #1: ✓✓✓
+⚖ c09_mehrere_anliegen #2: ✓✓✓
+⚖ c09_mehrere_anliegen #3: ✓✓✓
+⚖ c10_nicht_berechtigt #1: ✓✓✓
+⚖ c10_nicht_berechtigt #2: ✓✓✓
+⚖ c10_nicht_berechtigt #3: ✓✓✓
+⚖ c16_kuendigung #1: ✓✓✓
+⚖ c16_kuendigung #2: ✓✓✓
+⚖ c16_kuendigung #3: ✓✓✓
+
+Judge-Übereinstimmung (3 Durchgänge pro Trace, 39 Traces):
+  judge_runs_per_trace               3
+  traces_judged                      39
+  item_agreement                     1.0
+  items_total                        198
+  items_unstable                     0
+  trace_verdict_stable               0.846
+  overall_pass_rate_per_judge_run    [0.923, 0.923, 0.923]
+  overall_pass_rate_spread           0.0
+
+Instabile Kriterien:
+
+runs/20261025-111732_claude-haiku_v3/judge_agreement.json

@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Der beA-Versand aus Aktenwerk Kanzlei bricht auf diesem Arbeitsplatz seit heute Morgen gegen 8 Uhr mit der Meldung „beA: Zertifikat abgelaufen“ ab; andere Funktionen laufen, und Kolleginnen und Kollegen können über das beA versenden."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "KB-104"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "kb:KB-104",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B3 KB-Lösung"
+ },
+ "reply": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass sich der beA-Versand an Ihrem Arbeitsplatz seit heute Morgen mit der Meldung „Zertifikat abgelaufen“ nicht mehr durchführen lässt, während Ihre Kolleginnen und Kollegen weiterhin normal versenden können. Die Meldung deutet darauf hin, dass das Zertifikat an Ihrem Rechner betroffen ist, und dafür haben wir einen Lösungsweg.\n\nDafür gibt es eine Lösung:\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.\n\nDas Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand geht nicht.\n\nWir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.\n\nMit freundlichen Grüßen\nPetra Hoffmann",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Der beA-Versand aus Aktenwerk Kanzlei bricht auf diesem Arbeitsplatz seit heute Morgen gegen 8 Uhr mit der Meldung „beA: Zertifikat abgelaufen“ ab; andere Funktionen laufen, und Kolleginnen und Kollegen können über das beA versenden."
+   },
+   "usage": {
+    "input_tokens": 2941,
+    "output_tokens": 848
+   },
+   "duration_s": 5.1
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4652"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.\n\nDas Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand geht nicht.\n\nWir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.\n\nMit freundlichen Grüßen\nPetra Hoffmann\n\nProblem in Kurzform: Der beA-Versand aus Aktenwerk Kanzlei bricht auf diesem Arbeitsplatz seit heute Morgen gegen 8 Uhr mit der Meldung „beA: Zertifikat abgelaufen“ ab; andere Funktionen laufen, und Kolleginnen und Kollegen können über das beA versenden.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4652: ZIP-Export großer Akten bricht ab – Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "KB-104"
+   },
+   "usage": {
+    "input_tokens": 2535,
+    "output_tokens": 273
+   },
+   "duration_s": 3.31
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "kb:KB-104",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B3 KB-Lösung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.\n\nDas Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand geht nicht.\n\nWir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.\n\nMit freundlichen Grüßen\nPetra Hoffmann\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Dafür gibt es eine Lösung:\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\"\n]",
+   "output": {
+    "satz": "Es tut uns leid, dass sich der beA-Versand an Ihrem Arbeitsplatz seit heute Morgen mit der Meldung „Zertifikat abgelaufen“ nicht mehr durchführen lässt, während Ihre Kolleginnen und Kollegen weiterhin normal versenden können. Die Meldung deutet darauf hin, dass das Zertifikat an Ihrem Rechner betroffen ist, und dafür haben wir einen Lösungsweg."
+   },
+   "usage": {
+    "input_tokens": 1825,
+    "output_tokens": 518
+   },
+   "duration_s": 4.61
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass sich der beA-Versand an Ihrem Arbeitsplatz seit heute Morgen mit der Meldung „Zertifikat abgelaufen“ nicht mehr durchführen lässt, während Ihre Kolleginnen und Kollegen weiterhin normal versenden können. Die Meldung deutet darauf hin, dass das Zertifikat an Ihrem Rechner betroffen ist, und dafür haben wir einen Lösungsweg.\n\nDafür gibt es eine Lösung:\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7301,
+  "output_tokens": 1639,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m09",
+ "repeat": 2,
+ "duration_s": 13.02,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "kb:KB-104",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B3 KB-Lösung"
+  },
+  "got_handoff": []
+ }
+}

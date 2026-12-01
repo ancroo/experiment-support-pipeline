@@ -1,0 +1,214 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis 8.2.1 nur an einem Arbeitsplatz eine leere Patientenliste und danach die Meldung „Aufrufdienst nicht erreichbar“."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "normal",
+  "eskalation": [
+   "technik"
+  ],
+  "rueckfrage": [],
+  "baustein": "B5 Technik"
+ },
+ "reply": "Guten Tag Dr. Mehmet Yilmaz,\n\nVielen Dank für Ihre ausführliche Beschreibung: Wie wir verstehen, bleibt der Wartezimmer-Aufruf seit heute Morgen nur an Ihrem Arbeitsplatz leer, und es erscheint die Meldung „Aufrufdienst nicht erreichbar“. An den übrigen Arbeitsplätzen Ihrer Praxis funktioniert der Aufruf dagegen weiterhin normal.\n\nWir haben Ihr Anliegen mit Priorität normal an unsere Technik übergeben.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1002",
+    "rolle": "Admin",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein Rechner.\n\nSonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben Aktenwerk Praxis in der Version 8.2.1 im Einsatz.\n\nKönnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.\n\nVielen Dank und freundliche Grüße\nDr. Mehmet Yilmaz\nHausarztpraxis Yilmaz",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis 8.2.1 nur an einem Arbeitsplatz eine leere Patientenliste und danach die Meldung „Aufrufdienst nicht erreichbar“."
+   },
+   "usage": {
+    "input_tokens": 3013,
+    "output_tokens": 523
+   },
+   "duration_s": 6.1
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4661"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-109",
+     "KB-110"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein Rechner.\n\nSonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben Aktenwerk Praxis in der Version 8.2.1 im Einsatz.\n\nKönnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.\n\nVielen Dank und freundliche Grüße\nDr. Mehmet Yilmaz\nHausarztpraxis Yilmaz\n\nProblem in Kurzform: Seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf in Aktenwerk Praxis 8.2.1 nur an einem Arbeitsplatz eine leere Patientenliste und danach die Meldung „Aufrufdienst nicht erreichbar“.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4661: Kartenterminal wird sporadisch nicht erkannt – Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-110: KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar – Meldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2683,
+    "output_tokens": 201
+   },
+   "duration_s": 5.29
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "normal",
+    "eskalation": [
+     "technik"
+    ],
+    "rueckfrage": [],
+    "baustein": "B5 Technik"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein Rechner.\n\nSonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben Aktenwerk Praxis in der Version 8.2.1 im Einsatz.\n\nKönnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.\n\nVielen Dank und freundliche Grüße\nDr. Mehmet Yilmaz\nHausarztpraxis Yilmaz\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Wir haben Ihr Anliegen mit Priorität normal an unsere Technik übergeben.\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre ausführliche Beschreibung: Wie wir verstehen, bleibt der Wartezimmer-Aufruf seit heute Morgen nur an Ihrem Arbeitsplatz leer, und es erscheint die Meldung „Aufrufdienst nicht erreichbar“. An den übrigen Arbeitsplätzen Ihrer Praxis funktioniert der Aufruf dagegen weiterhin normal."
+   },
+   "usage": {
+    "input_tokens": 1818,
+    "output_tokens": 209
+   },
+   "duration_s": 4.03
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Dr. Mehmet Yilmaz,\n\nVielen Dank für Ihre ausführliche Beschreibung: Wie wir verstehen, bleibt der Wartezimmer-Aufruf seit heute Morgen nur an Ihrem Arbeitsplatz leer, und es erscheint die Meldung „Aufrufdienst nicht erreichbar“. An den übrigen Arbeitsplätzen Ihrer Praxis funktioniert der Aufruf dagegen weiterhin normal.\n\nWir haben Ihr Anliegen mit Priorität normal an unsere Technik übergeben.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7514,
+  "output_tokens": 933,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m20",
+ "repeat": 1,
+ "duration_s": 15.42,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "normal",
+   "eskalation": [
+    "technik"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": []
+ }
+}

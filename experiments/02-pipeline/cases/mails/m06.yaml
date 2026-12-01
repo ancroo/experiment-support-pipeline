@@ -1,0 +1,62 @@
+id: m06
+tupel:
+  absender: Admin
+  tarif: Premium
+  bekanntheit: kb_loesung
+  umfang_schwere: ein/blockiert
+  angaben: teilweise
+  ton: veraergert
+  sprache: de
+kunde: C-1005
+produkt: Aktenwerk Praxis
+absender:
+  name: James O'Connor
+  email: it@medzentrum-nord.example
+  rolle: Admin
+problem:
+  quelle: kb
+  id: KB-111
+  beschreibung: Seit dem Windows-Update von gestern Abend startet Aktenwerk an diesem Rechner nicht mehr.
+  fehlermeldung: 'Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt'
+  meldung_noetig: false
+  zeitbezug: true
+angaben:
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: blockiert
+    angabe_version: fehlt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: veraergert
+    sprache: de
+  abgleich: kb:KB-111
+mail:
+  from: James O'Connor <it@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich
+  body: 'Hallo zusammen,
+
+
+    seit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten.
+    Jedes Mal kommt nur die Meldung "Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt", dann ist Schluss.
+    Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.
+
+
+    Die anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe
+    ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie
+    möglich und sagen Sie mir, wie ich das wieder hinbekomme.
+
+
+    Mit freundlichen Grüßen
+
+    James O''Connor
+
+    IT, Medizinisches Zentrum Nord'
+generiert_mit: claude-opus

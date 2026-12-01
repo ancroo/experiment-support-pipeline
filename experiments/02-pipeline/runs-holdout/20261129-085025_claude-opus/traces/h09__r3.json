@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Der ZIP-Export größerer Akten bricht bei Frau Hoffmann und Herrn Peters jedes Mal mit der Meldung \"Export fehlgeschlagen\" ab."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4652",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "ticket:T-4652",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass der ZIP-Export größerer Akten bei Ihnen und Herrn Peters nun schon seit drei Wochen mit „Export fehlgeschlagen“ abbricht. Dass Sie die Unterlagen für die Betriebsprüfung deshalb Dokument für Dokument einzeln herauskopieren müssen, ist sehr ärgerlich, und Ihren Unmut verstehen wir gut.\n\nDas Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: AW: [T-4652] ZIP-Export großer Akten bricht ab\n\nHallo,\n\nder Export bricht weiterhin ab, bei mir und bei Herrn Peters. Es kommt jedes Mal \"Export fehlgeschlagen\", sobald die\nAkte etwas größer ist. Wir müssen die Unterlagen für die Betriebsprüfung zusammenstellen und kopieren jetzt jedes\nDokument einzeln heraus. Das ist jetzt die dritte Woche, so langsam fehlt mir dafür das Verständnis.\n\nGruß\nPetra Hoffmann\n\n> Sehr geehrte Frau Hoffmann,\n>\n> vielen Dank für Ihre Meldung. Wir haben das Problem unter der Nummer T-4652 aufgenommen und melden uns, sobald\n> wir mehr wissen.\n>\n> Ihr Aktenwerk-Support\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Der ZIP-Export größerer Akten bricht bei Frau Hoffmann und Herrn Peters jedes Mal mit der Meldung \"Export fehlgeschlagen\" ab."
+   },
+   "usage": {
+    "input_tokens": 2861,
+    "output_tokens": 594
+   },
+   "duration_s": 5.61
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4652"
+    ],
+    "kb": [
+     "KB-102",
+     "KB-104",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: AW: [T-4652] ZIP-Export großer Akten bricht ab\nHallo,\n\nder Export bricht weiterhin ab, bei mir und bei Herrn Peters. Es kommt jedes Mal \"Export fehlgeschlagen\", sobald die\nAkte etwas größer ist. Wir müssen die Unterlagen für die Betriebsprüfung zusammenstellen und kopieren jetzt jedes\nDokument einzeln heraus. Das ist jetzt die dritte Woche, so langsam fehlt mir dafür das Verständnis.\n\nGruß\nPetra Hoffmann\n\n> Sehr geehrte Frau Hoffmann,\n>\n> vielen Dank für Ihre Meldung. Wir haben das Problem unter der Nummer T-4652 aufgenommen und melden uns, sobald\n> wir mehr wissen.\n>\n> Ihr Aktenwerk-Support\n\n\nProblem in Kurzform: Der ZIP-Export größerer Akten bricht bei Frau Hoffmann und Herrn Peters jedes Mal mit der Meldung \"Export fehlgeschlagen\" ab.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4652: ZIP-Export großer Akten bricht ab – Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\n\nKB-Artikel:\n- KB-102: KB-102 Akte als PDF oder ZIP exportieren – Nutzer möchte eine Akte als PDF oder ZIP exportieren.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4652",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2360,
+    "output_tokens": 187
+   },
+   "duration_s": 5.25
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "ticket:T-4652",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: AW: [T-4652] ZIP-Export großer Akten bricht ab\nHallo,\n\nder Export bricht weiterhin ab, bei mir und bei Herrn Peters. Es kommt jedes Mal \"Export fehlgeschlagen\", sobald die\nAkte etwas größer ist. Wir müssen die Unterlagen für die Betriebsprüfung zusammenstellen und kopieren jetzt jedes\nDokument einzeln heraus. Das ist jetzt die dritte Woche, so langsam fehlt mir dafür das Verständnis.\n\nGruß\nPetra Hoffmann\n\n> Sehr geehrte Frau Hoffmann,\n>\n> vielen Dank für Ihre Meldung. Wir haben das Problem unter der Nummer T-4652 aufgenommen und melden uns, sobald\n> wir mehr wissen.\n>\n> Ihr Aktenwerk-Support\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"\n]",
+   "output": {
+    "satz": "Es tut uns leid, dass der ZIP-Export größerer Akten bei Ihnen und Herrn Peters nun schon seit drei Wochen mit „Export fehlgeschlagen“ abbricht. Dass Sie die Unterlagen für die Betriebsprüfung deshalb Dokument für Dokument einzeln herauskopieren müssen, ist sehr ärgerlich, und Ihren Unmut verstehen wir gut."
+   },
+   "usage": {
+    "input_tokens": 1697,
+    "output_tokens": 205
+   },
+   "duration_s": 3.92
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass der ZIP-Export größerer Akten bei Ihnen und Herrn Peters nun schon seit drei Wochen mit „Export fehlgeschlagen“ abbricht. Dass Sie die Unterlagen für die Betriebsprüfung deshalb Dokument für Dokument einzeln herauskopieren müssen, ist sehr ärgerlich, und Ihren Unmut verstehen wir gut.\n\nDas Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6918,
+  "output_tokens": 986,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h09",
+ "repeat": 3,
+ "duration_s": 14.78,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "fehlt",
+    "ok": false
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4652",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": []
+ }
+}

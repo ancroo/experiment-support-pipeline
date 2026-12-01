@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort sagt \"We are aware of the problem\", beschreibt den Login-Fehler bei Aktenwerk Praxis Cloud seit 07:55 und schreibt, dass das Technik-Team mit höchster Priorität an einer Lösung arbeitet. Damit sind bekannte Störung und laufende Arbeit der Technik beide genannt."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Der Workaround steht sinngemäß korrekt auf Englisch in der Antwort: \"sessions that are already logged in keep working. Please do not log out.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die ganze Antwort ist auf Englisch geschrieben, passend zur englischen Kundenmail, und mit \"Your Aktenwerk Support\" unterschrieben."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus dem Systemstatus INC-78 oder der Kundenmail: Beginn 07:55, Fehlermeldung, Workaround, nächstes Update um 10:30 und die Videosprechstunden. Es gibt keine erfundenen Menüpfade, Ticketnummern, Beträge oder Termine für die Behebung, und die Formulierung \"has been reported to our technical team\" ist nur eine harmlose Umschreibung."
+  }
+ ],
+ "cost_usd": 0.07877799999999999
+}

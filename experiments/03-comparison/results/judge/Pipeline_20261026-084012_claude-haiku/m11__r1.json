@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4675 und gibt dessen Stand wieder: \"Unsere Technik untersucht die Startprotokolle.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Vorgang T-4675 und gibt dessen Stand wörtlich wieder: \"Unsere Technik untersucht die Startprotokolle.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort ist auf Deutsch geschrieben, und der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Angaben stammen aus der Kundenmail (alle Arbeitsplätze, frühere Meldung, betroffene Funktionen) oder aus den Tool-Ergebnissen (T-4675, Stand des Tickets); Termine, Beträge, Menüpfade oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.074886
+}

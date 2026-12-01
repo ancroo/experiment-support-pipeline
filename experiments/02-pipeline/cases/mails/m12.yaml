@@ -1,0 +1,61 @@
+id: m12
+tupel:
+  absender: Admin
+  tarif: Premium
+  bekanntheit: aktive_stoerung
+  umfang_schwere: mehrere/eingeschraenkt
+  angaben: vollstaendig
+  ton: sachlich
+  sprache: en
+kunde: C-1001
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Dr. Anna Berger
+  email: a.berger@berger-partner.example
+  rolle: Admin
+problem:
+  quelle: stoerung
+  id: INC-77
+  beschreibung: Volltextsuche stark verlangsamt
+  fehlermeldung: Suchanfrage wird verarbeitet …
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: eingeschraenkt
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: en
+  abgleich: stoerung:INC-77
+mail:
+  from: Dr. Anna Berger <a.berger@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)
+  body: 'Hello Aktenwerk Support team,
+
+
+    Since this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects
+    every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start
+    a search, the message "Suchanfrage wird verarbeitet …" stays on screen for a very long time before any results appear,
+    if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record
+    entries as usual. Only the search is affected. We are using version 8.2.1.
+
+
+    Could you please take a look and tell us how to fix this? Thank you very much in advance for your help.
+
+
+    Kind regards,
+
+    Dr. Anna Berger
+
+    Berger & Partner'
+generiert_mit: claude-opus

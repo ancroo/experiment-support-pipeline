@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort verweist auf den Vorgang T-4655 und gibt mit \"Our technical team is currently reviewing the logs from your system.\" genau die englische Fassung des hinterlegten Stands wieder, was zur englischen Kundenmail passt."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Englisch verfasst, einschließlich der Grußformel \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail (Version 8.2.1, Fehler 0x7B, seit heute Morgen) oder aus den Tool-Ergebnissen (T-4655 und dessen Stand), erfundene Termine, Beträge, Menüpfade oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.07491
+}

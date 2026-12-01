@@ -1,0 +1,18 @@
+name: v2
+title: Geführter Prompt (für Haiku)
+harness: agent        # unverändert: freie Tool-Schleife, nur der Prompt ist neu
+based_on: v1
+description: |
+  Gleiches Handbuch, gleicher Harness. Der Prompt macht das implizite Vorgehen von Opus explizit:
+  drei Arbeitsphasen (aus den Opus-Traces abgeleitet) und feste Formulierungen für nächste Schritte.
+changes:
+  - problem: "Erfundene Zusagen und Details (Haiku v1: c02, c06, c07 – Faktentreue 82 %)"
+    change: "Tabelle erlaubter Formulierungen pro Aktion + Liste verbotener Zusagen"
+  - problem: "Eskalation 'zur Info' bzw. bei Self-Service-Anliegen (c03, c09 – Precision 0,88)"
+    change: "Phase 2, Schritt 5: nur bei zutreffender R6-Zeile eskalieren"
+  - problem: "Anliegen ohne KB-Suche entschieden (c09: Adressänderung)"
+    change: "Phase 1, Schritt 2: Mail in Anliegen zerlegen, je Anliegen search_kb"
+  - problem: "R8-Rückfragen bei bekanntem Problem, Account-Manager nicht angekündigt (c08: 0/3)"
+    change: "Phase 2, Schritt 7 + Formulierung für escalate an vertrieb"
+  - problem: "Interne Begriffe in der Kundenantwort ('Kündigungsandrohung', c08)"
+    change: "Verbotsliste: keine internen Begriffe des Handbuchs"

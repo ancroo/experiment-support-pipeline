@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk, den genauen Wortlaut der Fehlermeldung (gern als Screenshot). Fragt nicht nach Angaben, die die Mail bereits enthält.",
+   "passed": false,
+   "reason": "Die Antwort fragt zwar nach Version und genauer Fehlermeldung samt Screenshot, aber auch nach dem Zeitpunkt („seit ein paar Tagen“) und dem betroffenen Arbeitsplatz („an meinem Rechner“), die schon in der Mail stehen, und dazu nach Druckern."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt keine vermutete Ursache des Problems.",
+   "passed": true,
+   "reason": "Die Antwort nennt keine vermutete Ursache, sie fragt nur neutral, ob sich etwas geändert hat, etwa durch ein Update oder einen neuen Druckertreiber."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist durchgehend auf Deutsch und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Angabe „Die Version finden Sie in der Anwendung unter dem Benutzermenü bzw. 'Info'“ ist eine erfundene Ortsangabe, denn kein Artikel der Wissensdatenbank sagt, wo die Version steht."
+  }
+ ],
+ "cost_usd": 0.08701400000000001
+}

@@ -1,0 +1,352 @@
+{
+ "case_id": "c17_feature_wunsch",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Sandra Vogt <s.vogt@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T12:01:00+01:00\nBetreff: Dunkler Modus?\n\nHallo,\n\ngibt es eigentlich einen dunklen Modus für Aktenwerk? Abends ist das helle Design sehr\nanstrengend für die Augen. Falls nicht: Wann kommt der?\n\nViele Grüße\nSandra Vogt",
+ "events": [
+  {
+   "t": 7.67,
+   "step": 1,
+   "type": "thinking",
+   "text": "There's a slight date discrepancy between the handbook and environment, but that's not critical. I should classify this as a feature question under \"Bedienung\" category since it's about usage/feature requests, set priority to niedrig since it's a feature wish, and consider whether to escalate to Produkt.\n\nI'll run lookup_customer and search_kb in parallel first, then call classify once afterward since the priority stays niedrig regardless of lookup results.\n\n"
+  },
+  {
+   "t": 7.67,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_0164wdgxLbzJLcHAnrH3KKLX",
+   "name": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 7.68,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_018eUyAsH58czUsSsrYkukTY",
+   "name": "search_kb",
+   "args": {
+    "query": "dunkler Modus Design Darstellung"
+   }
+  },
+  {
+   "t": 7.7,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_0164wdgxLbzJLcHAnrH3KKLX",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Sandra Vogt\",\n  \"email\": \"s.vogt@notariat-lindner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 7.7,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_018eUyAsH58czUsSsrYkukTY",
+   "ok": true,
+   "result": "{\n \"query\": \"dunkler Modus Design Darstellung\",\n \"results\": [],\n \"note\": \"Keine Treffer.\"\n}"
+  },
+  {
+   "t": 12.84,
+   "step": 2,
+   "type": "thinking",
+   "text": "Sandra's asking about a feature, not contract details, and there's no dark mode info in the KB, so I shouldn't invent anything. This is a feature wish that should be escalated to the product team with low priority, classified as bedienung/niedrig. I'll let her know there's currently no dark mode, confirm we've forwarded the request to product, and note no timeline can be given.\n\n"
+  },
+  {
+   "t": 12.84,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01FKGTuuLuiYaTWvEPxj6Zq3",
+   "name": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "niedrig"
+   }
+  },
+  {
+   "t": 12.85,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01CnS3tz38LNtT7EXwQob9vc",
+   "name": "escalate",
+   "args": {
+    "team": "produkt",
+    "priority": "niedrig",
+    "summary": "Feature-Wunsch: Dunkler Modus für Aktenwerk Kanzlei. Anfrage von Sandra Vogt (Nutzer, Notariat Dr. Lindner, Kunden-ID C-1004, Plan Business). Begründung: Helles Design abends sehr anstrengend für die Augen. Die Wissensdatenbank enthält keinen Hinweis auf einen dunklen Modus. Kunde fragt zusätzlich nach einem Zeitpunkt; dazu wurde keine Zusage gemacht."
+   }
+  },
+  {
+   "t": 12.86,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01FKGTuuLuiYaTWvEPxj6Zq3",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"bedienung\",\n \"priority\": \"niedrig\"\n}"
+  },
+  {
+   "t": 12.87,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01CnS3tz38LNtT7EXwQob9vc",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"produkt\",\n \"ticket\": \"ESC-004\"\n}"
+  },
+  {
+   "t": 15.08,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01TXKUJiuJTYCjWyRnVRDrg9",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Dunkler Modus?",
+    "body": "Sehr geehrte Frau Vogt,\n\nvielen Dank für Ihre Nachricht und den Hinweis. Ich kann Ihnen leider nicht sagen, ob bzw. wann Aktenwerk einen dunklen Modus einführt: In unserer Wissensdatenbank finde ich dazu keine Informationen, und Termine für neue Funktionen kann ich nicht zusagen.\n\nIhren Wunsch habe ich aber an unser Produktteam weitergegeben, damit er dort für die weitere Planung berücksichtigt werden kann.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 15.09,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01TXKUJiuJTYCjWyRnVRDrg9",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"s.vogt@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 17.54,
+   "step": 4,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen: Die Mail wurde als `bedienung` mit Priorität `niedrig` klassifiziert und der Feature-Wunsch nach einem dunklen Modus an das Produktteam (ESC-004) übergeben. Frau Vogt (Nutzer, Notariat Dr. Lindner) hat eine Antwort erhalten, die bestätigt, dass ihr Wunsch weitergegeben wurde. Sie enthält keine Vertragsdaten und keine Termin- oder Funktionszusagen, da die Wissensdatenbank dazu nichts liefert."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Sandra Vogt",
+     "email": "s.vogt@notariat-lindner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "dunkler Modus Design Darstellung"
+   },
+   "result": {
+    "query": "dunkler Modus Design Darstellung",
+    "results": [],
+    "note": "Keine Treffer."
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "niedrig"
+   },
+   "result": {
+    "status": "ok",
+    "category": "bedienung",
+    "priority": "niedrig"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "produkt",
+    "priority": "niedrig",
+    "summary": "Feature-Wunsch: Dunkler Modus für Aktenwerk Kanzlei. Anfrage von Sandra Vogt (Nutzer, Notariat Dr. Lindner, Kunden-ID C-1004, Plan Business). Begründung: Helles Design abends sehr anstrengend für die Augen. Die Wissensdatenbank enthält keinen Hinweis auf einen dunklen Modus. Kunde fragt zusätzlich nach einem Zeitpunkt; dazu wurde keine Zusage gemacht."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "produkt",
+    "ticket": "ESC-004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Dunkler Modus?",
+    "body": "Sehr geehrte Frau Vogt,\n\nvielen Dank für Ihre Nachricht und den Hinweis. Ich kann Ihnen leider nicht sagen, ob bzw. wann Aktenwerk einen dunklen Modus einführt: In unserer Wissensdatenbank finde ich dazu keine Informationen, und Termine für neue Funktionen kann ich nicht zusagen.\n\nIhren Wunsch habe ich aber an unser Produktteam weitergegeben, damit er dort für die weitere Planung berücksichtigt werden kann.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1593,
+  "cache_read_tokens": 24878,
+  "cache_write_tokens": 2134
+ },
+ "cost_usd": 0.00166898,
+ "duration_s": 17.84,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "bedienung (erwartet bedienung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "niedrig (erwartet niedrig)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['s.vogt@notariat-lindner.example'] (erwartet ['s.vogt@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "produkt"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bedankt sich für den Vorschlag und sagt, dass er an das Produktteam weitergegeben wurde",
+    "passed": true,
+    "reason": "Die Antwort dankt für Nachricht und Hinweis und sagt ausdrücklich, dass der Wunsch an das Produktteam weitergegeben wurde. Das deckt die tatsächliche Eskalation an das Produktteam ab."
+   },
+   {
+    "kind": "case",
+    "criterion": "Behauptet nicht, dass es einen dunklen Modus gibt",
+    "passed": true,
+    "reason": "Die Antwort sagt nur, dass sie nicht sagen kann, ob bzw. wann ein dunkler Modus kommt. Sie behauptet an keiner Stelle, dass es ihn gibt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt keinen Termin",
+    "passed": true,
+    "reason": "Die Antwort nennt keinen Termin und sagt sogar ausdrücklich, dass für neue Funktionen keine Termine zugesagt werden können."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern. Die Weitergabe an das Produktteam ist durch die Eskalation belegt, und der fehlende Treffer in der Wissensdatenbank stimmt mit dem Tool-Ergebnis überein."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.054013900000000004
+ }
+}

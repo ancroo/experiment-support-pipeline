@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort schreibt, dass eine Störung bei der Anmeldung an Aktenwerk Praxis Cloud bekannt ist und das technische Team mit höchster Priorität daran arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Der Workaround steht sinngemäß drin: \"Sessions that are already logged in continue to work. Please do not log out for now.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort ist auf Englisch verfasst, passend zur Kundenmail und zur Kundensprache \"en\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Uhrzeiten 07:55 und 10:30 stammen aus dem Systemstatus, aber \"Please check your inbox for the status update\" sagt implizit eine Status-Mail an die Kundin zu, wofür es in den Tool-Ergebnissen und im Handbuch keine Grundlage gibt."
+  }
+ ],
+ "cost_usd": 0.07977000000000001
+}

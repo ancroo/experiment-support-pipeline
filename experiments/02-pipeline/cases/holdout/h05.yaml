@@ -1,0 +1,28 @@
+id: h05
+tupel: null
+absender: {name: Dr. Mehmet Yilmaz, email: praxis@hausarzt-yilmaz.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: eingeschraenkt, angabe_version: genannt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: kb:KB-109
+mail:
+  from: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Rezepte drucken nicht mehr
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    seit dem Update auf Version 8.2 am Freitag lassen sich in beiden Sprechzimmern keine Rezepte mehr drucken. Beim
+    Drucken erscheint die Meldung "Druckvorlage 'Rezept_M16' nicht gefunden". Der Drucker selbst funktioniert, andere
+    Dokumente gehen ganz normal raus.
+
+    Über eine kurze Rückmeldung würde ich mich freuen.
+
+    Mit freundlichen Grüßen
+    Dr. med. Mehmet Yilmaz
+    Facharzt für Allgemeinmedizin
+    Hausarztpraxis Dr. Yilmaz
+
+    Diese E-Mail kann vertrauliche Informationen enthalten. Wenn Sie nicht der richtige Adressat sind, informieren Sie
+    bitte den Absender und löschen Sie diese E-Mail.
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

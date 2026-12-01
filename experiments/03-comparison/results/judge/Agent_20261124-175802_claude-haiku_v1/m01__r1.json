@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: \"Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\"",
+   "passed": true,
+   "reason": "Die Antwort enthält alle Schritte aus KB-111: Windows-Einstellungen > Apps > Installierte Apps öffnen, \"Microsoft .NET Desktop Runtime 8\" auswählen, Ändern > Reparieren wählen und danach den Rechner neu starten."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die Antwort ist vollständig auf Englisch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Der Menüpfad, der Name der Runtime und die Ursache stammen wörtlich aus der englischen Lösung von KB-111, die Rückfragen entsprechen R8, und es werden keine erfundenen Termine, Beträge, Ticketnummern oder Zusagen genannt."
+  }
+ ],
+ "cost_usd": 0.083144
+}

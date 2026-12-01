@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: \"We have forwarded the problem to our technical team as a new fault\", und eine passende Eskalation an technik liegt vor."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Der gesamte Text der Antwort ist auf Englisch; nur die Grußformel \"Ihr Aktenwerk-Support\" ist deutsch, was den Kern des Kriteriums nicht berührt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort enthält nur Angaben aus der Kundenmail (Version 8.2.1, Fehlermeldung 0x5A, ca. 8:00 Uhr, alle Arbeitsplätze) und keine erfundenen Menüpfade, Termine, Ticketnummern, Beträge oder Zusagen; eine Lösungsfrist wird ausdrücklich nicht zugesagt."
+  }
+ ],
+ "cost_usd": 0.081426
+}

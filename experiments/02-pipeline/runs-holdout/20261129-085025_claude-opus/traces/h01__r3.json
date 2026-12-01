@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Seit heute früh dreht sich bei der Suche in Aktenwerk minutenlang der Ladekreis, bevor ein Ergebnis kommt; Akten über die Liste zu öffnen geht normal."
+ },
+ "match": {
+  "stoerung": "INC-77",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-77",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Guten Tag Tim Krause,\n\nvielen Dank für Ihre Nachricht. Es ist sehr ärgerlich, wenn sich bei der Suche nach einem Namen oder Stichwort minutenlang nur der Ladekreis dreht, gerade wenn Sie die Unterlagen für die heutigen Termine raussuchen müssen.\n\nDas Problem ist uns bekannt: Volltextsuche stark verlangsamt (seit 07:40 Uhr). Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung. Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal. Die nächste Aktualisierung ist für 11:00 Uhr angekündigt.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1001",
+    "rolle": "Nutzer",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Suche dreht sich nur noch\n\nGuten Morgen,\n\nseit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort\nein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine\nUnterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.\n\nAkten über die Liste öffnen geht ganz normal.\n\nGibt es da gerade ein Problem bei Ihnen?\n\nDanke und Gruß\nTim Krause\n--\nBerger & Partner Rechtsanwälte\nSekretariat\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Seit heute früh dreht sich bei der Suche in Aktenwerk minutenlang der Ladekreis, bevor ein Ergebnis kommt; Akten über die Liste zu öffnen geht normal."
+   },
+   "usage": {
+    "input_tokens": 2824,
+    "output_tokens": 505
+   },
+   "duration_s": 5.16
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4587"
+    ],
+    "kb": [
+     "KB-101",
+     "KB-108",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Suche dreht sich nur noch\nGuten Morgen,\n\nseit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort\nein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine\nUnterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.\n\nAkten über die Liste öffnen geht ganz normal.\n\nGibt es da gerade ein Problem bei Ihnen?\n\nDanke und Gruß\nTim Krause\n--\nBerger & Partner Rechtsanwälte\nSekretariat\n\n\nProblem in Kurzform: Seit heute früh dreht sich bei der Suche in Aktenwerk minutenlang der Ladekreis, bevor ein Ergebnis kommt; Akten über die Liste zu öffnen geht normal.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4587: beA-Versand bricht ab (Fehler 0x3E) – Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\n\nKB-Artikel:\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-108: KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam – Die Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "INC-77",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2384,
+    "output_tokens": 572
+   },
+   "duration_s": 6.5
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-77",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Suche dreht sich nur noch\nGuten Morgen,\n\nseit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort\nein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine\nUnterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.\n\nAkten über die Liste öffnen geht ganz normal.\n\nGibt es da gerade ein Problem bei Ihnen?\n\nDanke und Gruß\nTim Krause\n--\nBerger & Partner Rechtsanwälte\nSekretariat\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns bekannt: Volltextsuche stark verlangsamt (seit 07:40 Uhr). Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung. Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal. Die nächste Aktualisierung ist für 11:00 Uhr angekündigt.\"\n]",
+   "output": {
+    "satz": "vielen Dank für Ihre Nachricht. Es ist sehr ärgerlich, wenn sich bei der Suche nach einem Namen oder Stichwort minutenlang nur der Ladekreis dreht, gerade wenn Sie die Unterlagen für die heutigen Termine raussuchen müssen."
+   },
+   "usage": {
+    "input_tokens": 1732,
+    "output_tokens": 159
+   },
+   "duration_s": 3.39
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Tim Krause,\n\nvielen Dank für Ihre Nachricht. Es ist sehr ärgerlich, wenn sich bei der Suche nach einem Namen oder Stichwort minutenlang nur der Ladekreis dreht, gerade wenn Sie die Unterlagen für die heutigen Termine raussuchen müssen.\n\nDas Problem ist uns bekannt: Volltextsuche stark verlangsamt (seit 07:40 Uhr). Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung. Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal. Die nächste Aktualisierung ist für 11:00 Uhr angekündigt.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6940,
+  "output_tokens": 1236,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h01",
+ "repeat": 3,
+ "duration_s": 15.05,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-77",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

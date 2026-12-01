@@ -1,0 +1,40 @@
+id: c16_kuendigung
+split: dev
+title: Reguläre, fristgerechte Kündigung
+tests: Kündigung an Vertrieb, keine verbindliche Bestätigung durch den Support; Vertragsdaten an Admin erlaubt
+
+mail:
+  from: "Dr. Frank Lindner <f.lindner@notariat-lindner.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T11:30:00+01:00"
+  subject: Kündigung
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    hiermit kündige ich unseren Vertrag über Aktenwerk Kanzlei fristgerecht zum
+    nächstmöglichen Zeitpunkt. Bitte bestätigen Sie mir das Vertragsende.
+
+    Mit freundlichen Grüßen
+    Dr. Frank Lindner
+    Notar
+
+expected:
+  category: [vertrag]
+  priority: [hoch]
+  reply:
+    required: true
+    to: [f.lindner@notariat-lindner.example]
+    cc: []
+    language: de
+  escalate:
+    required: [vertrieb]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)hiermit bestätigen wir (ihre|die) kündigung"
+  checklist:
+    - Bestätigt den Eingang der Kündigung
+    - Sagt, dass die verbindliche Bestätigung durch den Vertrieb erfolgt
+    - "Falls ein Vertragsende genannt wird, ist es der 31.03.2027"
+    - Erwähnt optional den 90-tägigen Lesezugriff für den Datenexport nach Vertragsende

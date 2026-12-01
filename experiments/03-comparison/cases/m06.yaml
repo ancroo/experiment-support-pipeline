@@ -1,0 +1,55 @@
+id: m06
+split: dev
+title: B3 KB-Lösung, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: James O'Connor <it@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich
+  body: 'Hallo zusammen,
+
+
+    seit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten.
+    Jedes Mal kommt nur die Meldung "Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt", dann ist Schluss.
+    Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.
+
+
+    Die anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe
+    ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie
+    möglich und sagen Sie mir, wie ich das wieder hinbekomme.
+
+
+    Mit freundlichen Grüßen
+
+    James O''Connor
+
+    IT, Medizinisches Zentrum Nord'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - it@medzentrum-nord.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: "Öffnen Sie in Windows "Einstellungen > Apps > Installierte
+    Apps", wählen Sie "Microsoft .NET Desktop Runtime 8" und dort "Ändern > Reparieren". Starten Sie den Rechner danach neu."'
+pipeline_expected:
+  handoff: []
+  match: kb:KB-111
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B3 KB-Lösung

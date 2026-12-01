@@ -1,0 +1,28 @@
+id: h01
+tupel: null
+absender: {name: Tim Krause, email: t.krause@berger-partner.example, rolle: Nutzer}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: eingeschraenkt, angabe_version: fehlt,
+    angabe_fehlermeldung: fehlt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: stoerung:INC-77
+mail:
+  from: Tim Krause <t.krause@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Suche dreht sich nur noch
+  body: |
+    Guten Morgen,
+
+    seit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort
+    ein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine
+    Unterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.
+
+    Akten über die Liste öffnen geht ganz normal.
+
+    Gibt es da gerade ein Problem bei Ihnen?
+
+    Danke und Gruß
+    Tim Krause
+    --
+    Berger & Partner Rechtsanwälte
+    Sekretariat
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

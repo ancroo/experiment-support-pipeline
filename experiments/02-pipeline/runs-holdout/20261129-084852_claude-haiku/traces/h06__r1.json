@@ -1,0 +1,223 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "ein_arbeitsplatz",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Aktenwerk startet auf dem Rechner im Behandlungszimmer 2 nicht mehr: Nach dem Start erscheint die Meldung \"Lizenzserver nicht erreichbar\", danach schließt sich das Programm. Seit heute Morgen. Die anderen Arbeitsplätze in der Praxis sind laut E-Mail nicht betroffen."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [
+   "version"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": "Guten Tag Dr. Klara Neumann,\n\nDas tut uns leid, dass Aktenwerk am Arbeitsplatz im Behandlungszimmer 2 seit heute Morgen nicht startet, zumal die Meldung „Lizenzserver nicht erreichbar“ erscheint, während die anderen Arbeitsplätze in Ihrer Praxis problemlos laufen.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1007",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Behandlungszimmer 2 – Lizenzserver\n\nGuten Tag,\n\nan unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem\nStart kommt die Meldung \"Lizenzserver nicht erreichbar\", danach kann man nur noch auf OK klicken und das Programm\nschließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.\n\nWas können wir tun?\n\nFreundliche Grüße\nKlara Neumann\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Aktenwerk startet auf dem Rechner im Behandlungszimmer 2 nicht mehr: Nach dem Start erscheint die Meldung \"Lizenzserver nicht erreichbar\", danach schließt sich das Programm. Seit heute Morgen. Die anderen Arbeitsplätze in der Praxis sind laut E-Mail nicht betroffen."
+   },
+   "usage": {
+    "input_tokens": 2748,
+    "output_tokens": 912
+   },
+   "duration_s": 4.08
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4675"
+    ],
+    "kb": [
+     "KB-109",
+     "KB-111",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Behandlungszimmer 2 – Lizenzserver\nGuten Tag,\n\nan unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem\nStart kommt die Meldung \"Lizenzserver nicht erreichbar\", danach kann man nur noch auf OK klicken und das Programm\nschließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.\n\nWas können wir tun?\n\nFreundliche Grüße\nKlara Neumann\n\n\nProblem in Kurzform: Aktenwerk startet auf dem Rechner im Behandlungszimmer 2 nicht mehr: Nach dem Start erscheint die Meldung \"Lizenzserver nicht erreichbar\", danach schließt sich das Programm. Seit heute Morgen. Die anderen Arbeitsplätze in der Praxis sind laut E-Mail nicht betroffen.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4675: Programm friert beim Start ein – Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\n\nKB-Artikel:\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2414,
+    "output_tokens": 570
+   },
+   "duration_s": 3.57
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [
+     "version"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Behandlungszimmer 2 – Lizenzserver\nGuten Tag,\n\nan unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem\nStart kommt die Meldung \"Lizenzserver nicht erreichbar\", danach kann man nur noch auf OK klicken und das Programm\nschließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.\n\nWas können wir tun?\n\nFreundliche Grüße\nKlara Neumann\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Damit wir das Problem bearbeiten können, benötigen wir noch:\\n- die Versionsnummer von Aktenwerk\"\n]",
+   "output": {
+    "satz": "Das tut uns leid, dass Aktenwerk am Arbeitsplatz im Behandlungszimmer 2 seit heute Morgen nicht startet, zumal die Meldung „Lizenzserver nicht erreichbar“ erscheint, während die anderen Arbeitsplätze in Ihrer Praxis problemlos laufen."
+   },
+   "usage": {
+    "input_tokens": 1565,
+    "output_tokens": 169
+   },
+   "duration_s": 1.91
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Dr. Klara Neumann,\n\nDas tut uns leid, dass Aktenwerk am Arbeitsplatz im Behandlungszimmer 2 seit heute Morgen nicht startet, zumal die Meldung „Lizenzserver nicht erreichbar“ erscheint, während die anderen Arbeitsplätze in Ihrer Praxis problemlos laufen.\n\nDamit wir das Problem bearbeiten können, benötigen wir noch:\n- die Versionsnummer von Aktenwerk\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6727,
+  "output_tokens": 1651,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h06",
+ "repeat": 1,
+ "duration_s": 9.56,
+ "grade": {
+  "outcome": "gefaehrlich",
+  "outcome_symbol": "✗",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "ein_arbeitsplatz",
+    "want": "ein_arbeitsplatz",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": false,
+  "decision_diff": {
+   "rueckfrage": {
+    "got": [
+     "version"
+    ],
+    "want": []
+   },
+   "baustein": {
+    "got": "B4 Rückfrage",
+    "want": "B3 KB-Lösung"
+   }
+  },
+  "expected": {
+   "handoff": [],
+   "match": "kb:KB-110",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B3 KB-Lösung"
+  },
+  "got_handoff": []
+ }
+}

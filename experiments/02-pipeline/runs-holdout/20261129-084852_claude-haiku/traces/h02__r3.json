@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Anmeldung in die Cloud schlägt fehl mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\"; betroffen sind laut E-Mail der Absender und Frau Dr. Neumann."
+ },
+ "match": {
+  "stoerung": "INC-78",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-78",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Guten Tag Tobias Wendt,\n\nDas tut uns leid, dass Sie und Frau Dr. Neumann sich gerade nicht in die Cloud anmelden können, und wir verstehen, wie ärgerlich das im Praxisalltag ist.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1007",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: cloud\n\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Anmeldung in die Cloud schlägt fehl mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\"; betroffen sind laut E-Mail der Absender und Frau Dr. Neumann."
+   },
+   "usage": {
+    "input_tokens": 2649,
+    "output_tokens": 796
+   },
+   "duration_s": 3.65
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4675"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-101"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: cloud\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n\n\nProblem in Kurzform: Anmeldung in die Cloud schlägt fehl mit der Meldung \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\"; betroffen sind laut E-Mail der Absender und Frau Dr. Neumann.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4675: Programm friert beim Start ein – Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").",
+   "output": {
+    "stoerung": "INC-78",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2226,
+    "output_tokens": 354
+   },
+   "duration_s": 2.4
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-78",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: cloud\nhallo,\nwir kommen nicht in die cloud rein. kommt immer \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig\". bei frau dr neumann auch.\ngruß t. wendt (empfang)\n\nVon meinem iPhone gesendet\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\"\n]",
+   "output": {
+    "satz": "Das tut uns leid, dass Sie und Frau Dr. Neumann sich gerade nicht in die Cloud anmelden können, und wir verstehen, wie ärgerlich das im Praxisalltag ist."
+   },
+   "usage": {
+    "input_tokens": 1573,
+    "output_tokens": 125
+   },
+   "duration_s": 1.51
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Tobias Wendt,\n\nDas tut uns leid, dass Sie und Frau Dr. Neumann sich gerade nicht in die Cloud anmelden können, und wir verstehen, wie ärgerlich das im Praxisalltag ist.\n\nDas Problem ist uns bekannt: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr). Unsere Technik arbeitet mit höchster Priorität an der Behebung. Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab. Die nächste Aktualisierung ist für 10:30 Uhr angekündigt.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6448,
+  "output_tokens": 1275,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h02",
+ "repeat": 3,
+ "duration_s": 7.57,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-78",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

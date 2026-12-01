@@ -1,0 +1,61 @@
+id: m01
+tupel:
+  absender: Nutzer
+  tarif: Business
+  bekanntheit: kb_loesung
+  umfang_schwere: ein/blockiert
+  angaben: keine
+  ton: sachlich
+  sprache: en
+kunde: C-1004
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Sandra Vogt
+  email: s.vogt@notariat-lindner.example
+  rolle: Nutzer
+problem:
+  quelle: kb
+  id: KB-111
+  beschreibung: Seit dem Windows-Update von gestern Abend startet Aktenwerk an diesem Rechner nicht mehr.
+  fehlermeldung: 'Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt'
+  meldung_noetig: false
+  zeitbezug: true
+angaben:
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: blockiert
+    angabe_version: fehlt
+    angabe_fehlermeldung: fehlt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: en
+  abgleich: kb:KB-111
+mail:
+  from: Sandra Vogt <s.vogt@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei won't start on my computer since last night's Windows update
+  body: 'Hello Aktenwerk support team,
+
+
+    A Windows update was installed on my computer yesterday evening, and since then Aktenwerk Kanzlei won''t start on it.
+    When I try to open the program, it just doesn''t come up. That means I can''t do any work in Aktenwerk at the moment.
+    Only my computer has this problem. My colleagues in the office can use Aktenwerk on their computers as usual. I''ve already
+    restarted my computer once, but nothing changed. Could you please tell me how to get Aktenwerk running again on my computer,
+    or could someone connect remotely and take a look?
+
+
+    Thank you very much in advance!
+
+
+    Kind regards,
+
+    Sandra Vogt
+
+    Notariat Lindner'
+generiert_mit: claude-opus

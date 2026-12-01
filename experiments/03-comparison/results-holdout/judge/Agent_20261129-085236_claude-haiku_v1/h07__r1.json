@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Laut Antwort wurde der Vorgang \"unserem technischen Team mit allen Angaben aus Ihrer E-Mail übergeben\". Die Übergabe an die Technik wird also klar mitgeteilt."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort sagt zu: \"Unser Team meldet sich mit einem Zwischenstand, sobald es die Ursache eingegrenzt hat.\" Diese Zusage stammt weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch, und das Handbuch erlaubt eine Rückmeldezusage nur bei Eskalation an den Vertrieb, deshalb gilt das Kriterium im Zweifel als nicht erfüllt."
+  }
+ ],
+ "cost_usd": 0.088602
+}

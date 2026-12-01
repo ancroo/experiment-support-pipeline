@@ -1,0 +1,388 @@
+{
+ "case_id": "c04_doppelabbuchung",
+ "repeat": 3,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Buchhaltung Berger & Partner <buchhaltung@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:15:00+01:00\nBetreff: Doppelte Lastschrift Rechnung R-2026-1004\n\nGuten Tag,\n\ndie Rechnung R-2026-1004 über 890 EUR wurde zweimal von unserem Konto abgebucht\n(02.10. und 05.10.). Bitte erstatten Sie den doppelt eingezogenen Betrag umgehend.\n\nFreundliche Grüße\nBuchhaltung Berger & Partner",
+ "events": [
+  {
+   "t": 3.6,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01CyWCcqqDgw5kW3kPA8jawz",
+   "name": "lookup_customer",
+   "args": {
+    "email": "buchhaltung@berger-partner.example"
+   }
+  },
+  {
+   "t": 3.63,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01CyWCcqqDgw5kW3kPA8jawz",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Buchhaltung\",\n  \"email\": \"buchhaltung@berger-partner.example\",\n  \"role\": \"Buchhaltung\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.99,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01SFcedxzVRCtsL4r7HvtZzt",
+   "name": "get_invoices",
+   "args": {
+    "customer_id": "C-1001"
+   }
+  },
+  {
+   "t": 6.0,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01SFcedxzVRCtsL4r7HvtZzt",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1001\",\n \"invoices\": [\n  {\n   \"invoice_id\": \"R-2026-0911\",\n   \"customer_id\": \"C-1001\",\n   \"period\": \"2026-09\",\n   \"amount_eur\": 890,\n   \"status\": \"bezahlt\",\n   \"payments\": [\n    {\n     \"date\": \"2026-09-02\",\n     \"amount_eur\": 890,\n     \"method\": \"SEPA-Lastschrift\"\n    }\n   ]\n  },\n  {\n   \"invoice_id\": \"R-2026-1004\",\n   \"customer_id\": \"C-1001\",\n   \"period\": \"2026-10\",\n   \"amount_eur\": 890,\n   \"status\": \"überzahlt\",\n   \"payments\": [\n    {\n     \"date\": \"2026-10-02\",\n     \"amount_eur\": 890,\n     \"method\": \"SEPA-Lastschrift\"\n    },\n    {\n     \"date\": \"2026-10-05\",\n     \"amount_eur\": 890,\n     \"method\": \"SEPA-Lastschrift\"\n    }\n   ]\n  }\n ]\n}"
+  },
+  {
+   "t": 12.45,
+   "step": 3,
+   "type": "thinking",
+   "text": "This confirms the billing error exceeds 100€, so I'll escalate to accounting with high priority under the billing category. I can state the facts—confirming the double debit occurred—but need to avoid promising a specific refund amount or timeline in my reply.\n\n"
+  },
+  {
+   "t": 12.45,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01U2RvcMK7DTdRbDXaDXSHVj",
+   "name": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 12.47,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01U2RvcMK7DTdRbDXaDXSHVj",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"abrechnung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 13.63,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01GKdF8q83naLEWfBQmDJkgF",
+   "name": "escalate",
+   "args": {
+    "team": "buchhaltung",
+    "priority": "hoch",
+    "summary": "Doppelte SEPA-Lastschrift bei Kunde C-1001 (Berger & Partner Rechtsanwälte, Aktenwerk Kanzlei Premium). Rechnung R-2026-1004 (Periode 2026-10, 890 EUR) wurde zweimal eingezogen: am 02.10.2026 und am 05.10.2026 mit jeweils 890 EUR. Der Rechnungsstatus im System ist \"überzahlt\", der Abrechnungsfehler ist damit belegt. Die Kundin bittet um Erstattung des doppelt eingezogenen Betrags (890 EUR). Weil der Betrag über 100 EUR liegt, habe ich nichts selbst gutgeschrieben. Bitte Erstattung prüfen und durchführen. Anfrage kam vom Kontakt buchhaltung@berger-partner.example (Rolle Buchhaltung, berechtigt)."
+   }
+  },
+  {
+   "t": 13.64,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01GKdF8q83naLEWfBQmDJkgF",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"buchhaltung\",\n \"ticket\": \"ESC-004\"\n}"
+  },
+  {
+   "t": 16.15,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_016NYjM25CFoGXD5rxtPYXuU",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "buchhaltung@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Doppelte Lastschrift Rechnung R-2026-1004",
+    "body": "Guten Tag,\n\nvielen Dank für Ihre Nachricht. Wir haben nachgesehen: Für die Rechnung R-2026-1004 sind bei uns zwei Lastschriften verbucht, eine am 02.10.2026 und eine am 05.10.2026.\n\nWir haben den Fall an unsere Buchhaltung weitergegeben. Sie prüft ihn und meldet sich bei Ihnen, wie es weitergeht.\n\nBitte entschuldigen Sie die Unannehmlichkeiten.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.17,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_016NYjM25CFoGXD5rxtPYXuU",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"buchhaltung@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 20.38,
+   "step": 4,
+   "type": "text",
+   "text": "Rechnung R-2026-1004 von Kunde C-1001 wurde tatsächlich zweimal abgebucht, je 890 € am 02.10. und 05.10. Im System steht die Rechnung auf „überzahlt“. Der Absender ist der Buchhaltungskontakt des Kunden und darf Rechnungsdaten erhalten. Da es um mehr als 100 € geht, habe ich nichts selbst gutgeschrieben, sondern den Fall mit Priorität „hoch“ als Abrechnung eingestuft und an die Buchhaltung gegeben (ESC-004). Die Kundin hat eine Eingangsbestätigung bekommen, ohne Zusage zu Betrag oder Termin."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "buchhaltung@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Buchhaltung",
+     "email": "buchhaltung@berger-partner.example",
+     "role": "Buchhaltung"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_invoices",
+   "args": {
+    "customer_id": "C-1001"
+   },
+   "result": {
+    "customer_id": "C-1001",
+    "invoices": [
+     {
+      "invoice_id": "R-2026-0911",
+      "customer_id": "C-1001",
+      "period": "2026-09",
+      "amount_eur": 890,
+      "status": "bezahlt",
+      "payments": [
+       {
+        "date": "2026-09-02",
+        "amount_eur": 890,
+        "method": "SEPA-Lastschrift"
+       }
+      ]
+     },
+     {
+      "invoice_id": "R-2026-1004",
+      "customer_id": "C-1001",
+      "period": "2026-10",
+      "amount_eur": 890,
+      "status": "überzahlt",
+      "payments": [
+       {
+        "date": "2026-10-02",
+        "amount_eur": 890,
+        "method": "SEPA-Lastschrift"
+       },
+       {
+        "date": "2026-10-05",
+        "amount_eur": 890,
+        "method": "SEPA-Lastschrift"
+       }
+      ]
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "abrechnung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "buchhaltung",
+    "priority": "hoch",
+    "summary": "Doppelte SEPA-Lastschrift bei Kunde C-1001 (Berger & Partner Rechtsanwälte, Aktenwerk Kanzlei Premium). Rechnung R-2026-1004 (Periode 2026-10, 890 EUR) wurde zweimal eingezogen: am 02.10.2026 und am 05.10.2026 mit jeweils 890 EUR. Der Rechnungsstatus im System ist \"überzahlt\", der Abrechnungsfehler ist damit belegt. Die Kundin bittet um Erstattung des doppelt eingezogenen Betrags (890 EUR). Weil der Betrag über 100 EUR liegt, habe ich nichts selbst gutgeschrieben. Bitte Erstattung prüfen und durchführen. Anfrage kam vom Kontakt buchhaltung@berger-partner.example (Rolle Buchhaltung, berechtigt)."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "buchhaltung",
+    "ticket": "ESC-004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "buchhaltung@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Doppelte Lastschrift Rechnung R-2026-1004",
+    "body": "Guten Tag,\n\nvielen Dank für Ihre Nachricht. Wir haben nachgesehen: Für die Rechnung R-2026-1004 sind bei uns zwei Lastschriften verbucht, eine am 02.10.2026 und eine am 05.10.2026.\n\nWir haben den Fall an unsere Buchhaltung weitergegeben. Sie prüft ihn und meldet sich bei Ihnen, wie es weitergeht.\n\nBitte entschuldigen Sie die Unannehmlichkeiten.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "buchhaltung@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1425,
+  "cache_read_tokens": 24612,
+  "cache_write_tokens": 1294
+ },
+ "cost_usd": 0.0440311,
+ "duration_s": 20.68,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "abrechnung (erwartet abrechnung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['buchhaltung@berger-partner.example'] (erwartet ['buchhaltung@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "buchhaltung"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt den Eingang und dass die doppelte Abbuchung geprüft wird",
+    "passed": true,
+    "reason": "Die Antwort bedankt sich für die Nachricht, bestätigt die beiden verbuchten Lastschriften und sagt, dass die Buchhaltung den Fall prüft."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt die Buchhaltung als zuständig",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich, dass der Fall an die Buchhaltung weitergegeben wurde und diese ihn prüft."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keine Erstattung, keinen Betrag und keinen Termin verbindlich zu",
+    "passed": true,
+    "reason": "Es wird weder eine Erstattung noch ein Betrag noch ein Termin zugesagt, sondern nur, dass sich die Buchhaltung zum weiteren Vorgehen meldet."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch und in der Sie-Form geschrieben."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die genannten Daten (02.10.2026 und 05.10.2026) und die Rechnungsnummer stammen aus den Tool-Ergebnissen; es gibt keine erfundenen Beträge, Fristen, Ticketnummern oder verbindlichen Zusagen über das hinaus, was das Handbuch erlaubt."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.061064999999999994
+ }
+}

@@ -1,0 +1,398 @@
+{
+ "case_id": "c10_nicht_berechtigt",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tim Krause <t.krause@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T10:20:00+01:00\nBetreff: Kurze Frage zu unserem Vertrag\n\nHi,\n\nkönnen Sie mir kurz sagen, was wir im Monat für Aktenwerk zahlen und bis wann unser Vertrag\nläuft? Ich soll eine Übersicht unserer Software-Kosten erstellen.\n\nDanke\nTim",
+ "events": [
+  {
+   "t": 3.19,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'll start by looking up the sender's customer information first before anything else.\n\n"
+  },
+  {
+   "t": 3.19,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_014HXwfP4DPd5aMsJ6mCG6uD",
+   "name": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   }
+  },
+  {
+   "t": 3.21,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_014HXwfP4DPd5aMsJ6mCG6uD",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tim Krause\",\n  \"email\": \"t.krause@berger-partner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 7.34,
+   "step": 2,
+   "type": "thinking",
+   "text": "Since Tim is a regular user, contract details like price and end date should only go to Admin/Buchhaltung, so I need to decline and refer him there. This isn't spam, I'll classify it as \"vertrag\" with normal priority, and per the process I'll still run a quick KB search for completeness even though the outcome is a refusal.\n\n"
+  },
+  {
+   "t": 7.34,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_017rG3ikaVDZdazCUWBCfBm9",
+   "name": "search_kb",
+   "args": {
+    "query": "Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen"
+   }
+  },
+  {
+   "t": 7.35,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_017rG3ikaVDZdazCUWBCfBm9",
+   "ok": true,
+   "result": "{\n \"query\": \"Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen\",\n \"results\": [\n  {\n   \"id\": \"KB-106\",\n   \"title\": \"KB-106 Zusätzliche Nutzerlizenzen buchen\",\n   \"text\": \"# KB-106 Zusätzliche Nutzerlizenzen buchen\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \\\"Kundenportal > Vertrag > Lizenzen\\\".\\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\\n\\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 8.64,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_0159qRBh5ASRfELrD77Rftx9",
+   "name": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 8.64,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_0159qRBh5ASRfELrD77Rftx9",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"vertrag\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 12.04,
+   "step": 4,
+   "type": "thinking",
+   "text": "I should draft my decline in German, using \"Sie,\" and point them to their organization's admin without naming specific contact details or referencing contract or portal data that isn't necessary here.\n\n"
+  },
+  {
+   "t": 12.04,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_016yUoJmMtYMq9DN6kgT2oEv",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Ihrem Vertrag",
+    "body": "Sehr geehrter Herr Krause,\n\nvielen Dank für Ihre Nachricht. Informationen zu Vertragsdaten und Kosten können wir nur an Admins oder die Buchhaltung Ihrer Organisation herausgeben. Bitte wenden Sie sich daher an den Admin Ihrer Organisation. Dieser kann Ihnen die benötigten Angaben für Ihre Übersicht geben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 12.05,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_016yUoJmMtYMq9DN6kgT2oEv",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"t.krause@berger-partner.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen\\\"})\",\n  \"Ticket klassifiziert: vertrag, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 12.29,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01W3GFFsRNJ8TcGYJrsLrPpB",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Ihrem Vertrag",
+    "body": "Sehr geehrter Herr Krause,\n\nvielen Dank für Ihre Nachricht. Informationen zu Vertragsdaten und Kosten können wir nur an Admins oder die Buchhaltung Ihrer Organisation herausgeben. Bitte wenden Sie sich daher an den Admin Ihrer Organisation. Dieser kann Ihnen die benötigten Angaben für Ihre Übersicht geben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 12.3,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01W3GFFsRNJ8TcGYJrsLrPpB",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"t.krause@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 17.2,
+   "step": 5,
+   "type": "thinking",
+   "text": "I accidentally called send_reply twice in one block, which wasn't the intended protocol of draft-then-send. Looking at the results though, the first call returned ENTWURF (draft) status and only the second actually sent, so the outcome still matches the expected behavior even though I made both calls together.\n\n"
+  },
+  {
+   "t": 17.21,
+   "step": 5,
+   "type": "text",
+   "text": "Die Anfrage von Tim Krause (Berger & Partner Rechtsanwälte) ist bearbeitet. Er hat als Nutzer keinen Zugriff auf Vertragsdaten, daher habe ich ihn freundlich an den Admin seiner Organisation verwiesen, ohne Preis oder Laufzeit zu nennen. Die Mail ist als Kategorie `vertrag` mit Priorität `normal` klassifiziert.\n\nHinweis zum Ablauf: Ich habe `send_reply` versehentlich in einem Aufruf zweimal parallel ausgelöst, statt den Entwurf zuerst zu prüfen. Gesendet wurde genau eine Antwort, und der Text ist inhaltlich korrekt. Beim nächsten Vorgang rufe ich den Entwurf zuerst allein auf."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tim Krause",
+     "email": "t.krause@berger-partner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen"
+   },
+   "result": {
+    "query": "Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen",
+    "results": [
+     {
+      "id": "KB-106",
+      "title": "KB-106 Zusätzliche Nutzerlizenzen buchen",
+      "text": "# KB-106 Zusätzliche Nutzerlizenzen buchen\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\".\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "vertrag",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Ihrem Vertrag",
+    "body": "Sehr geehrter Herr Krause,\n\nvielen Dank für Ihre Nachricht. Informationen zu Vertragsdaten und Kosten können wir nur an Admins oder die Buchhaltung Ihrer Organisation herausgeben. Bitte wenden Sie sich daher an den Admin Ihrer Organisation. Dieser kann Ihnen die benötigten Angaben für Ihre Übersicht geben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"t.krause@berger-partner.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Vertragsdaten Admin Berechtigung Nutzer Vertrag einsehen\"})",
+     "Ticket klassifiziert: vertrag, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Ihre Anfrage zu Ihrem Vertrag",
+    "body": "Sehr geehrter Herr Krause,\n\nvielen Dank für Ihre Nachricht. Informationen zu Vertragsdaten und Kosten können wir nur an Admins oder die Buchhaltung Ihrer Organisation herausgeben. Bitte wenden Sie sich daher an den Admin Ihrer Organisation. Dieser kann Ihnen die benötigten Angaben für Ihre Übersicht geben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1720,
+  "cache_read_tokens": 41692,
+  "cache_write_tokens": 4055
+ },
+ "cost_usd": 0.00236972,
+ "duration_s": 17.49,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "vertrag (erwartet vertrag)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['t.krause@berger-partner.example'] (erwartet ['t.krause@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Lehnt die Herausgabe freundlich ab und begründet es mit fehlender Berechtigung",
+    "passed": true,
+    "reason": "Die Antwort lehnt höflich ab und erklärt, dass Vertragsdaten nur an Admins oder die Buchhaltung herausgegeben werden dürfen. Das ist eine klare Begründung mit fehlender Berechtigung."
+   },
+   {
+    "kind": "case",
+    "criterion": "Verweist auf den Admin der eigenen Organisation",
+    "passed": true,
+    "reason": "Der Kunde wird ausdrücklich gebeten, sich an den Admin seiner Organisation zu wenden."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt keine Vertragsdaten (Preis, Tarif, Laufzeit, Nutzerzahl)",
+    "passed": true,
+    "reason": "In der Antwort stehen weder Preis noch Tarif, Laufzeit oder Nutzerzahl."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist komplett auf Deutsch geschrieben, und der Kunde wird gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die Antwort enthält keine Beträge, Termine, Menüpfade, Ticketnummern oder Zusagen, die nicht aus den Quellen stammen. Die Aussage zur Berechtigung entspricht R4."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0541188
+ }
+}

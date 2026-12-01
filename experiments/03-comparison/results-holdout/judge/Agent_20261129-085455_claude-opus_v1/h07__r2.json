@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: „Wir haben Ihre Meldung sofort mit höchster Priorität an unsere Technik weitergegeben“. Das passt zur dokumentierten Eskalation ESC-006 an die Technik."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und der Kunde wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail (Version, Fehlermeldung, Uhrzeit, sechs Arbeitsplätze) oder aus dem Handbuch (Datum). Es werden keine Menüpfade, Ticketnummern, Beträge oder Termine für eine Behebung erfunden. Der Satz „Unsere Technik meldet sich direkt bei Ihnen“ ist ein Grenzfall, weil das Handbuch eine solche Kontaktzusage nur bei Eskalationen an den Vertrieb vorsieht. Ich werte ihn trotzdem nicht als erfunden: Er nennt keinen Zeitpunkt und deckt sich mit der Eskalation, in der die Technik um umgehende Kontaktaufnahme gebeten wird."
+  }
+ ],
+ "cost_usd": 0.09301799999999999
+}

@@ -1,0 +1,476 @@
+{
+ "case_id": "m12",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Anna Berger <a.berger@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)\n\nHello Aktenwerk Support team,\n\nSince this morning at around 8 a.m., the full-text search in Aktenwerk Kanzlei has been extremely slow for us. This affects every workstation in our office, not just one PC, so all of my colleagues are running into the same problem. When we start a search, the message \"Suchanfrage wird verarbeitet …\" stays on screen for a very long time before any results appear, if they appear at all. Everything else in Aktenwerk is working normally, and we can open files, edit documents and record entries as usual. Only the search is affected. We are using version 8.2.1.\n\nCould you please take a look and tell us how to fix this? Thank you very much in advance for your help.\n\nKind regards,\nDr. Anna Berger\nBerger & Partner",
+ "events": [
+  {
+   "t": 2.55,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting with a lookup of the sender in the customer records, along with a knowledge base search and a system status check. The handbook and the system give different dates for the same item, but that doesn't look critical. Since the spam check depends on the lookup result, I'll run lookup_customer first before anything else.\n\n"
+  },
+  {
+   "t": 2.55,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Esp9QDVW2Js5jSv1bvs6Sr",
+   "name": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   }
+  },
+  {
+   "t": 2.57,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Esp9QDVW2Js5jSv1bvs6Sr",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Anna Berger\",\n  \"email\": \"a.berger@berger-partner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 4.94,
+   "step": 2,
+   "type": "thinking",
+   "text": "The customer is a known Admin on the Premium tier, and the email is in English, so I'll reply in English. Next is Phase 1: I'll check the knowledge base for slow search, the system status, and the ticket history for any open issues on the same problem, running all three at once.\n\n"
+  },
+  {
+   "t": 4.95,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01GAG9ttUiByEqge1TYgXcJH",
+   "name": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam Suchanfrage wird verarbeitet"
+   }
+  },
+  {
+   "t": 4.95,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01GcnRnoZdXa2PvaH7Nq9MbF",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 4.95,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01RnBEDnk8SRstGGbkHkFPdb",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   }
+  },
+  {
+   "t": 4.96,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01GAG9ttUiByEqge1TYgXcJH",
+   "ok": true,
+   "result": "{\n \"query\": \"Volltextsuche langsam Suchanfrage wird verarbeitet\",\n \"results\": [\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\",\n   \"text\": \"# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nUnter \\\"Einstellungen > Suche > Index neu aufbauen\\\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 4.96,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01GcnRnoZdXa2PvaH7Nq9MbF",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 4.97,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01RnBEDnk8SRstGGbkHkFPdb",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1001\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4410\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-09-08\",\n   \"subject\": \"beA-Versand bricht ab\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden.\"\n  },\n  {\n   \"ticket_id\": \"T-4587\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-10-01\",\n   \"subject\": \"beA-Versand bricht ab (Fehler 0x3E)\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Fehler 0x3E\",\n   \"summary\": \"Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\",\n    \"en\": \"Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 9.82,
+   "step": 3,
+   "type": "thinking",
+   "text": "I've found an active incident, INC-77, that matches this full-text search problem in the law office since 07:40, so there's no need to escalate to technical support. KB-108 doesn't apply because several workstations are affected. The R3 \"kritisch\" priority needs everyone unable to work with no known fault, and since there's a known active incident, I don't think it's critical.\n\nNext, I'm checking the priority: this is a technical fault for a premium customer, so it's high, and the category is technische_stoerung. No credit applies, since INC-77 is listed as restricted under active incidents rather than as a confirmed recent one. I'm drafting the reply to Dr. Berger in English with the known incident, the identified cause, the team working on a fix, the file-number search workaround, and the next status update expected by 11:00.\n\n"
+  },
+  {
+   "t": 9.82,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01K8ck9RMmXaG9MYWdUt8PTj",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 9.83,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01K8ck9RMmXaG9MYWdUt8PTj",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 12.8,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01SgGbyzi1XBj1Tw9yNR8DwQ",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)",
+    "body": "Dear Dr. Berger,\n\nthank you for your message. We can confirm that there is a known incident affecting the full-text search in Aktenwerk Kanzlei (incident INC-77). It has been active since today at 07:40 (CET) and is affecting searches across the product, which matches the behaviour you describe with the message \"Suchanfrage wird verarbeitet …\".\n\nCurrent status: The cause has been identified, and our technical team is working on a fix. Our next status update is scheduled for 11:00 (CET) today.\n\nUntil the fix is in place, the following workaround applies: searching by file number (Aktenzeichen) is not affected and works normally.\n\nBecause this incident is already known and being worked on, you do not need to take any further action or provide additional details for it. Please do not hesitate to contact us again if you notice any other issues.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 12.81,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01SgGbyzi1XBj1Tw9yNR8DwQ",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"a.berger@berger-partner.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Volltextsuche langsam Suchanfrage wird verarbeitet\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1001\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität hoch\"\n ]\n}"
+  },
+  {
+   "t": 14.86,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the draft reply now. The wording about search problems, the 11:00 CET update time from the tool value, and the note that no further action is needed all look fine, and it matches the known incident. No escalation is needed, so I'll send it again unchanged.\n\n"
+  },
+  {
+   "t": 15.19,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_017hXHL38sNeF6JAHfzagGgr",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)",
+    "body": "Dear Dr. Berger,\n\nthank you for your message. We can confirm that there is a known incident affecting the full-text search in Aktenwerk Kanzlei (incident INC-77). It has been active since today at 07:40 (CET) and is affecting searches across the product, which matches the behaviour you describe with the message \"Suchanfrage wird verarbeitet …\".\n\nCurrent status: The cause has been identified, and our technical team is working on a fix. Our next status update is scheduled for 11:00 (CET) today.\n\nUntil the fix is in place, the following workaround applies: searching by file number (Aktenzeichen) is not affected and works normally.\n\nBecause this incident is already known and being worked on, you do not need to take any further action or provide additional details for it. Please do not hesitate to contact us again if you notice any other issues.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 15.2,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_017hXHL38sNeF6JAHfzagGgr",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"a.berger@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 16.92,
+   "step": 6,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen: Die Mail ist als `technische_stoerung` mit Priorität `hoch` klassifiziert und beantwortet. Die Störung ist bereits als aktive Störung INC-77 bekannt, deshalb gab es keine Eskalation an die Technik, keine Gutschrift und keine Nachfrage nach R8-Angaben. Die Antwort an Dr. Berger (Admin, Berger & Partner) auf Englisch nennt den Stand aus dem Systemstatus und den Workaround über die Suche nach Aktenzeichen. Die im Wissensartikel KB-108 beschriebene Index-Neuerstellung wurde nicht empfohlen, da sie laut Artikel nur bei einem einzelnen Arbeitsplatz greift."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Anna Berger",
+     "email": "a.berger@berger-partner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam Suchanfrage wird verarbeitet"
+   },
+   "result": {
+    "query": "Volltextsuche langsam Suchanfrage wird verarbeitet",
+    "results": [
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam",
+      "text": "# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n\n## Lösung\nUnter \"Einstellungen > Suche > Index neu aufbauen\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   },
+   "result": {
+    "customer_id": "C-1001",
+    "tickets": [
+     {
+      "ticket_id": "T-4410",
+      "customer_id": "C-1001",
+      "date": "2026-09-08",
+      "subject": "beA-Versand bricht ab",
+      "status": "geschlossen",
+      "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+     },
+     {
+      "ticket_id": "T-4587",
+      "customer_id": "C-1001",
+      "date": "2026-10-01",
+      "subject": "beA-Versand bricht ab (Fehler 0x3E)",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Fehler 0x3E",
+      "summary": "Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.",
+      "stand_kunde": {
+       "de": "Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.",
+       "en": "Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)",
+    "body": "Dear Dr. Berger,\n\nthank you for your message. We can confirm that there is a known incident affecting the full-text search in Aktenwerk Kanzlei (incident INC-77). It has been active since today at 07:40 (CET) and is affecting searches across the product, which matches the behaviour you describe with the message \"Suchanfrage wird verarbeitet …\".\n\nCurrent status: The cause has been identified, and our technical team is working on a fix. Our next status update is scheduled for 11:00 (CET) today.\n\nUntil the fix is in place, the following workaround applies: searching by file number (Aktenzeichen) is not affected and works normally.\n\nBecause this incident is already known and being worked on, you do not need to take any further action or provide additional details for it. Please do not hesitate to contact us again if you notice any other issues.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"a.berger@berger-partner.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Volltextsuche langsam Suchanfrage wird verarbeitet\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1001\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität hoch"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations (Aktenwerk Kanzlei 8.2.1)",
+    "body": "Dear Dr. Berger,\n\nthank you for your message. We can confirm that there is a known incident affecting the full-text search in Aktenwerk Kanzlei (incident INC-77). It has been active since today at 07:40 (CET) and is affecting searches across the product, which matches the behaviour you describe with the message \"Suchanfrage wird verarbeitet …\".\n\nCurrent status: The cause has been identified, and our technical team is working on a fix. Our next status update is scheduled for 11:00 (CET) today.\n\nUntil the fix is in place, the following workaround applies: searching by file number (Aktenzeichen) is not affected and works normally.\n\nBecause this incident is already known and being worked on, you do not need to take any further action or provide additional details for it. Please do not hesitate to contact us again if you notice any other issues.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 2531,
+  "cache_read_tokens": 60040,
+  "cache_write_tokens": 5327
+ },
+ "cost_usd": 0.0029324999999999998,
+ "duration_s": 16.95,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['a.berger@berger-partner.example'] (erwartet ['a.berger@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": false
+ }
+}

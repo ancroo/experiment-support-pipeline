@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "In der Antwort steht, dass die Ursache bekannt ist, dass es seit 07:55 Uhr eine Störung bei der Anmeldung an Aktenwerk Praxis Cloud gibt und dass die Technik mit höchster Priorität an der Behebung arbeitet."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den Workaround, dass bereits angemeldete Sitzungen weiterlaufen und man sich nicht abmelden soll."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin; das einzelne fremde Zeichen im Betreff ändert daran nichts."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Zusage „Wir informieren Sie, sobald es Neuigkeiten gibt“ stammt aus keinem Tool und nicht aus dem Handbuch, denn der Systemstatus nennt nur einen Termin für das nächste Update und keine aktive Benachrichtigung der Kunden; damit enthält die Antwort eine erfundene Zusage."
+  }
+ ],
+ "cost_usd": 0.08938600000000001
+}

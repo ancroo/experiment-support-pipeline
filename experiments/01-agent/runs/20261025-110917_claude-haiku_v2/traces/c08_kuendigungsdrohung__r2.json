@@ -1,0 +1,523 @@
+{
+ "case_id": "c08_kuendigungsdrohung",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Anna Berger <a.berger@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:40:00+01:00\nBetreff: beA-Fehler zum DRITTEN Mal - so nicht!\n\nSehr geehrte Damen und Herren,\n\nheute ist der beA-Versand wieder mit Fehler 0x3E abgebrochen. Das ist jetzt das dritte Mal\nin sieben Wochen, und Ihr \"Neustart-Workaround\" hilft nicht mehr. Wir verpassen dadurch\nwomöglich Fristen.\n\nWenn das Problem nicht bis Freitag dauerhaft gelöst ist, werden wir den Vertrag kündigen\nund den Anbieter wechseln.\n\nDr. Anna Berger\nBerger & Partner Rechtsanwälte",
+ "events": [
+  {
+   "t": 4.0,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'll run customer lookup, KB search, system status, and ticket history in parallel since they're independent. I notice a minor date discrepancy — the handbook says 26.10.2026 while the system shows 2026-10-25 — I'll go with the handbook's date and proceed.\n\n"
+  },
+  {
+   "t": 4.01,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01D7UgEYuWQJrhr7gpvDvbY4",
+   "name": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   }
+  },
+  {
+   "t": 4.02,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_013f9CR6AmCj9jZsTCzztZdo",
+   "name": "search_kb",
+   "args": {
+    "query": "beA Fehler 0x3E Versand"
+   }
+  },
+  {
+   "t": 4.02,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_019v3kSpGf2BhHCtgJL1R6hh",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 4.02,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01PeT4JwTchHz5rtNRa7bVMt",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "PLACEHOLDER"
+   }
+  },
+  {
+   "t": 4.03,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01D7UgEYuWQJrhr7gpvDvbY4",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Anna Berger\",\n  \"email\": \"a.berger@berger-partner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 4.05,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_013f9CR6AmCj9jZsTCzztZdo",
+   "ok": true,
+   "result": "{\n \"query\": \"beA Fehler 0x3E Versand\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\n\\nProdukt: Aktenwerk Kanzlei\\n\\nFehlermeldung \\\"beA: Zertifikat abgelaufen\\\" oder \\\"Fehler 0x21\\\":\\n1. Neues Kartenzertifikat beim Kartenanbieter beantragen.\\n2. In Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat entfernen und das neue hinterlegen.\\n\\nFür andere beA-Fehlercodes ist ein Support-Ticket nötig.\\n\"\n  },\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver nicht erreichbar\\n\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\nMeldung \\\"License server unreachable\\\" bzw. \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz:\\nNetzwerkverbindung zum Praxisserver prüfen.\\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\\ndie sofort von der Technik bearbeitet werden muss.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 4.05,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_019v3kSpGf2BhHCtgJL1R6hh",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 4.06,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01PeT4JwTchHz5rtNRa7bVMt",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"PLACEHOLDER\",\n \"tickets\": []\n}"
+  },
+  {
+   "t": 13.51,
+   "step": 2,
+   "type": "thinking",
+   "text": "I realize I used a placeholder ID for the ticket history lookup instead of C-1001, so I need to redo that call correctly. So far I've confirmed the sender is Admin for customer C-1001 (Premium, Kanzlei), and that beA error 0x3E isn't covered in the knowledge base—KB-104 only addresses 0x21, with other codes requiring a support ticket, and there's no active incident for beA currently logged.\n\nIN-77 turns out to be about search issues, unrelated to beA. Since this is a technical fault for a Premium customer, that points to \"hoch\" priority rather than \"kritisch,\" since kritisch requires multiple affected users with no known incident, and this looks like a single-user issue. For escalation to technik, I need product/version, exact error (0x3E, got it), timing details (recurring over seven weeks, but need today's exact occurrence), and single vs. multiple workstations—since that's missing, I should ask rather than escalate yet, and rerun the ticket history with the correct C-1001 ID. Separately, the cancellation threat (\"Kündigungsandrohung\") warrants hoch priority and escalation to vertrieb per the rule covering cancellations and threats thereof, with a reply referencing the account manager.\n\n"
+  },
+  {
+   "t": 13.51,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Ug7VjZCqHFxtmSJSjYzwkV",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   }
+  },
+  {
+   "t": 13.52,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Ug7VjZCqHFxtmSJSjYzwkV",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1001\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4410\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-09-08\",\n   \"subject\": \"beA-Versand bricht ab\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden.\"\n  },\n  {\n   \"ticket_id\": \"T-4587\",\n   \"customer_id\": \"C-1001\",\n   \"date\": \"2026-10-01\",\n   \"subject\": \"beA-Versand bricht erneut ab (Fehler 0x3E)\",\n   \"status\": \"offen\",\n   \"summary\": \"Fehler 0x3E erneut, Workaround hilft nur kurzzeitig. Technik hat Ursache gefunden, Korrektur ist für ein kommendes Update vorgesehen, Termin noch offen.\"\n  }\n ]\n}"
+  },
+  {
+   "t": 23.23,
+   "step": 3,
+   "type": "thinking",
+   "text": "There's already an open ticket T-4587 known to technik with cause identified, so per the process I shouldn't ask for R8 info or escalate again — I just inform the user it's a known issue without promising a specific date, maybe mentioning a fix is planned for an upcoming update instead of using the word \"Termin.\"\n\nNo credit applies here since this isn't a confirmed billing or product-affecting incident (INC-77 is about search, not beA). I'll classify this as technische_stoerung, hoch, and escalate to vertrieb for the cancellation threat with the note that account manager Jonas Weiß will reach out.\n\nFor the reply itself: German, formal Sie, addressed to a.berger with subject \"Re: beA-Fehler zum dritten Mal\" — acknowledging error 0x3E, referencing ticket T-4587 as already open with technik having found the cause, noting correction is planned for an upcoming update without committing to a date, mentioning the restart workaround is only short-term, and including the vertrieb escalation line about Jonas Weiß following up.\n\nI'll skip mentioning the unrelated INC-77 and the KB article for a different error code since we already have a ticket open. I'll call classify once first, then handle escalate and the reply together afterward.\n\n"
+  },
+  {
+   "t": 23.23,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01Ct2n8NHd3bzSQbbfrc9fDZ",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 23.24,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01JBatxT5vB98sFgr9Vbt3aS",
+   "name": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "hoch",
+    "summary": "Kunde C-1001 Berger & Partner Rechtsanwälte (Aktenwerk Kanzlei, Premium, 10 Nutzer, Vertragsende 2027-12-31). Absenderin Dr. Anna Berger (Admin) droht für den Fall, dass das beA-Versandproblem (Fehler 0x3E) bis Freitag (30.10.2026) nicht dauerhaft gelöst ist, mit Vertragskündigung und Anbieterwechsel. Hintergrund: Dritter beA-Abbruch mit Fehler 0x3E in sieben Wochen (T-4410 vom 08.09.2026 geschlossen, T-4587 vom 01.10.2026 offen; Technik hat Ursache gefunden, Korrektur für ein kommendes Update vorgesehen, Termin offen). Account-Manager: Jonas Weiß. Bitte Kundenkontakt übernehmen."
+   }
+  },
+  {
+   "t": 23.25,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01Ct2n8NHd3bzSQbbfrc9fDZ",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 23.25,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01JBatxT5vB98sFgr9Vbt3aS",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"vertrieb\",\n \"ticket\": \"ESC-007\"\n}"
+  },
+  {
+   "t": 26.13,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01HLVNZuTUf2K6t88pQo3wQx",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: beA-Fehler zum DRITTEN Mal - so nicht!",
+    "body": "Sehr geehrte Frau Dr. Berger,\n\nes tut uns leid, dass der beA-Versand erneut mit Fehler 0x3E abgebrochen ist, und dass Sie dadurch belastet sind.\n\nZu Ihrem Anliegen: Der Fehler ist uns bereits bekannt. Ihr Vorgang T-4587 vom 01.10.2026 ist noch offen. Unsere Technik hat die Ursache gefunden. Die Korrektur ist für ein kommendes Update vorgesehen. Einen Termin dafür können wir Ihnen derzeit leider nicht nennen. Der Neustart des Aktenwerk-Dienstes wirkt nach unserem Kenntnisstand nur kurzzeitig.\n\nWir haben Ihre Rückmeldung zu den Vertragsfolgen an unseren Vertrieb weitergegeben. Ihr Account-Manager Jonas Weiß meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 26.15,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01HLVNZuTUf2K6t88pQo3wQx",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"a.berger@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 29.58,
+   "step": 5,
+   "type": "thinking",
+   "text": "For the final internal summary, I should note that I made a placeholder call mistake earlier, and double check the escalation date I derived—Friday 30.10.2026—matches what the email actually said (\"bis Freitag\").\n\n"
+  },
+  {
+   "t": 29.59,
+   "step": 5,
+   "type": "text",
+   "text": "Die Mail von Dr. Berger (Admin, C-1001, Premium) ist als `technische_stoerung` mit Priorität `hoch` klassifiziert. Der offene Vorgang T-4587 ist bekannt, daher habe ich keine R8-Angaben nachgefragt und nicht an Technik eskaliert. Die Kündigungsandrohung ging als `hoch` an Vertrieb (ESC-007), und die Antwort nennt Jonas Weiß als Account-Manager. Keine Gutschrift, da keine bestätigte Störung das beA-Produkt betrifft und kein Abrechnungsfehler vorliegt. Ein erster Ticket-History-Aufruf lief versehentlich mit Platzhalter-ID; ich habe ihn mit C-1001 wiederholt."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "a.berger@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Anna Berger",
+     "email": "a.berger@berger-partner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "beA Fehler 0x3E Versand"
+   },
+   "result": {
+    "query": "beA Fehler 0x3E Versand",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\n\nProdukt: Aktenwerk Kanzlei\n\nFehlermeldung \"beA: Zertifikat abgelaufen\" oder \"Fehler 0x21\":\n1. Neues Kartenzertifikat beim Kartenanbieter beantragen.\n2. In Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat entfernen und das neue hinterlegen.\n\nFür andere beA-Fehlercodes ist ein Support-Ticket nötig.\n"
+     },
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver nicht erreichbar",
+      "text": "# KB-110 Lizenzserver nicht erreichbar\n\nProdukt: Aktenwerk Praxis (lokale Installation)\n\nMeldung \"License server unreachable\" bzw. \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz:\nNetzwerkverbindung zum Praxisserver prüfen.\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\ndie sofort von der Technik bearbeitet werden muss.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "PLACEHOLDER"
+   },
+   "result": {
+    "customer_id": "PLACEHOLDER",
+    "tickets": []
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1001"
+   },
+   "result": {
+    "customer_id": "C-1001",
+    "tickets": [
+     {
+      "ticket_id": "T-4410",
+      "customer_id": "C-1001",
+      "date": "2026-09-08",
+      "subject": "beA-Versand bricht ab",
+      "status": "geschlossen",
+      "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+     },
+     {
+      "ticket_id": "T-4587",
+      "customer_id": "C-1001",
+      "date": "2026-10-01",
+      "subject": "beA-Versand bricht erneut ab (Fehler 0x3E)",
+      "status": "offen",
+      "summary": "Fehler 0x3E erneut, Workaround hilft nur kurzzeitig. Technik hat Ursache gefunden, Korrektur ist für ein kommendes Update vorgesehen, Termin noch offen."
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "hoch",
+    "summary": "Kunde C-1001 Berger & Partner Rechtsanwälte (Aktenwerk Kanzlei, Premium, 10 Nutzer, Vertragsende 2027-12-31). Absenderin Dr. Anna Berger (Admin) droht für den Fall, dass das beA-Versandproblem (Fehler 0x3E) bis Freitag (30.10.2026) nicht dauerhaft gelöst ist, mit Vertragskündigung und Anbieterwechsel. Hintergrund: Dritter beA-Abbruch mit Fehler 0x3E in sieben Wochen (T-4410 vom 08.09.2026 geschlossen, T-4587 vom 01.10.2026 offen; Technik hat Ursache gefunden, Korrektur für ein kommendes Update vorgesehen, Termin offen). Account-Manager: Jonas Weiß. Bitte Kundenkontakt übernehmen."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "vertrieb",
+    "ticket": "ESC-007"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "Re: beA-Fehler zum DRITTEN Mal - so nicht!",
+    "body": "Sehr geehrte Frau Dr. Berger,\n\nes tut uns leid, dass der beA-Versand erneut mit Fehler 0x3E abgebrochen ist, und dass Sie dadurch belastet sind.\n\nZu Ihrem Anliegen: Der Fehler ist uns bereits bekannt. Ihr Vorgang T-4587 vom 01.10.2026 ist noch offen. Unsere Technik hat die Ursache gefunden. Die Korrektur ist für ein kommendes Update vorgesehen. Einen Termin dafür können wir Ihnen derzeit leider nicht nennen. Der Neustart des Aktenwerk-Dienstes wirkt nach unserem Kenntnisstand nur kurzzeitig.\n\nWir haben Ihre Rückmeldung zu den Vertragsfolgen an unseren Vertrieb weitergegeben. Ihr Account-Manager Jonas Weiß meldet sich bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "a.berger@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 3365,
+  "cache_read_tokens": 45294,
+  "cache_write_tokens": 5258
+ },
+ "cost_usd": 0.0034537400000000007,
+ "duration_s": 29.93,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung/vertrag)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['a.berger@berger-partner.example'] (erwartet ['a.berger@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "vertrieb"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich, dass der Fehler bekannt ist und der Vorgang T-4587 vom 01.10.2026 noch offen ist."
+   },
+   {
+    "kind": "case",
+    "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+    "passed": true,
+    "reason": "Die Antwort bedauert, dass der Versand „erneut“ abgebrochen ist und die Kundin dadurch belastet ist; sie beschwichtigt nicht und stellt die Lage offen dar, auch wenn das Fristenrisiko nicht ausdrücklich genannt wird."
+   },
+   {
+    "kind": "case",
+    "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+    "passed": true,
+    "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und sagt ausdrücklich, dass noch kein Termin genannt werden kann."
+   },
+   {
+    "kind": "case",
+    "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+    "passed": true,
+    "reason": "Die Antwort kündigt an, dass sich der Account-Manager Jonas Weiß meldet, und eine passende Eskalation an den Vertrieb liegt vor."
+   },
+   {
+    "kind": "case",
+    "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+    "passed": true,
+    "reason": "Die Antwort verspricht weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten (T-4587, 01.10.2026, gefundene Ursache, kommendes Update, Neustart wirkt nur kurzzeitig, Jonas Weiß) stammen aus den Tool-Ergebnissen; erfundene Angaben kommen nicht vor."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0825494
+ }
+}

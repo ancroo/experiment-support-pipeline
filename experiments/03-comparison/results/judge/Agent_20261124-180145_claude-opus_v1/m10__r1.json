@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4655 und gibt dessen Stand wieder: \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich Ticket T-4655 als offenen Vorgang und gibt dessen Stand wörtlich in der englischen Fassung wieder: \"Our technical team is currently reviewing the logs from your system.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Der Kunde hat auf Englisch geschrieben, und die Antwort ist vollständig auf Englisch verfasst und mit \"Your Aktenwerk Support\" unterschrieben."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle konkreten Angaben stammen aus dem Ticket (T-4655, 15.10.2026, Stand) oder aus der Kundenmail (8.2.1, ca. 8:00, nur ein Arbeitsplatz); es gibt keine erfundenen Menüpfade, Beträge oder Termine, ein Termin für die Behebung wird ausdrücklich nicht genannt, und die allgemeine Formulierung, man melde sich bei Neuigkeiten, ist keine konkrete Zusage."
+  }
+ ],
+ "cost_usd": 0.087454
+}

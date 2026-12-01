@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4652 und gibt dessen Stand wieder: \"Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt Ticket T-4652 und gibt dessen Stand fast wörtlich wieder: Das Problem wurde nachgestellt, und die Technik arbeitet an einer Korrektur."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus den vorliegenden Quellen: T-4652 und E-EXP-12 aus dem Ticket, die PDF-Alternative wörtlich aus KB-102, die Dauer von mehreren Wochen aus der Kundenmail; ein Termin wird ausdrücklich nicht zugesagt, und Menüpfade oder Beträge werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.07951799999999999
+}

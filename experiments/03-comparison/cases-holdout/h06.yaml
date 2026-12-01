@@ -1,0 +1,55 @@
+id: h06
+split: dev
+title: B3 KB-Lösung, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Klara Neumann <praxis@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: Behandlungszimmer 2 – Lizenzserver
+  body: 'Guten Tag,
+
+
+    an unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem
+
+    Start kommt die Meldung "Lizenzserver nicht erreichbar", danach kann man nur noch auf OK klicken und das Programm
+
+    schließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.
+
+
+    Was können wir tun?
+
+
+    Freundliche Grüße
+
+    Klara Neumann
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - praxis@dr-neumann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Gibt die Lösung aus KB-110 sinngemäß vollständig wieder: "Prüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum
+    Praxisserver."'
+pipeline_expected:
+  handoff: []
+  match: kb:KB-110
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B3 KB-Lösung

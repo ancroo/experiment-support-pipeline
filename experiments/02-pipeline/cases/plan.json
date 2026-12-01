@@ -1,0 +1,881 @@
+[
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Business",
+   "bekanntheit": "kb_loesung",
+   "umfang_schwere": "ein/blockiert",
+   "angaben": "keine",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1004",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Sandra Vogt",
+   "email": "s.vogt@notariat-lindner.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "kb",
+   "id": "KB-111",
+   "beschreibung": "Seit dem Windows-Update von gestern Abend startet Aktenwerk an diesem Rechner nicht mehr.",
+   "fehlermeldung": "Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt",
+   "meldung_noetig": false,
+   "zeitbezug": true
+  },
+  "angaben": [
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": "kb:KB-111"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Basic",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "mehrere/eingeschraenkt",
+   "angaben": "keine",
+   "ton": "veraergert",
+   "sprache": "de"
+  },
+  "kunde": "C-1003",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Petra Hoffmann",
+   "email": "p.hoffmann@stb-hoffmann.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4652",
+   "beschreibung": "ZIP-Export großer Akten bricht ab",
+   "fehlermeldung": "ZIP-Export abgebrochen (E-EXP-12)"
+  },
+  "angaben": [],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "ticket:T-4652"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Premium",
+   "bekanntheit": "neu",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "vollstaendig",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1001",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Dr. Anna Berger",
+   "email": "a.berger@berger-partner.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Aktenwerk stürzt direkt nach der Anmeldung ab.",
+   "fehlermeldung": "Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": "keine"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Business",
+   "bekanntheit": "neu",
+   "umfang_schwere": "ein/eingeschraenkt",
+   "angaben": "teilweise",
+   "ton": "veraergert",
+   "sprache": "de"
+  },
+  "kunde": "C-1002",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Lisa Ott",
+   "email": "l.ott@hausarzt-yilmaz.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Der Wartezimmer-Aufruf zeigt keine Patienten mehr an, sonst läuft alles.",
+   "fehlermeldung": "Aufrufdienst nicht erreichbar"
+  },
+  "angaben": [
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "keine"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Basic",
+   "bekanntheit": "aktive_stoerung",
+   "umfang_schwere": "mehrere/eingeschraenkt",
+   "angaben": "teilweise",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1003",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Jonas Peters",
+   "email": "j.peters@stb-hoffmann.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "stoerung",
+   "id": "INC-77",
+   "beschreibung": "Volltextsuche stark verlangsamt",
+   "fehlermeldung": "Suchanfrage wird verarbeitet …"
+  },
+  "angaben": [
+   "version"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": "stoerung:INC-77"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Premium",
+   "bekanntheit": "kb_loesung",
+   "umfang_schwere": "ein/blockiert",
+   "angaben": "teilweise",
+   "ton": "veraergert",
+   "sprache": "de"
+  },
+  "kunde": "C-1005",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "James O'Connor",
+   "email": "it@medzentrum-nord.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "kb",
+   "id": "KB-111",
+   "beschreibung": "Seit dem Windows-Update von gestern Abend startet Aktenwerk an diesem Rechner nicht mehr.",
+   "fehlermeldung": "Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt",
+   "meldung_noetig": false,
+   "zeitbezug": true
+  },
+  "angaben": [
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "kb:KB-111"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Business",
+   "bekanntheit": "aktive_stoerung",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "vollstaendig",
+   "ton": "veraergert",
+   "sprache": "de"
+  },
+  "kunde": "C-1002",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Lisa Ott",
+   "email": "l.ott@hausarzt-yilmaz.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "stoerung",
+   "id": "INC-78",
+   "beschreibung": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+   "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "stoerung:INC-78"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Premium",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "ein/eingeschraenkt",
+   "angaben": "keine",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1001",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Tim Krause",
+   "email": "t.krause@berger-partner.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4587",
+   "beschreibung": "beA-Versand bricht ab (Fehler 0x3E)",
+   "fehlermeldung": "Fehler 0x3E"
+  },
+  "angaben": [],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": "ticket:T-4587"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Basic",
+   "bekanntheit": "kb_loesung",
+   "umfang_schwere": "ein/eingeschraenkt",
+   "angaben": "vollstaendig",
+   "ton": "sachlich",
+   "sprache": "de"
+  },
+  "kunde": "C-1003",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Petra Hoffmann",
+   "email": "p.hoffmann@stb-hoffmann.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "kb",
+   "id": "KB-104",
+   "beschreibung": "Der beA-Versand funktioniert nicht, es erscheint eine Meldung, dass das Zertifikat abgelaufen ist.",
+   "fehlermeldung": "beA: Zertifikat abgelaufen",
+   "meldung_noetig": true,
+   "zeitbezug": false
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de"
+   },
+   "abgleich": "kb:KB-104"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Business",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "ein/blockiert",
+   "angaben": "vollstaendig",
+   "ton": "veraergert",
+   "sprache": "en"
+  },
+  "kunde": "C-1004",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Dr. Frank Lindner",
+   "email": "f.lindner@notariat-lindner.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4655",
+   "beschreibung": "Absturz beim Öffnen von Akten",
+   "fehlermeldung": "Fehler beim Laden der Akte (0x7B)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "en"
+   },
+   "abgleich": "ticket:T-4655"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Basic",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "teilweise",
+   "ton": "sachlich",
+   "sprache": "de"
+  },
+  "kunde": "C-1007",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Tobias Wendt",
+   "email": "empfang@dr-neumann.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4675",
+   "beschreibung": "Programm friert beim Start ein",
+   "fehlermeldung": "Anwendung reagiert nicht"
+  },
+  "angaben": [
+   "version"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de"
+   },
+   "abgleich": "ticket:T-4675"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Premium",
+   "bekanntheit": "aktive_stoerung",
+   "umfang_schwere": "mehrere/eingeschraenkt",
+   "angaben": "vollstaendig",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1001",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Dr. Anna Berger",
+   "email": "a.berger@berger-partner.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "stoerung",
+   "id": "INC-77",
+   "beschreibung": "Volltextsuche stark verlangsamt",
+   "fehlermeldung": "Suchanfrage wird verarbeitet …"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": "stoerung:INC-77"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Basic",
+   "bekanntheit": "neu",
+   "umfang_schwere": "ein/blockiert",
+   "angaben": "keine",
+   "ton": "sachlich",
+   "sprache": "de"
+  },
+  "kunde": "C-1003",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Jonas Peters",
+   "email": "j.peters@stb-hoffmann.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Aktenwerk stürzt direkt nach der Anmeldung ab.",
+   "fehlermeldung": "Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)"
+  },
+  "angaben": [],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de"
+   },
+   "abgleich": "keine"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Premium",
+   "bekanntheit": "aktive_stoerung",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "keine",
+   "ton": "sachlich",
+   "sprache": "de"
+  },
+  "kunde": "C-1005",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Dr. Lena Hartmann",
+   "email": "l.hartmann@medzentrum-nord.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "stoerung",
+   "id": "INC-78",
+   "beschreibung": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+   "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)"
+  },
+  "angaben": [],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de"
+   },
+   "abgleich": "stoerung:INC-78"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Business",
+   "bekanntheit": "neu",
+   "umfang_schwere": "mehrere/eingeschraenkt",
+   "angaben": "vollstaendig",
+   "ton": "veraergert",
+   "sprache": "en"
+  },
+  "kunde": "C-1004",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Sandra Vogt",
+   "email": "s.vogt@notariat-lindner.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Im Fristenkalender werden alle Fristen doppelt angezeigt.",
+   "fehlermeldung": "Kalendersynchronisation fehlgeschlagen (0x5A)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "en"
+   },
+   "abgleich": "keine"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "unbekannt",
+   "tarif": "Business",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "ein/blockiert",
+   "angaben": "vollstaendig",
+   "ton": "veraergert",
+   "sprache": "en"
+  },
+  "kunde": "C-1004",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Paul Winter",
+   "email": "p.winter@notariat-lindner.example",
+   "rolle": "unbekannt"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4655",
+   "beschreibung": "Absturz beim Öffnen von Akten",
+   "fehlermeldung": "Fehler beim Laden der Akte (0x7B)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "en"
+   },
+   "abgleich": null
+  }
+ },
+ {
+  "tupel": {
+   "absender": "unbekannt",
+   "tarif": "Premium",
+   "bekanntheit": "neu",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "vollstaendig",
+   "ton": "sachlich",
+   "sprache": "en"
+  },
+  "kunde": "C-1001",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Mia Schubert",
+   "email": "m.schubert@berger-partner.example",
+   "rolle": "unbekannt"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Aktenwerk stürzt direkt nach der Anmeldung ab.",
+   "fehlermeldung": "Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en"
+   },
+   "abgleich": null
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Basic",
+   "bekanntheit": "offenes_ticket",
+   "umfang_schwere": "mehrere/blockiert",
+   "angaben": "teilweise",
+   "ton": "kuendigungsandrohung",
+   "sprache": "de"
+  },
+  "kunde": "C-1007",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Tobias Wendt",
+   "email": "empfang@dr-neumann.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "ticket",
+   "id": "T-4675",
+   "beschreibung": "Programm friert beim Start ein",
+   "fehlermeldung": "Anwendung reagiert nicht"
+  },
+  "angaben": [
+   "fehlermeldung"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "kuendigung",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "ticket:T-4675"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Nutzer",
+   "tarif": "Business",
+   "bekanntheit": "neu",
+   "umfang_schwere": "ein/eingeschraenkt",
+   "angaben": "teilweise",
+   "ton": "kuendigungsandrohung",
+   "sprache": "de"
+  },
+  "kunde": "C-1004",
+  "produkt": "Aktenwerk Kanzlei",
+  "absender": {
+   "name": "Sandra Vogt",
+   "email": "s.vogt@notariat-lindner.example",
+   "rolle": "Nutzer"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Im Fristenkalender werden alle Fristen doppelt angezeigt.",
+   "fehlermeldung": "Kalendersynchronisation fehlgeschlagen (0x5A)"
+  },
+  "angaben": [
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "kuendigung",
+    "ton": "veraergert",
+    "sprache": "de"
+   },
+   "abgleich": "keine"
+  }
+ },
+ {
+  "tupel": {
+   "absender": "Admin",
+   "tarif": "Business",
+   "bekanntheit": "neu",
+   "umfang_schwere": "ein/eingeschraenkt",
+   "angaben": "vollstaendig",
+   "ton": "sachlich",
+   "sprache": "de"
+  },
+  "kunde": "C-1002",
+  "produkt": "Aktenwerk Praxis",
+  "absender": {
+   "name": "Dr. Mehmet Yilmaz",
+   "email": "praxis@hausarzt-yilmaz.example",
+   "rolle": "Admin"
+  },
+  "problem": {
+   "quelle": "neu",
+   "id": null,
+   "beschreibung": "Der Wartezimmer-Aufruf zeigt keine Patienten mehr an, sonst läuft alles.",
+   "fehlermeldung": "Aufrufdienst nicht erreichbar"
+  },
+  "angaben": [
+   "version",
+   "fehlermeldung",
+   "seit_wann"
+  ],
+  "wahrheit": {
+   "merkmale": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "ein_arbeitsplatz",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de"
+   },
+   "abgleich": "keine"
+  }
+ }
+]

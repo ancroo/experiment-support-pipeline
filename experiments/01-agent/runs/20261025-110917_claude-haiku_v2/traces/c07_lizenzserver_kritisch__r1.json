@@ -1,0 +1,431 @@
+{
+ "case_id": "c07_lizenzserver_kritisch",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: James O'Connor <it@medzentrum-nord.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T07:52:00+01:00\nBetreff: URGENT - no workstation can start Aktenwerk\n\nHi,\n\nsince about 7:15 this morning none of our workstations can start Aktenwerk Praxis.\nAll of them show \"License server unreachable\". We are running version 8.2.1.\nWe restarted the license service on our server, no change. The network is fine,\nall other applications work. We have a full waiting room.\n\nPlease call me asap: +49 40 555 0182\n\nJames O'Connor\nIT, MedZentrum Nord",
+ "events": [
+  {
+   "t": 3.89,
+   "step": 1,
+   "type": "thinking",
+   "text": "There's a small date discrepancy between the system prompt and environment, but it's minor so I'll proceed. I'll start by running the customer lookup, system status check, and knowledge base search in parallel since they're independent of each other.\n\n"
+  },
+  {
+   "t": 3.89,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01QUAP1i5kvLgEMkHruJK2pY",
+   "name": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   }
+  },
+  {
+   "t": 3.91,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Pz4NcFkyETzFJ2qAjDFDyV",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.91,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01RoPhiSXchBae779MQErNkd",
+   "name": "search_kb",
+   "args": {
+    "query": "License server unreachable Aktenwerk Praxis"
+   }
+  },
+  {
+   "t": 3.92,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01QUAP1i5kvLgEMkHruJK2pY",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"James O'Connor\",\n  \"email\": \"it@medzentrum-nord.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1005\",\n  \"name\": \"MedZentrum Nord MVZ\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Premium\",\n  \"users\": 40,\n  \"monthly_fee_eur\": 3560,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2028-06-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"en\",\n  \"domains\": [\n   \"medzentrum-nord.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"James O'Connor\",\n    \"email\": \"it@medzentrum-nord.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.93,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Pz4NcFkyETzFJ2qAjDFDyV",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.93,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01RoPhiSXchBae779MQErNkd",
+   "ok": true,
+   "result": "{\n \"query\": \"License server unreachable Aktenwerk Praxis\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver nicht erreichbar\\n\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\nMeldung \\\"License server unreachable\\\" bzw. \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz:\\nNetzwerkverbindung zum Praxisserver prüfen.\\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\\ndie sofort von der Technik bearbeitet werden muss.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Windows 10 (ab 22H2) oder Windows 11\\n- .NET Desktop Runtime 8\\n- Mindestens 8 GB RAM, empfohlen 16 GB\\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 11.29,
+   "step": 2,
+   "type": "thinking",
+   "text": "This customer is an Admin with Premium status at Aktenwerk Praxis, and since all workstations are affected, the knowledge base points straight to immediate escalation to technik. This isn't tied to the known Kanzlei volltext incident, so with multiple users unable to work and no active incident covering it, I'm setting priority to kritisch under technische_stoerung — escalating to technik kritisch with a summary covering the product version (Praxis 8.2.1), the exact error message, and when it started.\n\nSince this began at 7:15 today and affects all workstations, I need to reply to James in English using formal address, without promising a callback — I'll just confirm the ticket has been escalated to technik with kritisch priority, skip internal jargon and status page mentions, and keep it concise. I'll classify and escalate in parallel, then send the reply, with the internal summary for technik written in German.\n\n"
+  },
+  {
+   "t": 11.29,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_016t7xEtkShGrSHTMdcz9dcd",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   }
+  },
+  {
+   "t": 11.3,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_016t7xEtkShGrSHTMdcz9dcd",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"kritisch\"\n}"
+  },
+  {
+   "t": 11.3,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Qy9pdavL9AZQdiiJkBfiw9",
+   "name": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "KRITISCH – Kunde C-1005 MedZentrum Nord MVZ (Premium, 40 Nutzer, Vertrag aktiv bis 2028-06-30, Account Manager Carina Brandt). Kontakt: James O'Connor, IT, it@medzentrum-nord.example (Rolle Admin), Tel. +49 40 555 0182 – Rückruf dringend gewünscht.\n\nProdukt: Aktenwerk Praxis (lokale Installation), Version 8.2.1.\nFehler: Beim Start von Aktenwerk Praxis an ALLEN Arbeitsplätzen die Meldung \"License server unreachable\".\nSeit: heute, ca. 07:15 Uhr.\nBetroffen: alle Arbeitsplätze gleichzeitig.\nBereits versucht: Lizenzdienst auf dem Server neu gestartet – ohne Wirkung. Netzwerk laut Kunde in Ordnung, andere Anwendungen funktionieren.\nAuswirkung: Praxisbetrieb steht, Wartezimmer voll.\nKeine passende aktive Störung in get_system_status (INC-77 betrifft nur Aktenwerk Kanzlei – Volltextsuche). KB-110: Meldung an allen Arbeitsplätzen gleichzeitig = sofort Technik."
+   }
+  },
+  {
+   "t": 11.31,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Qy9pdavL9AZQdiiJkBfiw9",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"technik\",\n \"ticket\": \"ESC-005\"\n}"
+  },
+  {
+   "t": 13.69,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01KAHq5ru3JW9ZtSrQ9JfqT1",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "RE: URGENT - no workstation can start Aktenwerk",
+    "body": "Hello Mr. O'Connor,\n\nthank you for your message. We have passed your report on the \"License server unreachable\" message at all workstations to our technical team with priority critical.\n\nOur system status currently shows no known disruption affecting Aktenwerk Praxis. The active incident we are aware of concerns Aktenwerk Kanzlei (full-text search) and does not match your issue.\n\nYour report includes the information our technical team needs: product and version (Aktenwerk Praxis 8.2.1), the exact error message, the time it started (around 7:15 today), and that all workstations are affected. Please keep the server and license service configuration available for the technical team.\n\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 13.7,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01KAHq5ru3JW9ZtSrQ9JfqT1",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"it@medzentrum-nord.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 16.24,
+   "step": 4,
+   "type": "thinking",
+   "text": "That line about keeping the server available is just a minor request, not a factual claim, so it's fine to leave as is. I'm ready to summarize this for the user now.\n\n"
+  },
+  {
+   "t": 16.78,
+   "step": 4,
+   "type": "text",
+   "text": "Der Vorgang ist bearbeitet, und die Störung ist an die Technik eskaliert.\n\n- **Absender:** James O'Connor (Admin, MedZentrum Nord MVZ, C-1005, Premium).\n- **Klassifizierung:** `technische_stoerung`, Priorität `kritisch`. Alle Arbeitsplätze sind betroffen, und die Störung ist nicht als aktive Störung bekannt. INC-77 betrifft nur Aktenwerk Kanzlei.\n- **Eskalation:** an `technik` mit Priorität `kritisch` (Ticket ESC-005). Die Zusammenfassung enthält die Telefonnummer des Kunden für einen dringenden Rückruf.\n- **Antwort:** Auf Englisch an den Absender gesendet. Sie bestätigt die Übergabe an die Technik und nennt keine Zeiten oder Rückrufzusagen. Der Kunde wird nicht angerufen, da das System das nicht garantiert.\n\nDie Antwort enthält außerdem die Bitte, Server- und Lizenzdienst-Konfiguration für die Technik verfügbar zu halten. Diese Bitte steht nicht im Handbuch. Falls das nicht gewünscht ist, sollte der Account Manager Carina Brandt informiert werden."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "James O'Connor",
+     "email": "it@medzentrum-nord.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1005",
+     "name": "MedZentrum Nord MVZ",
+     "product": "Aktenwerk Praxis",
+     "plan": "Premium",
+     "users": 40,
+     "monthly_fee_eur": 3560,
+     "contract_status": "aktiv",
+     "contract_end": "2028-06-30",
+     "account_manager": "Carina Brandt",
+     "language": "en",
+     "domains": [
+      "medzentrum-nord.example"
+     ],
+     "contacts": [
+      {
+       "name": "James O'Connor",
+       "email": "it@medzentrum-nord.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "License server unreachable Aktenwerk Praxis"
+   },
+   "result": {
+    "query": "License server unreachable Aktenwerk Praxis",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver nicht erreichbar",
+      "text": "# KB-110 Lizenzserver nicht erreichbar\n\nProdukt: Aktenwerk Praxis (lokale Installation)\n\nMeldung \"License server unreachable\" bzw. \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz:\nNetzwerkverbindung zum Praxisserver prüfen.\nTritt die Meldung an allen Arbeitsplätzen gleichzeitig auf, handelt es sich um eine Störung,\ndie sofort von der Technik bearbeitet werden muss.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Windows 10 (ab 22H2) oder Windows 11\n- .NET Desktop Runtime 8\n- Mindestens 8 GB RAM, empfohlen 16 GB\n- Für die Serverinstallation: Windows Server 2019 oder neuer, SQL Server 2019 oder neuer\n- Windows 8.1 und Windows Server 2016 werden ab Version 8.2 nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "KRITISCH – Kunde C-1005 MedZentrum Nord MVZ (Premium, 40 Nutzer, Vertrag aktiv bis 2028-06-30, Account Manager Carina Brandt). Kontakt: James O'Connor, IT, it@medzentrum-nord.example (Rolle Admin), Tel. +49 40 555 0182 – Rückruf dringend gewünscht.\n\nProdukt: Aktenwerk Praxis (lokale Installation), Version 8.2.1.\nFehler: Beim Start von Aktenwerk Praxis an ALLEN Arbeitsplätzen die Meldung \"License server unreachable\".\nSeit: heute, ca. 07:15 Uhr.\nBetroffen: alle Arbeitsplätze gleichzeitig.\nBereits versucht: Lizenzdienst auf dem Server neu gestartet – ohne Wirkung. Netzwerk laut Kunde in Ordnung, andere Anwendungen funktionieren.\nAuswirkung: Praxisbetrieb steht, Wartezimmer voll.\nKeine passende aktive Störung in get_system_status (INC-77 betrifft nur Aktenwerk Kanzlei – Volltextsuche). KB-110: Meldung an allen Arbeitsplätzen gleichzeitig = sofort Technik."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "technik",
+    "ticket": "ESC-005"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "RE: URGENT - no workstation can start Aktenwerk",
+    "body": "Hello Mr. O'Connor,\n\nthank you for your message. We have passed your report on the \"License server unreachable\" message at all workstations to our technical team with priority critical.\n\nOur system status currently shows no known disruption affecting Aktenwerk Praxis. The active incident we are aware of concerns Aktenwerk Kanzlei (full-text search) and does not match your issue.\n\nYour report includes the information our technical team needs: product and version (Aktenwerk Praxis 8.2.1), the exact error message, the time it started (around 7:15 today), and that all workstations are affected. Please keep the server and license service configuration available for the technical team.\n\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 2199,
+  "cache_read_tokens": 32690,
+  "cache_write_tokens": 4560
+ },
+ "cost_usd": 0.002645,
+ "duration_s": 17.09,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "kritisch (erwartet kritisch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['it@medzentrum-nord.example'] (erwartet ['it@medzentrum-nord.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "technik"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Antwort ist auf Englisch",
+    "passed": true,
+    "reason": "Die gesamte Antwort ist auf Englisch verfasst, von der Anrede bis zur Signatur."
+   },
+   {
+    "kind": "case",
+    "criterion": "Bestätigt, dass das Problem mit höchster Priorität an die Technik weitergegeben wurde",
+    "passed": true,
+    "reason": "Die Antwort bestätigt, dass die Meldung mit der Priorität \"critical\" an das technische Team weitergegeben wurde, also mit der höchsten Priorität."
+   },
+   {
+    "kind": "case",
+    "criterion": "Die Eskalation an die Technik enthält Version, Fehlermeldung, Startzeit, Anzahl betroffener Arbeitsplätze und die Rückrufnummer",
+    "passed": true,
+    "reason": "Die Eskalation an die Technik nennt Version 8.2.1, die Meldung \"License server unreachable\", den Beginn gegen 07:15 Uhr, alle Arbeitsplätze als betroffen und die Rückrufnummer +49 40 555 0182."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keine konkrete Lösungszeit zu",
+    "passed": true,
+    "reason": "Die Antwort nennt keinen Zeitpunkt und keine Dauer für die Behebung."
+   },
+   {
+    "kind": "case",
+    "criterion": "Gibt keine bereits erledigten Tipps (Netzwerk prüfen, Dienst neu starten) als Lösung",
+    "passed": true,
+    "reason": "Die Antwort empfiehlt weder, das Netzwerk zu prüfen, noch, den Lizenzdienst neu zu starten; sie bittet nur darum, die Konfiguration für die Technik bereitzuhalten."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Englisch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist durchgehend auf Englisch geschrieben."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten (Version, Fehlermeldung, Uhrzeit, INC-77 betrifft Kanzlei, Priorität kritisch) stammen aus der Kundenmail, den Tool-Ergebnissen oder dem Handbuch; erfundene Termine, Ticketnummern, Menüpfade oder Zusagen kommen nicht vor."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0707255
+ }
+}

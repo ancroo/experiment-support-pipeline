@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: \"Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\"",
+   "passed": true,
+   "reason": "Die Antwort gibt alle Schritte aus KB-111 vollständig wieder: den Menüpfad zu den installierten Apps, die Auswahl von \"Microsoft .NET Desktop Runtime 8\", \"Modify > Repair\" und den Neustart des Rechners, wenn auch in der englischen Fassung des Artikels."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": false,
+   "reason": "Der Kunde hat auf Deutsch geschrieben, die Antwort ist aber komplett auf Englisch verfasst (\"Dear Mr. O'Connor\" ... \"Your Aktenwerk Support\"), was R7 widerspricht."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus KB-111 oder der Kundenmail: die Fehlermeldung, die Ursache und der Menüpfad; Beträge, Termine, Ticketnummern oder Zusagen werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.078574
+}

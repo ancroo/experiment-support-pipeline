@@ -1,0 +1,60 @@
+id: m20
+split: dev
+title: B5 Technik, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die
+    Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen
+    Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein
+    Rechner.
+
+
+    Sonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben
+    Aktenwerk Praxis in der Version 8.2.1 im Einsatz.
+
+
+    Könnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen
+    kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.
+
+
+    Vielen Dank und freundliche Grüße
+
+    Dr. Mehmet Yilmaz
+
+    Hausarztpraxis Yilmaz'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - praxis@hausarzt-yilmaz.example
+    cc: []
+    language: de
+  escalate:
+    required:
+    - technik
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass das Anliegen an die Technik übergeben wurde.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: normal
+  eskalation:
+  - technik
+  rueckfrage: []
+  baustein: B5 Technik

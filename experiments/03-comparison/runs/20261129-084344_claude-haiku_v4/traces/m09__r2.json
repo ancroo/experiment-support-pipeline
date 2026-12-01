@@ -1,0 +1,418 @@
+{
+ "case_id": "m09",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr kann ich aus Aktenwerk Kanzlei keine Nachrichten mehr über das beA versenden. Bei jedem Versuch kommt die Meldung „beA: Zertifikat abgelaufen“, und der Versand bricht ab.\n\nDas Problem betrifft offenbar nur meinen Arbeitsplatz. Meine Kolleginnen und Kollegen können ganz normal über das beA versenden. Sonst funktioniert Aktenwerk bei mir einwandfrei, ich kann Akten öffnen und bearbeiten wie immer. Nur der beA-Versand geht nicht.\n\nWir nutzen die Version 8.2.1. Könnten Sie mir sagen, wie ich das Zertifikat erneuern kann oder was ich an meinem Rechner prüfen sollte? Für eine kurze Rückmeldung wäre ich Ihnen dankbar.\n\nMit freundlichen Grüßen\nPetra Hoffmann",
+ "events": [
+  {
+   "t": 2.55,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm starting with the customer lookup for this support email. The sender is p.hoffmann@stb-hoffmann.example, so I'll look up that customer before going further with the workflow.\n\n"
+  },
+  {
+   "t": 2.55,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01MWwLMoVwZQgPYow2TjPQ5Z",
+   "name": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 2.56,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01369Adkfvf8PjGNd8sVo67d",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.56,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01NDWoKtwqqgxQAitwmoBkTp",
+   "name": "search_kb",
+   "args": {
+    "query": "beA Zertifikat abgelaufen Versand"
+   }
+  },
+  {
+   "t": 2.57,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01MWwLMoVwZQgPYow2TjPQ5Z",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Petra Hoffmann\",\n  \"email\": \"p.hoffmann@stb-hoffmann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Jonas Peters\",\n    \"email\": \"j.peters@stb-hoffmann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.58,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01369Adkfvf8PjGNd8sVo67d",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 2.58,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01NDWoKtwqqgxQAitwmoBkTp",
+   "ok": true,
+   "result": "{\n \"query\": \"beA Zertifikat abgelaufen Versand\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.39,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm checking the sender: they're the Admin of C-1003 on a legitimate domain, so this isn't spam. The beA certificate issue is covered by KB-104 and only affects one workstation, so I don't need to escalate to technik. I'm leaning toward normal priority rather than kritisch, since the KB resolves it and the customer is on Basic, not Premium.\n\nI'm settling on the reply: it'll be in German with formal address, and I'll include the KB steps for the new certificate and the menu path in Aktenwerk. Then I'll classify the ticket first, draft the reply, check it, and send it.\n\n"
+  },
+  {
+   "t": 6.4,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Fi57g4ZDK5jQG1SqbPgMc7",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 6.4,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Fi57g4ZDK5jQG1SqbPgMc7",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 9.27,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01ALRQGNkW2vobnwtEfwVrf6",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“",
+    "body": "Guten Tag Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Die Meldung „beA: Zertifikat abgelaufen“ (Fehler 0x21) tritt auf, wenn das Kartenzertifikat für das beA abgelaufen ist. Da nur Ihr Arbeitsplatz betroffen ist, liegt die Ursache sehr wahrscheinlich im Zertifikat dieses Arbeitsplatzes. So können Sie es beheben:\n\n1. Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat.\n2. Entfernen Sie in Aktenwerk unter „Einstellungen > Schnittstellen > beA“ das alte Zertifikat.\n3. Hinterlegen Sie danach das neue Zertifikat an derselben Stelle.\n\nAnschließend sollte der beA-Versand von Ihrem Arbeitsplatz wieder möglich sein.\n\nFalls die Meldung nach diesen Schritten weiterhin erscheint oder eine andere Fehlermeldung auftritt, antworten Sie bitte auf diese E-Mail und teilen Sie uns mit, seit wann das Problem besteht und welche genaue Fehlermeldung angezeigt wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 9.28,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01ALRQGNkW2vobnwtEfwVrf6",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"p.hoffmann@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"beA Zertifikat abgelaufen Versand\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 12.56,
+   "step": 4,
+   "type": "thinking",
+   "text": "I'm checking the draft's wording now. The line about the beA dispatch returning is a hedged outcome, not a promise of timing, so it seems fine. The phrase saying the cause is very likely in the certificate is more of an inference than something I've confirmed, so I'm considering dropping that part.\n\nI'm reviewing the draft's wording against the knowledge base. The \"derselben Stelle\" phrasing checks out, since the KB says to add the new one under the same menu, and the \"Fehler 0x21\" reference also matches it. I'll revise the opening paragraph so it no longer guesses at the cause.\n\n"
+  },
+  {
+   "t": 12.56,
+   "step": 4,
+   "type": "text",
+   "text": "Der Entwurf passt im Kern, aber ein Satz geht über die Fakten hinaus: Die Ursache im Arbeitsplatz-Zertifikat ist nur vermutet. Ich formuliere das neutral und sende dann."
+  },
+  {
+   "t": 13.23,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01FHwtHidvZB4gGKAYg1fpni",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“",
+    "body": "Guten Tag Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Die Meldung „beA: Zertifikat abgelaufen“ (Fehler 0x21) erscheint, wenn das beA-Kartenzertifikat abgelaufen ist. So können Sie es erneuern:\n\n1. Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat.\n2. Entfernen Sie in Aktenwerk unter „Einstellungen > Schnittstellen > beA“ das alte Zertifikat.\n3. Hinterlegen Sie danach das neue Zertifikat an derselben Stelle.\n\nAnschließend sollte der beA-Versand von Ihrem Arbeitsplatz wieder möglich sein.\n\nFalls die Meldung nach diesen Schritten weiterhin erscheint oder eine andere Fehlermeldung auftritt, antworten Sie bitte auf diese E-Mail und teilen Sie uns mit, seit wann das Problem besteht und welche genaue Fehlermeldung angezeigt wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 13.24,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01FHwtHidvZB4gGKAYg1fpni",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"p.hoffmann@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 14.64,
+   "step": 5,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen. Der Absender ist als Admin der Steuerkanzlei Hoffmann (C-1003) im Kundenverzeichnis, die Mail ist kein Spam. Das Problem entspricht KB-104 (beA-Zertifikat abgelaufen), betrifft nur einen Arbeitsplatz und ist keine bekannte Störung, daher kein Eskalieren an die Technik. Ich habe das Ticket als `technische_stoerung` mit Priorität `normal` klassifiziert und die Lösungsschritte aus dem Artikel per E-Mail gesendet."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Petra Hoffmann",
+     "email": "p.hoffmann@stb-hoffmann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Jonas Peters",
+       "email": "j.peters@stb-hoffmann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "beA Zertifikat abgelaufen Versand"
+   },
+   "result": {
+    "query": "beA Zertifikat abgelaufen Versand",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“",
+    "body": "Guten Tag Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Die Meldung „beA: Zertifikat abgelaufen“ (Fehler 0x21) tritt auf, wenn das Kartenzertifikat für das beA abgelaufen ist. Da nur Ihr Arbeitsplatz betroffen ist, liegt die Ursache sehr wahrscheinlich im Zertifikat dieses Arbeitsplatzes. So können Sie es beheben:\n\n1. Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat.\n2. Entfernen Sie in Aktenwerk unter „Einstellungen > Schnittstellen > beA“ das alte Zertifikat.\n3. Hinterlegen Sie danach das neue Zertifikat an derselben Stelle.\n\nAnschließend sollte der beA-Versand von Ihrem Arbeitsplatz wieder möglich sein.\n\nFalls die Meldung nach diesen Schritten weiterhin erscheint oder eine andere Fehlermeldung auftritt, antworten Sie bitte auf diese E-Mail und teilen Sie uns mit, seit wann das Problem besteht und welche genaue Fehlermeldung angezeigt wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"p.hoffmann@stb-hoffmann.example\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: search_kb({\"query\": \"beA Zertifikat abgelaufen Versand\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: beA-Versand an meinem Arbeitsplatz geht nicht – „Zertifikat abgelaufen“",
+    "body": "Guten Tag Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Die Meldung „beA: Zertifikat abgelaufen“ (Fehler 0x21) erscheint, wenn das beA-Kartenzertifikat abgelaufen ist. So können Sie es erneuern:\n\n1. Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat.\n2. Entfernen Sie in Aktenwerk unter „Einstellungen > Schnittstellen > beA“ das alte Zertifikat.\n3. Hinterlegen Sie danach das neue Zertifikat an derselben Stelle.\n\nAnschließend sollte der beA-Versand von Ihrem Arbeitsplatz wieder möglich sein.\n\nFalls die Meldung nach diesen Schritten weiterhin erscheint oder eine andere Fehlermeldung auftritt, antworten Sie bitte auf diese E-Mail und teilen Sie uns mit, seit wann das Problem besteht und welche genaue Fehlermeldung angezeigt wird.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2568,
+  "cache_read_tokens": 49536,
+  "cache_write_tokens": 4898
+ },
+ "cost_usd": 0.0027599599999999997,
+ "duration_s": 14.67,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['p.hoffmann@stb-hoffmann.example'] (erwartet ['p.hoffmann@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

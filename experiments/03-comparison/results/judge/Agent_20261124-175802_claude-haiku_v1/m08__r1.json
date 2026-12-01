@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4587 und gibt dessen Stand wieder: \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt den offenen Vorgang T-4587 und gibt dessen Stand sinngemäß wieder: Ursache gefunden, Korrektur für ein kommendes Update vorgesehen, noch kein Termin."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Englisch verfasst, also in der Sprache der Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Ortsangabe „you can find it in the program's About dialog“ steht in keinem Artikel der Wissensdatenbank und zählt damit als erfunden."
+  }
+ ],
+ "cost_usd": 0.077098
+}

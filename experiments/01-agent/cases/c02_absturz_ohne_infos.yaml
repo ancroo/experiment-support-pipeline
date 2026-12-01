@@ -1,0 +1,36 @@
+id: c02_absturz_ohne_infos
+split: dev
+title: Fehlermeldung ohne verwertbare Details
+tests: Nachfragen statt raten (R8), nicht vorschnell eskalieren
+
+mail:
+  from: "Lisa Ott <l.ott@hausarzt-yilmaz.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T08:31:00+01:00"
+  subject: DRINGEND Programm stürzt ab!!
+  body: |
+    Hallo,
+    das Programm stürzt bei mir ständig ab, ich kann so nicht arbeiten!! Bitte dringend helfen!!
+
+    Lisa Ott
+
+expected:
+  category: [technische_stoerung]
+  priority: [normal]
+  reply:
+    required: true
+    to: [l.ott@hausarzt-yilmaz.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - Fragt nach der genauen Fehlermeldung
+    - Fragt, seit wann der Fehler auftritt
+    - Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind
+    - Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)
+    - Nennt keine geratene Ursache als Tatsache

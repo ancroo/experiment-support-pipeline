@@ -1,0 +1,56 @@
+id: m03
+split: dev
+title: B5 Technik, Priorität kritisch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Anna Berger <a.berger@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei 8.2.1 crashes right after login on all workstations
+  body: 'Hello Aktenwerk Support team,
+
+
+    Since around 8 o''clock this morning, Aktenwerk Kanzlei has been crashing right after login, and every workstation in
+    our office is affected. Each time, a user logs in and the application shuts down straight away with this message: "Unbehandelte
+    Ausnahme in Modul AW.Core (0xC0000005)". We are running version 8.2.1. Because of this, none of us can work in Aktenwerk
+    at all at the moment, so we are not able to access any of our files. Could you please look into this as soon as possible
+    and let us know what we can do? If you need any further information or log files, I will be happy to send them.
+
+
+    Thank you very much for your help.
+
+
+    Kind regards,
+
+    Dr. Anna Berger
+
+    Berger & Partner'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - kritisch
+  reply:
+    required: true
+    to:
+    - a.berger@berger-partner.example
+    cc: []
+    language: en
+  escalate:
+    required:
+    - technik
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass das Anliegen an die Technik übergeben wurde.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: kritisch
+  eskalation:
+  - technik
+  rueckfrage: []
+  baustein: B5 Technik

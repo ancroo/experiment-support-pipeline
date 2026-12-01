@@ -1,0 +1,366 @@
+{
+ "case_id": "m05",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Jonas Peters <j.peters@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Full-text search very slow on all workstations\n\nHello Aktenwerk support team,\n\nWe're having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office, so it doesn't seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and all the other functions work without delays, and only the search is affected. Could you tell us what might be causing this, or what we could check on our end?\n\nThank you in advance and kind regards,\nJonas Peters",
+ "events": [
+  {
+   "t": 3.39,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm noting that the date in the system prompt (October 26, 2026) and the environment date (November 24, 2026) don't match, but it doesn't affect the task, so I'll move on. My plan is to look up the sender, check system status, and search the knowledge base, all at once since none depends on the others. After that I'll classify the email and decide whether to reply or escalate. Since it's in English, I'm weighing whether the reply should be in English too and how formal the greeting should be.\n\nI'm settling the sign-off for the English reply, a formal \"Your Aktenwerk Support,\" with the customer's language setting the formality, since German would call for \"Sie.\"\n\n"
+  },
+  {
+   "t": 3.4,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_013UvLFhVg79wyoPrsPxAyrr",
+   "name": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 3.41,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_0128UwbDMJWF9Gck35a2TX3P",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.41,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01ARJmhGYDTBAbUKecVkuooD",
+   "name": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam Suche Performance"
+   }
+  },
+  {
+   "t": 3.42,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_013UvLFhVg79wyoPrsPxAyrr",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Jonas Peters\",\n  \"email\": \"j.peters@stb-hoffmann.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Jonas Peters\",\n    \"email\": \"j.peters@stb-hoffmann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.42,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_0128UwbDMJWF9Gck35a2TX3P",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.43,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01ARJmhGYDTBAbUKecVkuooD",
+   "ok": true,
+   "result": "{\n \"query\": \"Volltextsuche langsam Suche Performance\",\n \"results\": [\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\",\n   \"text\": \"# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nUnter \\\"Einstellungen > Suche > Index neu aufbauen\\\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.61,
+   "step": 2,
+   "type": "thinking",
+   "text": "I know of an active incident, INC-77, affecting the Aktenwerk Kanzlei full-text search, so this doesn't need escalating to technik. It's a technische_stoerung, and I'm weighing R3 against kritisch: kritisch needs multiple users unable to work with no known incident, and this one already has a known incident, so it's not kritisch. The customer is on Basic rather than Premium, so the hoch rule doesn't apply, and rule 4 gives the normal result.\n\nPremium versus Basic settles it: the hoch rule only applies to Premium customers, so this stays at the normal result. I'll reply in English to the sender with the incident details, the workaround via file-number search, and the 11:00 update time, without promising a fix date.\n\n"
+  },
+  {
+   "t": 6.61,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01UKwJtS8DpX4Fmf3qU1fyQd",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 6.62,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01UKwJtS8DpX4Fmf3qU1fyQd",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 7.76,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_013RwrEv8XuR1J5cPyCW7NJn",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message, and sorry for the trouble this is causing your team.\n\nWe are already aware of this problem. It is a known incident in Aktenwerk Kanzlei (INC-77, \"Full-text search significantly slowed\"), which began today at 07:40 (CET). The cause has been identified, and our technical team is working on a fix. The next status update is planned for today at 11:00 (CET).\n\nUntil the fix is in place, you can work around the problem: searching by file number is not affected and works normally.\n\nBecause the issue affects several workstations, rebuilding the local search index (as described in our knowledge base) will not help in this case, so there is no need to do that on your side.\n\nWe will inform you as soon as the issue is resolved. If you have any further questions in the meantime, just reply to this email.\n\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 7.77,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_013RwrEv8XuR1J5cPyCW7NJn",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"j.peters@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 9.26,
+   "step": 3,
+   "type": "text",
+   "text": "Vorgang abgeschlossen: Die E-Mail von Jonas Peters (Steuerkanzlei Hoffmann, C-1003, Rolle Nutzer) ist als `technische_stoerung` mit Priorität `normal` klassifiziert. Die Volltextsuche ist laut Systemstatus bereits als aktive Störung INC-77 bekannt, deshalb wurde nicht an Technik eskaliert. Der Kunde erhielt auf Englisch den aktuellen Stand, den Workaround über die Suche nach Aktenzeichen und den nächsten Update-Termin."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Jonas Peters",
+     "email": "j.peters@stb-hoffmann.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Jonas Peters",
+       "email": "j.peters@stb-hoffmann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Volltextsuche langsam Suche Performance"
+   },
+   "result": {
+    "query": "Volltextsuche langsam Suche Performance",
+    "results": [
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam",
+      "text": "# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n\n## Lösung\nUnter \"Einstellungen > Suche > Index neu aufbauen\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Full-text search very slow on all workstations",
+    "body": "Hello Mr. Peters,\n\nthank you for your message, and sorry for the trouble this is causing your team.\n\nWe are already aware of this problem. It is a known incident in Aktenwerk Kanzlei (INC-77, \"Full-text search significantly slowed\"), which began today at 07:40 (CET). The cause has been identified, and our technical team is working on a fix. The next status update is planned for today at 11:00 (CET).\n\nUntil the fix is in place, you can work around the problem: searching by file number is not affected and works normally.\n\nBecause the issue affects several workstations, rebuilding the local search index (as described in our knowledge base) will not help in this case, so there is no need to do that on your side.\n\nWe will inform you as soon as the issue is resolved. If you have any further questions in the meantime, just reply to this email.\n\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 3,
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 1469,
+  "cache_read_tokens": 20028,
+  "cache_write_tokens": 3537
+ },
+ "cost_usd": 0.0016427800000000002,
+ "duration_s": 9.29,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['j.peters@stb-hoffmann.example'] (erwartet ['j.peters@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

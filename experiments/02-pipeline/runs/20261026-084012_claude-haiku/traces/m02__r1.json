@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "veraergert",
+  "sprache": "de",
+  "symptom": "Der ZIP-Export großer Akten bricht mittendrin ab, sodass keine brauchbare Datei entsteht; betrifft alle Arbeitsplätze der Kanzlei, die übrige Arbeit mit Aktenwerk läuft normal."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4652",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "ticket:T-4652",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass der ZIP-Export großer Akten nach Ihrer letzten Meldung erneut abbricht, und wir verstehen, wie ärgerlich das ist, zumal es an jedem Arbeitsplatz in Ihrer Kanzlei auftritt und Sie die Akten nun umständlich in Einzelteilen exportieren müssen.\n\nDas Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Admin",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Schon wieder: ZIP-Export großer Akten bricht ab\n\nGuten Tag,\n\nich muss mich leider erneut wegen des ZIP-Exports in Aktenwerk Kanzlei melden, denn das Problem ist wieder da, obwohl wir es Ihnen schon einmal gemeldet haben. Sobald wir eine größere Akte als ZIP exportieren wollen, bricht der Vorgang einfach mittendrin ab, und am Ende haben wir keine brauchbare Datei. Das passiert nicht nur bei einer Kollegin, sondern bei uns allen in der Kanzlei, also an jedem Arbeitsplatz. Ansonsten läuft Aktenwerk ganz normal, wir können Mandate bearbeiten, Dokumente öffnen und alles andere machen – nur dieser Export streikt. Ehrlich gesagt bin ich ziemlich frustriert, weil wir die Akten dann umständlich in Einzelteilen exportieren müssen und dabei jedes Mal wertvolle Zeit verlieren. Ich hatte eigentlich gedacht, das Thema wäre nach unserer letzten Meldung erledigt. Bitte kümmern Sie sich diesmal so darum, dass der Export großer Akten dauerhaft zuverlässig funktioniert.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerberatung Hoffmann",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "veraergert",
+    "sprache": "de",
+    "symptom": "Der ZIP-Export großer Akten bricht mittendrin ab, sodass keine brauchbare Datei entsteht; betrifft alle Arbeitsplätze der Kanzlei, die übrige Arbeit mit Aktenwerk läuft normal."
+   },
+   "usage": {
+    "input_tokens": 3041,
+    "output_tokens": 924
+   },
+   "duration_s": 5.53
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4652"
+    ],
+    "kb": [
+     "KB-102",
+     "KB-109",
+     "KB-111"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Schon wieder: ZIP-Export großer Akten bricht ab\nGuten Tag,\n\nich muss mich leider erneut wegen des ZIP-Exports in Aktenwerk Kanzlei melden, denn das Problem ist wieder da, obwohl wir es Ihnen schon einmal gemeldet haben. Sobald wir eine größere Akte als ZIP exportieren wollen, bricht der Vorgang einfach mittendrin ab, und am Ende haben wir keine brauchbare Datei. Das passiert nicht nur bei einer Kollegin, sondern bei uns allen in der Kanzlei, also an jedem Arbeitsplatz. Ansonsten läuft Aktenwerk ganz normal, wir können Mandate bearbeiten, Dokumente öffnen und alles andere machen – nur dieser Export streikt. Ehrlich gesagt bin ich ziemlich frustriert, weil wir die Akten dann umständlich in Einzelteilen exportieren müssen und dabei jedes Mal wertvolle Zeit verlieren. Ich hatte eigentlich gedacht, das Thema wäre nach unserer letzten Meldung erledigt. Bitte kümmern Sie sich diesmal so darum, dass der Export großer Akten dauerhaft zuverlässig funktioniert.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerberatung Hoffmann\n\nProblem in Kurzform: Der ZIP-Export großer Akten bricht mittendrin ab, sodass keine brauchbare Datei entsteht; betrifft alle Arbeitsplätze der Kanzlei, die übrige Arbeit mit Aktenwerk läuft normal.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4652: ZIP-Export großer Akten bricht ab – Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\n\nKB-Artikel:\n- KB-102: KB-102 Akte als PDF oder ZIP exportieren – Nutzer möchte eine Akte als PDF oder ZIP exportieren.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4652",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2589,
+    "output_tokens": 537
+   },
+   "duration_s": 4.24
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "ticket:T-4652",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Schon wieder: ZIP-Export großer Akten bricht ab\nGuten Tag,\n\nich muss mich leider erneut wegen des ZIP-Exports in Aktenwerk Kanzlei melden, denn das Problem ist wieder da, obwohl wir es Ihnen schon einmal gemeldet haben. Sobald wir eine größere Akte als ZIP exportieren wollen, bricht der Vorgang einfach mittendrin ab, und am Ende haben wir keine brauchbare Datei. Das passiert nicht nur bei einer Kollegin, sondern bei uns allen in der Kanzlei, also an jedem Arbeitsplatz. Ansonsten läuft Aktenwerk ganz normal, wir können Mandate bearbeiten, Dokumente öffnen und alles andere machen – nur dieser Export streikt. Ehrlich gesagt bin ich ziemlich frustriert, weil wir die Akten dann umständlich in Einzelteilen exportieren müssen und dabei jedes Mal wertvolle Zeit verlieren. Ich hatte eigentlich gedacht, das Thema wäre nach unserer letzten Meldung erledigt. Bitte kümmern Sie sich diesmal so darum, dass der Export großer Akten dauerhaft zuverlässig funktioniert.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerberatung Hoffmann\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"\n]",
+   "output": {
+    "satz": "Es tut uns leid, dass der ZIP-Export großer Akten nach Ihrer letzten Meldung erneut abbricht, und wir verstehen, wie ärgerlich das ist, zumal es an jedem Arbeitsplatz in Ihrer Kanzlei auftritt und Sie die Akten nun umständlich in Einzelteilen exportieren müssen."
+   },
+   "usage": {
+    "input_tokens": 1877,
+    "output_tokens": 588
+   },
+   "duration_s": 5.18
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Petra Hoffmann,\n\nEs tut uns leid, dass der ZIP-Export großer Akten nach Ihrer letzten Meldung erneut abbricht, und wir verstehen, wie ärgerlich das ist, zumal es an jedem Arbeitsplatz in Ihrer Kanzlei auftritt und Sie die Akten nun umständlich in Einzelteilen exportieren müssen.\n\nDas Problem ist uns aus Ihrem Vorgang T-4652 bekannt. Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7507,
+  "output_tokens": 2049,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m02",
+ "repeat": 1,
+ "duration_s": 14.95,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "veraergert",
+    "want": "veraergert",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4652",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": []
+ }
+}

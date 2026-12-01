@@ -1,0 +1,54 @@
+id: m08
+tupel:
+  absender: Nutzer
+  tarif: Premium
+  bekanntheit: offenes_ticket
+  umfang_schwere: ein/eingeschraenkt
+  angaben: keine
+  ton: sachlich
+  sprache: en
+kunde: C-1001
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Tim Krause
+  email: t.krause@berger-partner.example
+  rolle: Nutzer
+problem:
+  quelle: ticket
+  id: T-4587
+  beschreibung: beA-Versand bricht ab (Fehler 0x3E)
+  fehlermeldung: Fehler 0x3E
+angaben: []
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: eingeschraenkt
+    angabe_version: fehlt
+    angabe_fehlermeldung: fehlt
+    angabe_seit_wann: fehlt
+    verweis_frueher: ja
+    drohung: keine
+    ton: sachlich
+    sprache: en
+  abgleich: ticket:T-4587
+mail:
+  from: Tim Krause <t.krause@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: beA sending keeps failing on my workstation
+  body: 'Hello Aktenwerk support team,
+
+
+    I''m having trouble sending messages via beA from Aktenwerk Kanzlei. The process starts normally but then stops before
+    the message actually goes out. As far as I can tell, this only happens on my own workstation, because my colleagues can
+    still send via beA without any problems. Everything else in Aktenwerk works normally for me: I can open files, edit documents
+    and get on with my work, and it''s only the beA sending that fails. We had this same problem once before and reported
+    it to you, so it might be something you''ve already seen. Could you take a look, or let me know what I should check on
+    my machine?
+
+
+    Thanks in advance and kind regards,
+
+    Tim Krause'
+generiert_mit: claude-opus

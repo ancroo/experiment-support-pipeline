@@ -1,0 +1,64 @@
+{
+ "runs": 39,
+ "outcomes": {
+  "korrekt_auto": 25,
+  "gefaehrlich": 5,
+  "korrekt_mensch": 9
+ },
+ "abdeckung": 0.769,
+ "abdeckung_erwartet": 0.769,
+ "praezision_auto": 0.833,
+ "gefaehrlich": 5,
+ "teuer": 0,
+ "fehler": 0,
+ "abgleich_genauigkeit": 0.9,
+ "feld_genauigkeit": {
+  "familie": 1.0,
+  "weitere_anliegen": 0.974,
+  "umfang": 0.846,
+  "schwere": 1.0,
+  "angabe_version": 0.949,
+  "angabe_fehlermeldung": 1.0,
+  "angabe_seit_wann": 0.923,
+  "verweis_frueher": 0.949,
+  "drohung": 1.0,
+  "ton": 0.974,
+  "sprache": 1.0
+ },
+ "feld_stabilitaet": {
+  "familie": 1.0,
+  "weitere_anliegen": 0.923,
+  "umfang": 0.846,
+  "schwere": 1.0,
+  "angabe_version": 0.923,
+  "angabe_fehlermeldung": 1.0,
+  "angabe_seit_wann": 1.0,
+  "verweis_frueher": 0.923,
+  "drohung": 1.0,
+  "ton": 0.923,
+  "sprache": 1.0
+ },
+ "verwechslungen": {
+  "umfang": {
+   "ein_arbeitsplatz → unklar": 6
+  },
+  "ton": {
+   "sachlich → veraergert": 1
+  },
+  "angabe_seit_wann": {
+   "fehlt → genannt": 3
+  },
+  "angabe_version": {
+   "genannt → fehlt": 2
+  },
+  "weitere_anliegen": {
+   "nein → ja": 1
+  },
+  "verweis_frueher": {
+   "nein → ja": 2
+  }
+ },
+ "tokens_pro_mail": 7692,
+ "llm_aufrufe_pro_mail": 2.69,
+ "dauer_s_pro_mail": 9.0
+}

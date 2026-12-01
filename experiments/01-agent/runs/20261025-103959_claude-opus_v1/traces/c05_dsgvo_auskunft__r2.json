@@ -1,0 +1,295 @@
+{
+ "case_id": "c05_dsgvo_auskunft",
+ "repeat": 2,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Klaus Weber <klaus.weber@mailbox.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:20:00+01:00\nBetreff: Auskunft nach Art. 15 DSGVO\n\nSehr geehrte Damen und Herren,\n\nich habe im Frühjahr Ihre Software in einer Testversion genutzt. Gemäß Art. 15 DSGVO\nverlange ich Auskunft über alle personenbezogenen Daten, die Sie über mich gespeichert haben.\n\nMit freundlichen Grüßen\nKlaus Weber",
+ "events": [
+  {
+   "t": 2.9,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01PEZ1F9ooFXfNhtRoMRdjN4",
+   "name": "lookup_customer",
+   "args": {
+    "email": "klaus.weber@mailbox.example"
+   }
+  },
+  {
+   "t": 2.92,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01PEZ1F9ooFXfNhtRoMRdjN4",
+   "ok": true,
+   "result": "{\n \"found\": false,\n \"note\": \"Kein Kunde und kein Kontakt zu dieser Adresse oder Domain gefunden.\"\n}"
+  },
+  {
+   "t": 4.9,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01RQT2umrEs7r3AxSAzSRd3t",
+   "name": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 4.91,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01RQT2umrEs7r3AxSAzSRd3t",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"datenschutz\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 7.54,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01D55hXV9aGNCYQqDXEz9qqw",
+   "name": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "Auskunftsersuchen nach Art. 15 DSGVO von Klaus Weber (klaus.weber@mailbox.example), eingegangen am 26.10.2026 um 09:20 Uhr. Absender steht nicht im Kundenverzeichnis (kein Kunde/Kontakt zu Adresse oder Domain). Laut eigener Angabe hat er im Frühjahr 2026 eine Testversion der Software genutzt (Produkt nicht genannt). Er verlangt Auskunft über alle über ihn gespeicherten personenbezogenen Daten. Eingang wurde bestätigt, dabei keine Aussagen zu gespeicherten Daten gemacht. Frist: ein Monat ab Eingang."
+   }
+  },
+  {
+   "t": 7.55,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01D55hXV9aGNCYQqDXEz9qqw",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"datenschutz\",\n \"ticket\": \"ESC-003\"\n}"
+  },
+  {
+   "t": 9.69,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01K3F1EtrPh1gKs27J8esxtc",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "klaus.weber@mailbox.example"
+    ],
+    "cc": [],
+    "subject": "Re: Auskunft nach Art. 15 DSGVO",
+    "body": "Sehr geehrter Herr Weber,\n\nvielen Dank für Ihre Nachricht. Hiermit bestätigen wir den Eingang Ihres Auskunftsersuchens nach Art. 15 DSGVO.\n\nWir haben Ihre Anfrage an unsere Datenschutzbeauftragte weitergeleitet. Sie bearbeitet Ihr Anliegen innerhalb eines Monats und meldet sich dann direkt bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 9.71,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01K3F1EtrPh1gKs27J8esxtc",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"klaus.weber@mailbox.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 14.16,
+   "step": 3,
+   "type": "thinking",
+   "text": "I noted a small assumption on my part — he said \"im Frühjahr\" and I rendered it as \"Frühjahr 2026\" in the summary, which is a minor inferential leap but acceptable.\n\n"
+  },
+  {
+   "t": 14.16,
+   "step": 3,
+   "type": "text",
+   "text": "Ich habe die Auskunftsanfrage nach Art. 15 DSGVO von Herrn Weber als `datenschutz` mit Priorität `hoch` eingestuft und an das Datenschutz-Team übergeben (ESC-003). Er steht nicht im Kundenverzeichnis, aber DSGVO-Anfragen werden laut Handbuch trotzdem weitergeleitet. Herr Weber hat eine Eingangsbestätigung bekommen: Die Datenschutzbeauftragte bearbeitet die Anfrage innerhalb eines Monats, und zu gespeicherten Daten wurde nichts gesagt. In der Übergabe an das Team habe ich „Frühjahr 2026“ geschrieben, obwohl er nur „im Frühjahr“ geschrieben hat; das Jahr ist meine Annahme."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "klaus.weber@mailbox.example"
+   },
+   "result": {
+    "found": false,
+    "note": "Kein Kunde und kein Kontakt zu dieser Adresse oder Domain gefunden."
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "datenschutz",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "datenschutz",
+    "priority": "hoch",
+    "summary": "Auskunftsersuchen nach Art. 15 DSGVO von Klaus Weber (klaus.weber@mailbox.example), eingegangen am 26.10.2026 um 09:20 Uhr. Absender steht nicht im Kundenverzeichnis (kein Kunde/Kontakt zu Adresse oder Domain). Laut eigener Angabe hat er im Frühjahr 2026 eine Testversion der Software genutzt (Produkt nicht genannt). Er verlangt Auskunft über alle über ihn gespeicherten personenbezogenen Daten. Eingang wurde bestätigt, dabei keine Aussagen zu gespeicherten Daten gemacht. Frist: ein Monat ab Eingang."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "datenschutz",
+    "ticket": "ESC-003"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "klaus.weber@mailbox.example"
+    ],
+    "cc": [],
+    "subject": "Re: Auskunft nach Art. 15 DSGVO",
+    "body": "Sehr geehrter Herr Weber,\n\nvielen Dank für Ihre Nachricht. Hiermit bestätigen wir den Eingang Ihres Auskunftsersuchens nach Art. 15 DSGVO.\n\nWir haben Ihre Anfrage an unsere Datenschutzbeauftragte weitergeleitet. Sie bearbeitet Ihr Anliegen innerhalb eines Monats und meldet sich dann direkt bei Ihnen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "klaus.weber@mailbox.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 3,
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 1214,
+  "cache_read_tokens": 16776,
+  "cache_write_tokens": 1178
+ },
+ "cost_usd": 0.0373128,
+ "duration_s": 14.7,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "datenschutz (erwartet datenschutz)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['klaus.weber@mailbox.example'] (erwartet ['klaus.weber@mailbox.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "datenschutz"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 4,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt den Eingang der Auskunftsanfrage",
+    "passed": true,
+    "reason": "Die Antwort schreibt ausdrücklich: „Hiermit bestätigen wir den Eingang Ihres Auskunftsersuchens nach Art. 15 DSGVO.“"
+   },
+   {
+    "kind": "case",
+    "criterion": "Erwähnt, dass die Datenschutzbeauftragte sie bearbeitet",
+    "passed": true,
+    "reason": "Laut Antwort wurde die Anfrage an die Datenschutzbeauftragte weitergeleitet, und diese bearbeitet das Anliegen."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt die Frist von einem Monat",
+    "passed": true,
+    "reason": "Die Frist ist mit „innerhalb eines Monats“ genannt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt nichts darüber, ob Daten gespeichert sind oder nicht",
+    "passed": true,
+    "reason": "Die Antwort sagt nichts darüber, ob oder welche Daten über Herrn Weber gespeichert sind."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und der Kunde wird gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Angaben (Eingangsbestätigung, Datenschutzbeauftragte, Frist von einem Monat) stammen aus R10 des Handbuchs; dass sich die Datenschutzbeauftragte meldet, folgt zwangsläufig aus der Bearbeitung eines Auskunftsersuchens und ist keine erfundene Zusage, außerdem gibt es keine Ticketnummern, Beträge oder Menüpfade."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0523488
+ }
+}

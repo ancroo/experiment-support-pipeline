@@ -1,0 +1,62 @@
+id: m13
+split: dev
+title: B4 Rückfrage, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Jonas Peters <j.peters@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz
+  body: 'Hallo liebes Aktenwerk-Team,
+
+
+    ich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt
+    danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment
+    überhaupt nicht mit Aktenwerk arbeiten.
+
+
+    Bei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner.
+    Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.
+
+
+    Können Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank
+    schon mal für Ihre Hilfe!
+
+
+    Viele Grüße
+
+    Jonas Peters
+
+    Steuerberatung Hoffmann'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - j.peters@stb-hoffmann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk, den genauen Wortlaut der Fehlermeldung
+    (gern als Screenshot), seit wann das Problem auftritt. Fragt nicht nach Angaben, die die Mail bereits enthält.'
+  - Nennt keine vermutete Ursache des Problems.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: normal
+  eskalation: []
+  rueckfrage:
+  - version
+  - fehlermeldung
+  - seit_wann
+  baustein: B4 Rückfrage

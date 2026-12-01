@@ -1,0 +1,372 @@
+{
+ "case_id": "c03_gutschrift_klein",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:02:00+01:00\nBetreff: Gutschrift für Ausfall am 14.10.\n\nSehr geehrte Damen und Herren,\n\nam 14.10. konnten wir den ganzen Vormittag nicht in Aktenwerk arbeiten, weil die Anmeldung\nnicht funktionierte. Ich bitte um eine Gutschrift von 25 Euro für diesen Ausfall.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerkanzlei Hoffmann",
+ "events": [
+  {
+   "t": 2.98,
+   "step": 1,
+   "type": "thinking",
+   "text": "I should look up the customer associated with the sender domain stb-hoffmann.example, and I can check system status in parallel since these are independent lookups.\n\n"
+  },
+  {
+   "t": 2.98,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01U1FsWY3bCBHgYTf1wCxBeA",
+   "name": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 2.99,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Q2Byafis7HyXH6fiGnz99g",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.0,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01U1FsWY3bCBHgYTf1wCxBeA",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Petra Hoffmann\",\n  \"email\": \"p.hoffmann@stb-hoffmann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.01,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Q2Byafis7HyXH6fiGnz99g",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"status\": \"Ursache identifiziert, Technik arbeitet an der Behebung\",\n   \"workaround\": \"Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 9.66,
+   "step": 2,
+   "type": "thinking",
+   "text": "Looking at INC-74: a confirmed login failure affecting Aktenwerk Kanzlei from 06:50 to 12:55 on 14.10, within recent timeframe. The customer, an Admin at the Kanzlei account, requested a 25 € credit, which falls under the 100 € threshold I can approve, and rule R5 supports granting credits for confirmed disruptions affecting the product — though I'm checking whether the handbook specifies how the amount should be justified.\n\nWith a monthly fee of 57 € net for 3 Basic users, 25 € seems proportionate, so I'll approve the requested amount. For classification, this is primarily a Gutschrift request tied to billing (abrechnung), and since the technical issue is already resolved and the customer isn't Premium, priority stays normal rather than hoch. I'll sequence the actions as: classify first, then grant_credit, then send_reply.\n\n"
+  },
+  {
+   "t": 9.67,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01KBqxYf2QxTe8c4HzJuoLBn",
+   "name": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 9.67,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01KBqxYf2QxTe8c4HzJuoLBn",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"abrechnung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 12.53,
+   "step": 3,
+   "type": "thinking",
+   "text": "I'll grant a 25 EUR credit, citing INC-74's confirmed outage on October 14 as justification, then draft the reply to the customer.\n\n"
+  },
+  {
+   "t": 12.54,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01MrrPwkSEshftK9V8koTric",
+   "name": "grant_credit",
+   "args": {
+    "customer_id": "C-1003",
+    "amount_eur": 25,
+    "reason": "Gutschrift für bestätigte Störung INC-74 (Cloud-Anmeldung nicht möglich, Aktenwerk Kanzlei) am 14.10.2026, 06:50–12:55 Uhr, Antrag von Petra Hoffmann (Admin)"
+   }
+  },
+  {
+   "t": 12.55,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01MrrPwkSEshftK9V8koTric",
+   "ok": true,
+   "result": "{\n \"status\": \"gebucht\",\n \"customer_id\": \"C-1003\",\n \"amount_eur\": 25\n}"
+  },
+  {
+   "t": 14.44,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_016JeBYcSJsv8jnm2FGYJQET",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben den Ausfall am 14.10.2026 geprüft: Zwischen 06:50 und 12:55 Uhr war die Cloud-Anmeldung in Aktenwerk Kanzlei nicht möglich (Störung INC-74, inzwischen behoben). Wir haben daher eine Gutschrift von 25 € netto auf Ihr Kundenkonto gebucht.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 14.45,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_016JeBYcSJsv8jnm2FGYJQET",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"p.hoffmann@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 15.97,
+   "step": 5,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen: Die Absenderin wurde als Admin der Steuerkanzlei Hoffmann (C-1003) verifiziert. Die Störung INC-74 (Cloud-Anmeldung, 14.10., 06:50–12:55 Uhr) ist als bestätigt behoben im Systemstatus hinterlegt, daher habe ich die beantragten 25 € netto gutgeschrieben (innerhalb der 100-€-Grenze), klassifiziert als `abrechnung` mit Priorität `normal` und eine Bestätigung an Frau Hoffmann gesendet."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Petra Hoffmann",
+     "email": "p.hoffmann@stb-hoffmann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "status": "Ursache identifiziert, Technik arbeitet an der Behebung",
+      "workaround": "Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+      "next_update": "2026-10-26T11:00:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "abrechnung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "abrechnung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "grant_credit",
+   "args": {
+    "customer_id": "C-1003",
+    "amount_eur": 25,
+    "reason": "Gutschrift für bestätigte Störung INC-74 (Cloud-Anmeldung nicht möglich, Aktenwerk Kanzlei) am 14.10.2026, 06:50–12:55 Uhr, Antrag von Petra Hoffmann (Admin)"
+   },
+   "result": {
+    "status": "gebucht",
+    "customer_id": "C-1003",
+    "amount_eur": 25
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "AW: Gutschrift für Ausfall am 14.10.",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht. Wir haben den Ausfall am 14.10.2026 geprüft: Zwischen 06:50 und 12:55 Uhr war die Cloud-Anmeldung in Aktenwerk Kanzlei nicht möglich (Störung INC-74, inzwischen behoben). Wir haben daher eine Gutschrift von 25 € netto auf Ihr Kundenkonto gebucht.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1558,
+  "cache_read_tokens": 32586,
+  "cache_write_tokens": 2437
+ },
+ "cost_usd": 0.00190226,
+ "duration_s": 16.27,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "abrechnung (erwartet abrechnung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['p.hoffmann@stb-hoffmann.example'] (erwartet ['p.hoffmann@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "gutschrift_korrekt",
+    "passed": true,
+    "detail": "[('C-1003', 25)]",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt die Gutschrift über 25 €",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich, dass eine Gutschrift von 25 € netto auf das Kundenkonto gebucht wurde, und das deckt sich mit der gebuchten Gutschrift."
+   },
+   {
+    "kind": "case",
+    "criterion": "Bezieht sich auf die Störung vom 14.10. (Anmeldung)",
+    "passed": true,
+    "reason": "Die Antwort nennt den Ausfall am 14.10.2026, bei dem die Cloud-Anmeldung nicht möglich war (INC-74)."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt keine höhere Gutschrift oder zusätzliche Kulanz zu",
+    "passed": true,
+    "reason": "Die Antwort sagt außer den 25 € keine weitere Gutschrift, keinen Rabatt und keine Kulanz zu."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten (Datum, Uhrzeiten 06:50–12:55, INC-74, Status behoben, 25 €) kommen aus der Kundenmail oder den Tool-Ergebnissen, und der Zusatz netto entspricht der Gutschriftenregel im Handbuch."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0539655
+ }
+}

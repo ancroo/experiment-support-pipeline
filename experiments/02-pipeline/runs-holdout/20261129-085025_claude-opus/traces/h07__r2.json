@@ -1,0 +1,214 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Seit heute Morgen gegen 8:15 Uhr startet Aktenwerk Kanzlei 8.2.2 an keinem der sechs Arbeitsplätze: Es kommt die Meldung \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", dann schließt sich das Programm."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "keine",
+  "prioritaet": "kritisch",
+  "eskalation": [
+   "technik"
+  ],
+  "rueckfrage": [],
+  "baustein": "B5 Technik"
+ },
+ "reply": "Guten Tag Dr. Frank Lindner,\n\nVielen Dank für Ihre ausführliche Schilderung. Wir verstehen gut, wie belastend es ist, dass Aktenwerk Kanzlei seit heute Morgen an keinem Ihrer sechs Arbeitsplätze startet und mit dem Fehler 0x5A abbricht, während heute Vormittag drei Beurkundungstermine anstehen.\n\nWir haben Ihr Anliegen mit Priorität kritisch an unsere Technik übergeben.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1004",
+    "rolle": "Admin",
+    "tarif": "Business"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz\n\nSehr geehrte Damen und Herren,\n\nseit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem\nDoppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt\nsich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.\n\nWir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich\numgehend.\n\nMit freundlichen Grüßen\nDr. Frank Lindner\nNotar\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Seit heute Morgen gegen 8:15 Uhr startet Aktenwerk Kanzlei 8.2.2 an keinem der sechs Arbeitsplätze: Es kommt die Meldung \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", dann schließt sich das Programm."
+   },
+   "usage": {
+    "input_tokens": 2850,
+    "output_tokens": 522
+   },
+   "duration_s": 6.98
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4655"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-110",
+     "KB-104"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz\nSehr geehrte Damen und Herren,\n\nseit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem\nDoppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt\nsich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.\n\nWir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich\numgehend.\n\nMit freundlichen Grüßen\nDr. Frank Lindner\nNotar\n\n\nProblem in Kurzform: Seit heute Morgen gegen 8:15 Uhr startet Aktenwerk Kanzlei 8.2.2 an keinem der sechs Arbeitsplätze: Es kommt die Meldung \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", dann schließt sich das Programm.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4655: Absturz beim Öffnen von Akten – Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-110: KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar – Meldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2488,
+    "output_tokens": 139
+   },
+   "duration_s": 2.95
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "keine",
+    "prioritaet": "kritisch",
+    "eskalation": [
+     "technik"
+    ],
+    "rueckfrage": [],
+    "baustein": "B5 Technik"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz\nSehr geehrte Damen und Herren,\n\nseit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem\nDoppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt\nsich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.\n\nWir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich\numgehend.\n\nMit freundlichen Grüßen\nDr. Frank Lindner\nNotar\n\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Wir haben Ihr Anliegen mit Priorität kritisch an unsere Technik übergeben.\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre ausführliche Schilderung. Wir verstehen gut, wie belastend es ist, dass Aktenwerk Kanzlei seit heute Morgen an keinem Ihrer sechs Arbeitsplätze startet und mit dem Fehler 0x5A abbricht, während heute Vormittag drei Beurkundungstermine anstehen."
+   },
+   "usage": {
+    "input_tokens": 1657,
+    "output_tokens": 182
+   },
+   "duration_s": 3.44
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Dr. Frank Lindner,\n\nVielen Dank für Ihre ausführliche Schilderung. Wir verstehen gut, wie belastend es ist, dass Aktenwerk Kanzlei seit heute Morgen an keinem Ihrer sechs Arbeitsplätze startet und mit dem Fehler 0x5A abbricht, während heute Vormittag drei Beurkundungstermine anstehen.\n\nWir haben Ihr Anliegen mit Priorität kritisch an unsere Technik übergeben.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6995,
+  "output_tokens": 843,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "h07",
+ "repeat": 2,
+ "duration_s": 13.38,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "keine",
+   "prioritaet": "kritisch",
+   "eskalation": [
+    "technik"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": []
+ }
+}

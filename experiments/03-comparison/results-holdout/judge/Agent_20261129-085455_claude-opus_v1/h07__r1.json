@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass der Fall „sofort mit der höchsten Priorität an unsere Technik übergeben“ wurde, und die interne Eskalation an technik ist vorhanden."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt den Kunden."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Zusage „Unsere Technik … meldet sich direkt bei Ihnen“ ist durch kein Tool-Ergebnis und nicht durch das Handbuch gedeckt, denn R7 erlaubt eine solche Kontaktzusage nur bei einer Eskalation an vertrieb (Account-Manager). Damit enthält die Antwort eine erfundene Zusage."
+  }
+ ],
+ "cost_usd": 0.08953799999999999
+}

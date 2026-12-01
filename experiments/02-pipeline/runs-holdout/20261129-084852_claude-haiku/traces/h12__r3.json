@@ -1,0 +1,168 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "genannt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Aktenwerk stürzt seit letzter Woche bei Frau Vogt und Frau Winter beim Öffnen einer Akte ab mit der Meldung \"Aktenwerk wurde unerwartet beendet\"; bereits früher gemeldet."
+ },
+ "match": null,
+ "decision": {
+  "handoff": [
+   "H3 Absender unbekannt"
+  ],
+  "match": null,
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [
+   "version"
+  ],
+  "baustein": "B4 Rückfrage"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": null,
+    "rolle": null,
+    "tarif": null
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: WG: Absturz beim Öffnen von Akten – Notariat Dr. Lindner\n\nGuten Tag,\n\nwir betreuen die IT des Notariats Dr. Lindner und leiten Ihnen die Meldung unten weiter. Wir haben das Thema auf unserer\nSeite geprüft: Arbeitsplätze und Server sind aktuell, Version 8.2.2. Können Sie uns direkt sagen, was wir noch tun\nkönnen?\n\nMit freundlichen Grüßen\nStefan Kranz\nIT-Service Kranz\n\n-------- Weitergeleitete Nachricht --------\nVon: Sandra Vogt <s.vogt@notariat-lindner.example>\nAn: Stefan Kranz <s.kranz@it-service-kranz.example>\nBetreff: Absturz beim Öffnen von Akten\n\nHallo Herr Kranz,\nseit letzter Woche stürzt Aktenwerk bei mir und Frau Winter immer wieder ab, wenn wir eine Akte öffnen. Es kommt\n\"Aktenwerk wurde unerwartet beendet\". Das haben wir auch schon bei Aktenwerk gemeldet.\nGruß Sandra Vogt\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "genannt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Aktenwerk stürzt seit letzter Woche bei Frau Vogt und Frau Winter beim Öffnen einer Akte ab mit der Meldung \"Aktenwerk wurde unerwartet beendet\"; bereits früher gemeldet."
+   },
+   "usage": {
+    "input_tokens": 2967,
+    "output_tokens": 442
+   },
+   "duration_s": 2.84
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H3 Absender unbekannt"
+    ],
+    "match": null,
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [
+     "version"
+    ],
+    "baustein": "B4 Rückfrage"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 2967,
+  "output_tokens": 442,
+  "calls": 1
+ },
+ "error": null,
+ "case_id": "h12",
+ "repeat": 3,
+ "duration_s": 2.84,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "genannt",
+    "ok": false
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H3 Absender unbekannt"
+   ],
+   "match": null,
+   "prioritaet": "normal",
+   "eskalation": [
+    "technik"
+   ],
+   "rueckfrage": [],
+   "baustein": "B5 Technik"
+  },
+  "got_handoff": [
+   "H3 Absender unbekannt"
+  ]
+ }
+}

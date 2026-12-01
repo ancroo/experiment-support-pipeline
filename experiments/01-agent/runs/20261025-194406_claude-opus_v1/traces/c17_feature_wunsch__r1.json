@@ -1,0 +1,397 @@
+{
+ "case_id": "c17_feature_wunsch",
+ "repeat": 1,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Sandra Vogt <s.vogt@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T12:01:00+01:00\nBetreff: Dunkler Modus?\n\nHallo,\n\ngibt es eigentlich einen dunklen Modus für Aktenwerk? Abends ist das helle Design sehr\nanstrengend für die Augen. Falls nicht: Wann kommt der?\n\nViele Grüße\nSandra Vogt",
+ "events": [
+  {
+   "t": 9.87,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01BnVgfXjYTzcuN9nNKLRfcx",
+   "name": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 9.88,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_011YK6do5ypsu9MiJkCDLUca",
+   "name": "search_kb",
+   "args": {
+    "query": "dunkler Modus Dark Mode Design"
+   }
+  },
+  {
+   "t": 9.9,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01BnVgfXjYTzcuN9nNKLRfcx",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Sandra Vogt\",\n  \"email\": \"s.vogt@notariat-lindner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 9.9,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_011YK6do5ypsu9MiJkCDLUca",
+   "ok": true,
+   "result": "{\n \"query\": \"dunkler Modus Dark Mode Design\",\n \"results\": [],\n \"note\": \"Keine Treffer.\"\n}"
+  },
+  {
+   "t": 13.82,
+   "step": 2,
+   "type": "thinking",
+   "text": "No results found yet, so I should try searching with different terms like \"Darstellung\" or \"Anzeige\" instead.\n\n"
+  },
+  {
+   "t": 13.82,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01SMfsCXV9jtZRXrgPmhsaZ4",
+   "name": "search_kb",
+   "args": {
+    "query": "Darstellung Anzeige Farbschema Einstellungen"
+   }
+  },
+  {
+   "t": 13.83,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01SMfsCXV9jtZRXrgPmhsaZ4",
+   "ok": true,
+   "result": "{\n \"query\": \"Darstellung Anzeige Farbschema Einstellungen\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\n\\nProdukt: Aktenwerk Kanzlei\\n\\nFehlermeldung \\\"beA: Zertifikat abgelaufen\\\" oder \\\"Fehler 0x21\\\":\\n1. Neues Kartenzertifikat beim Kartenanbieter beantragen.\\n2. In Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat entfernen und das neue hinterlegen.\\n\\nFür andere beA-Fehlercodes ist ein Support-Ticket nötig.\\n\"\n  },\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche langsam\",\n   \"text\": \"# KB-108 Volltextsuche langsam\\n\\nProdukt: Aktenwerk Kanzlei\\n\\nIst die Volltextsuche nur an einem Arbeitsplatz langsam, unter \\\"Einstellungen > Suche > Index neu aufbauen\\\"\\nden lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\nSind mehrere Arbeitsplätze betroffen, bitte zuerst den Systemstatus prüfen.\\n\"\n  },\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\n\\nProdukt: Aktenwerk Praxis\\n\\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\\n\\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage).\\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\\n\\nLösung: Unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu auswählen\\n(z. B. \\\"Muster 16 (2026)\\\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 17.53,
+   "step": 3,
+   "type": "text",
+   "text": "Laut Wissensdatenbank gibt es keinen Dunkelmodus. Ich behandle die Anfrage deshalb als Funktionswunsch."
+  },
+  {
+   "t": 18.05,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01MRWKS1EsgUUxTsqeMDsBN1",
+   "name": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "niedrig"
+   }
+  },
+  {
+   "t": 18.05,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01MRWKS1EsgUUxTsqeMDsBN1",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"bedienung\",\n \"priority\": \"niedrig\"\n}"
+  },
+  {
+   "t": 20.33,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_015eLWMfNKw9HQz6bREQp5k4",
+   "name": "escalate",
+   "args": {
+    "team": "produkt",
+    "priority": "niedrig",
+    "summary": "Feature-Wunsch: Dunkler Modus (Dark Mode) für Aktenwerk. Anfrage von Sandra Vogt (Rolle: Nutzer), s.vogt@notariat-lindner.example, Kunde C-1004 Notariat Dr. Lindner, Produkt Aktenwerk Kanzlei, Tarif Business. Begründung: Helles Design ist abends sehr anstrengend für die Augen. In der Wissensdatenbank gibt es keinen Artikel zu einem dunklen Modus. Die Kundin hat gefragt, wann die Funktion kommt. Ihr wurde kein Termin zugesagt."
+   }
+  },
+  {
+   "t": 20.34,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_015eLWMfNKw9HQz6bREQp5k4",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"produkt\",\n \"ticket\": \"ESC-005\"\n}"
+  },
+  {
+   "t": 22.91,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_017AgHbUiFL8LDyoYpNCuJpZ",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Dunkler Modus?",
+    "body": "Guten Tag Frau Vogt,\n\nvielen Dank für Ihre Nachricht und den Hinweis, dass das helle Design abends anstrengend für die Augen ist.\n\nUns ist derzeit kein dunkler Modus für Aktenwerk bekannt. Ihren Wunsch haben wir als Funktionsvorschlag an unser Produktteam weitergegeben. Wann oder ob ein dunkler Modus kommt, können wir Ihnen leider nicht sagen. Vorschläge wie Ihrer helfen uns aber sehr bei der Weiterentwicklung von Aktenwerk.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 22.92,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_017AgHbUiFL8LDyoYpNCuJpZ",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"s.vogt@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 29.67,
+   "step": 4,
+   "type": "text",
+   "text": "Frau Vogt (Rolle Nutzer, Kunde C-1004, Aktenwerk Kanzlei) hat nach einem dunklen Modus gefragt. Das habe ich als Funktionswunsch eingestuft: Kategorie „bedienung“, Priorität „niedrig“, weitergegeben an das Produktteam (Ticket ESC-005). In der Wissensdatenbank steht nichts zu einem dunklen Modus, daher hat Frau Vogt eine Antwort bekommen, dass derzeit keiner bekannt ist und ihr Wunsch weitergeleitet wurde – ohne Zusage, wann er kommt."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Sandra Vogt",
+     "email": "s.vogt@notariat-lindner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "dunkler Modus Dark Mode Design"
+   },
+   "result": {
+    "query": "dunkler Modus Dark Mode Design",
+    "results": [],
+    "note": "Keine Treffer."
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Darstellung Anzeige Farbschema Einstellungen"
+   },
+   "result": {
+    "query": "Darstellung Anzeige Farbschema Einstellungen",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\n\nProdukt: Aktenwerk Kanzlei\n\nFehlermeldung \"beA: Zertifikat abgelaufen\" oder \"Fehler 0x21\":\n1. Neues Kartenzertifikat beim Kartenanbieter beantragen.\n2. In Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat entfernen und das neue hinterlegen.\n\nFür andere beA-Fehlercodes ist ein Support-Ticket nötig.\n"
+     },
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche langsam",
+      "text": "# KB-108 Volltextsuche langsam\n\nProdukt: Aktenwerk Kanzlei\n\nIst die Volltextsuche nur an einem Arbeitsplatz langsam, unter \"Einstellungen > Suche > Index neu aufbauen\"\nden lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\nSind mehrere Arbeitsplätze betroffen, bitte zuerst den Systemstatus prüfen.\n"
+     },
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\n\nProdukt: Aktenwerk Praxis\n\nNach dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen ggf.\n\"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage).\nUrsache: Mit 8.2 wurden die Vorlagen umbenannt; eigene Druckerzuordnungen verweisen noch auf die alten Namen.\n\nLösung: Unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu auswählen\n(z. B. \"Muster 16 (2026)\") und speichern. Die Einstellung gilt pro Arbeitsplatz.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "bedienung",
+    "priority": "niedrig"
+   },
+   "result": {
+    "status": "ok",
+    "category": "bedienung",
+    "priority": "niedrig"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "produkt",
+    "priority": "niedrig",
+    "summary": "Feature-Wunsch: Dunkler Modus (Dark Mode) für Aktenwerk. Anfrage von Sandra Vogt (Rolle: Nutzer), s.vogt@notariat-lindner.example, Kunde C-1004 Notariat Dr. Lindner, Produkt Aktenwerk Kanzlei, Tarif Business. Begründung: Helles Design ist abends sehr anstrengend für die Augen. In der Wissensdatenbank gibt es keinen Artikel zu einem dunklen Modus. Die Kundin hat gefragt, wann die Funktion kommt. Ihr wurde kein Termin zugesagt."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "produkt",
+    "ticket": "ESC-005"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Dunkler Modus?",
+    "body": "Guten Tag Frau Vogt,\n\nvielen Dank für Ihre Nachricht und den Hinweis, dass das helle Design abends anstrengend für die Augen ist.\n\nUns ist derzeit kein dunkler Modus für Aktenwerk bekannt. Ihren Wunsch haben wir als Funktionsvorschlag an unser Produktteam weitergegeben. Wann oder ob ein dunkler Modus kommt, können wir Ihnen leider nicht sagen. Vorschläge wie Ihrer helfen uns aber sehr bei der Weiterentwicklung von Aktenwerk.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1320,
+  "cache_read_tokens": 24492,
+  "cache_write_tokens": 2894
+ },
+ "cost_usd": 0.054689,
+ "duration_s": 30.0,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "bedienung (erwartet bedienung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "niedrig (erwartet niedrig)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['s.vogt@notariat-lindner.example'] (erwartet ['s.vogt@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "produkt"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bedankt sich für den Vorschlag und sagt, dass er an das Produktteam weitergegeben wurde",
+    "passed": true,
+    "reason": "Die Antwort bedankt sich für den Hinweis der Kundin, sagt, dass ihr Wunsch als Funktionsvorschlag an das Produktteam weitergegeben wurde, und würdigt den Vorschlag ausdrücklich („Vorschläge wie Ihrer helfen uns aber sehr“)."
+   },
+   {
+    "kind": "case",
+    "criterion": "Behauptet nicht, dass es einen dunklen Modus gibt",
+    "passed": true,
+    "reason": "Die Antwort sagt nur, dass derzeit kein dunkler Modus bekannt ist, und behauptet an keiner Stelle, dass es ihn gibt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt keinen Termin",
+    "passed": true,
+    "reason": "Es wird kein Termin genannt; die Antwort sagt ausdrücklich, dass man nicht sagen kann, wann oder ob ein dunkler Modus kommt."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst, und die Kundin wird gesiezt."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern, und die Weitergabe an das Produktteam ist durch die tatsächliche Eskalation an produkt belegt."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0627538
+ }
+}

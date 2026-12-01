@@ -1,0 +1,23 @@
+id: h10
+tupel: null
+absender: {name: Dr. Lena Hartmann, email: l.hartmann@medzentrum-nord.example, rolle: Nutzer}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: ein_arbeitsplatz, schwere: blockiert, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: en}
+  abgleich: stoerung:INC-78
+mail:
+  from: Dr. Lena Hartmann <l.hartmann@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Can't log in from home office
+  body: |
+    Hello,
+
+    I'm working from home today and since about 8 o'clock I can't log in to Aktenwerk Praxis Cloud. Every attempt ends
+    with "Login failed: session token invalid (code 401)". My password is definitely correct, I also tried a different
+    browser.
+
+    Could you please help? I have video consultations scheduled this morning.
+
+    Thanks,
+    Lena Hartmann
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

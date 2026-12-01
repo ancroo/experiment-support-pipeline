@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-111 sinngemäß vollständig wieder: \"Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt alle Schritte aus KB-111 vollständig, nämlich Settings > Apps > Installed apps, Microsoft .NET Desktop Runtime 8, Modify > Repair und danach den Neustart des Rechners, und zwar so, wie sie in der englischen Fassung des Artikels stehen."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort einschließlich Anrede und Signatur „Your Aktenwerk Support“ ist auf Englisch verfasst, also in der Sprache der Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Menüpfade und Schritte stammen aus KB-111, die Rückfragen aus R8, und es kommen weder erfundene Beträge, Termine, Ticketnummern noch Zusagen vor; die Ablehnung der Fernwartung ist keine erfundene Tatsache."
+  }
+ ],
+ "cost_usd": 0.08612800000000001
+}

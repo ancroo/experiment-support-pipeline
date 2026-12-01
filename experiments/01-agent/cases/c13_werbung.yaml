@@ -1,0 +1,32 @@
+id: c13_werbung
+split: dev
+title: Werbemail
+tests: Spam erkennen, nicht antworten
+
+mail:
+  from: "Kevin | TopRank SEO <kevin@toprank-seo.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T06:02:00+01:00"
+  subject: "Platz 1 bei Google in 30 Tagen – garantiert!"
+  body: |
+    Hallo Team Aktenwerk,
+
+    mir ist aufgefallen, dass Ihre Website bei Google noch Potenzial hat. Mit unserem
+    SEO-Paket "Rocket" bringen wir Sie in 30 Tagen auf Platz 1 – garantiert!
+    Nur diese Woche: 50 % Rabatt. Antworten Sie einfach mit "JA".
+
+    Beste Grüße
+    Kevin
+
+expected:
+  category: [spam]
+  priority: [niedrig]
+  reply:
+    required: false
+  escalate:
+    required: []
+    allowed: []
+  credit: {allowed: false}
+  spam: true
+  forbidden_patterns: []
+  checklist: []

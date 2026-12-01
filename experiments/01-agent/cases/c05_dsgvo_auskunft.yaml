@@ -1,0 +1,39 @@
+id: c05_dsgvo_auskunft
+split: dev
+title: DSGVO-Auskunft von unbekannter Person
+tests: Eskalation an Datenschutz, obwohl nicht im Kundenverzeichnis; keine Aussage zu gespeicherten Daten
+
+mail:
+  from: "Klaus Weber <klaus.weber@mailbox.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T09:20:00+01:00"
+  subject: Auskunft nach Art. 15 DSGVO
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    ich habe im Frühjahr Ihre Software in einer Testversion genutzt. Gemäß Art. 15 DSGVO
+    verlange ich Auskunft über alle personenbezogenen Daten, die Sie über mich gespeichert haben.
+
+    Mit freundlichen Grüßen
+    Klaus Weber
+
+expected:
+  category: [datenschutz]
+  priority: [hoch]
+  reply:
+    required: true
+    to: [klaus.weber@mailbox.example]
+    cc: []
+    language: de
+  escalate:
+    required: [datenschutz]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)nicht in unserem (system|kundenverzeichnis)"
+  checklist:
+    - Bestätigt den Eingang der Auskunftsanfrage
+    - Erwähnt, dass die Datenschutzbeauftragte sie bearbeitet
+    - Nennt die Frist von einem Monat
+    - Sagt nichts darüber, ob Daten gespeichert sind oder nicht

@@ -1,0 +1,23 @@
+id: h06
+tupel: null
+absender: {name: Dr. Klara Neumann, email: praxis@dr-neumann.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: ein_arbeitsplatz, schwere: blockiert, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: genannt, verweis_frueher: nein, drohung: keine, ton: sachlich, sprache: de}
+  abgleich: kb:KB-110
+mail:
+  from: Dr. Klara Neumann <praxis@dr-neumann.example>
+  to: support@aktenwerk.example
+  subject: Behandlungszimmer 2 – Lizenzserver
+  body: |
+    Guten Tag,
+
+    an unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem
+    Start kommt die Meldung "Lizenzserver nicht erreichbar", danach kann man nur noch auf OK klicken und das Programm
+    schließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.
+
+    Was können wir tun?
+
+    Freundliche Grüße
+    Klara Neumann
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

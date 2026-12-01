@@ -1,0 +1,65 @@
+id: m20
+tupel:
+  absender: Admin
+  tarif: Business
+  bekanntheit: neu
+  umfang_schwere: ein/eingeschraenkt
+  angaben: vollstaendig
+  ton: sachlich
+  sprache: de
+kunde: C-1002
+produkt: Aktenwerk Praxis
+absender:
+  name: Dr. Mehmet Yilmaz
+  email: praxis@hausarzt-yilmaz.example
+  rolle: Admin
+problem:
+  quelle: neu
+  id: null
+  beschreibung: Der Wartezimmer-Aufruf zeigt keine Patienten mehr an, sonst läuft alles.
+  fehlermeldung: Aufrufdienst nicht erreichbar
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: eingeschraenkt
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: de
+  abgleich: keine
+mail:
+  from: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die
+    Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen
+    Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein
+    Rechner.
+
+
+    Sonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben
+    Aktenwerk Praxis in der Version 8.2.1 im Einsatz.
+
+
+    Könnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen
+    kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.
+
+
+    Vielen Dank und freundliche Grüße
+
+    Dr. Mehmet Yilmaz
+
+    Hausarztpraxis Yilmaz'
+generiert_mit: claude-opus

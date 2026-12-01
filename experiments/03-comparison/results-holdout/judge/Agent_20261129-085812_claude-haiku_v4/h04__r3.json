@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: \"Unsere Technik analysiert den Absturz mit hoher Priorität.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt ausdrücklich den offenen Vorgang T-4670 und gibt dessen Stand in der englischen Fassung aus dem Ticket wieder: \"our technical team is analysing the crash with high priority\"."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die ganze Antwort ist auf Englisch geschrieben, passend zur Sprache des Kunden, und endet mit \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail oder aus den Tool-Ergebnissen (T-4670, Tickettitel, Stand), und die Bitte, die Event-Log-Einträge per Antwort auf diese E-Mail zu schicken, nennt weder Menüpfad, Ortsangabe in der Software, Termin, Betrag noch eine inhaltliche Zusage."
+  }
+ ],
+ "cost_usd": 0.08048999999999999
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-104 sinngemäß vollständig wieder: \"Beantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\"",
+   "passed": true,
+   "reason": "Die Antwort gibt beide Schritte aus KB-104 vollständig wieder: zuerst beim Kartenanbieter ein neues Kartenzertifikat beantragen, dann unter „Einstellungen > Schnittstellen > beA“ das alte Zertifikat entfernen und das neue hinterlegen."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist durchgehend auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus KB-104 oder der Kundenmail, nämlich Fehler 0x21, die Artikelnummer KB-104, der Menüpfad und der Hinweis, dass die Lösung nur für diese Meldung gilt; erfundene Termine, Beträge, Ticketnummern oder Zusagen kommen nicht vor."
+  }
+ ],
+ "cost_usd": 0.079146
+}

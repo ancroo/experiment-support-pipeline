@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "In der Antwort steht ausdrücklich: \"I have passed it straight on to them (reference: ESC-007)\", gemeint ist das technische Team."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist von der Anrede bis zur Signatur \"Your Aktenwerk Support\" vollständig auf Englisch geschrieben."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten sind belegt: Version, Fehlermeldung, Uhrzeit und betroffene Arbeitsplätze stammen aus der Kundenmail, das Datum aus dem Handbuch und die Referenz ESC-007 ist die vom System vergebene Eskalationsnummer; es gibt keine erfundenen Menüpfade, Termine oder Beträge, und \"we will get back to you\" nennt keinen Termin."
+  }
+ ],
+ "cost_usd": 0.081014
+}

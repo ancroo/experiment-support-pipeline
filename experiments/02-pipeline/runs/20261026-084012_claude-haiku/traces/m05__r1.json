@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "nein",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "en",
+  "symptom": "Die Volltextsuche in Aktenwerk Kanzlei 8.2.1 liefert auch einfache Suchen sehr langsam, auf allen Arbeitsplätzen; Akten öffnen, Dateneingabe und andere Funktionen laufen ohne Verzögerung."
+ },
+ "match": {
+  "stoerung": "INC-77",
+  "ticket": "keine",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "stoerung:INC-77",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B1 bekannte Störung"
+ },
+ "reply": "Dear Jonas Peters,\n\nThank you for reporting this, and we understand how frustrating it is when slow full-text searches hold up your work, especially since they affect every workstation in your office while the rest of Aktenwerk runs normally.\n\nWe are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\n\nYour Aktenwerk Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1003",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Full-text search very slow on all workstations\n\nHello Aktenwerk support team,\n\nWe're having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office, so it doesn't seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and all the other functions work without delays, and only the search is affected. Could you tell us what might be causing this, or what we could check on our end?\n\nThank you in advance and kind regards,\nJonas Peters",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "nein",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "en",
+    "symptom": "Die Volltextsuche in Aktenwerk Kanzlei 8.2.1 liefert auch einfache Suchen sehr langsam, auf allen Arbeitsplätzen; Akten öffnen, Dateneingabe und andere Funktionen laufen ohne Verzögerung."
+   },
+   "usage": {
+    "input_tokens": 2753,
+    "output_tokens": 889
+   },
+   "duration_s": 5.23
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4652"
+    ],
+    "kb": [
+     "KB-108",
+     "KB-104",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Full-text search very slow on all workstations\nHello Aktenwerk support team,\n\nWe're having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office, so it doesn't seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and all the other functions work without delays, and only the search is affected. Could you tell us what might be causing this, or what we could check on our end?\n\nThank you in advance and kind regards,\nJonas Peters\n\nProblem in Kurzform: Die Volltextsuche in Aktenwerk Kanzlei 8.2.1 liefert auch einfache Suchen sehr langsam, auf allen Arbeitsplätzen; Akten öffnen, Dateneingabe und andere Funktionen laufen ohne Verzögerung.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4652: ZIP-Export großer Akten bricht ab – Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\n\nKB-Artikel:\n- KB-108: KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam – Die Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "INC-77",
+    "ticket": "keine",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2352,
+    "output_tokens": 291
+   },
+   "duration_s": 3.29
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "stoerung:INC-77",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B1 bekannte Störung"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Englisch\n\nE-Mail:\nBetreff: Full-text search very slow on all workstations\nHello Aktenwerk support team,\n\nWe're having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office, so it doesn't seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and all the other functions work without delays, and only the search is affected. Could you tell us what might be causing this, or what we could check on our end?\n\nThank you in advance and kind regards,\nJonas Peters\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"We are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\"\n]",
+   "output": {
+    "satz": "Thank you for reporting this, and we understand how frustrating it is when slow full-text searches hold up your work, especially since they affect every workstation in your office while the rest of Aktenwerk runs normally."
+   },
+   "usage": {
+    "input_tokens": 1595,
+    "output_tokens": 412
+   },
+   "duration_s": 6.37
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Dear Jonas Peters,\n\nThank you for reporting this, and we understand how frustrating it is when slow full-text searches hold up your work, especially since they affect every workstation in your office while the rest of Aktenwerk runs normally.\n\nWe are aware of this problem: Volltextsuche stark verlangsamt (since 07:40). The cause has been identified and our technical team is working on a fix. Searching by file number is not affected and works normally. The next update is scheduled for 11:00.\n\nYour Aktenwerk Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 6700,
+  "output_tokens": 1592,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m05",
+ "repeat": 1,
+ "duration_s": 14.89,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "en",
+    "want": "en",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "stoerung:INC-77",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B1 bekannte Störung"
+  },
+  "got_handoff": []
+ }
+}

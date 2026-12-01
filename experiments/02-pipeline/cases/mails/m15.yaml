@@ -1,0 +1,61 @@
+id: m15
+tupel:
+  absender: Nutzer
+  tarif: Business
+  bekanntheit: neu
+  umfang_schwere: mehrere/eingeschraenkt
+  angaben: vollstaendig
+  ton: veraergert
+  sprache: en
+kunde: C-1004
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Sandra Vogt
+  email: s.vogt@notariat-lindner.example
+  rolle: Nutzer
+problem:
+  quelle: neu
+  id: null
+  beschreibung: Im Fristenkalender werden alle Fristen doppelt angezeigt.
+  fehlermeldung: Kalendersynchronisation fehlgeschlagen (0x5A)
+angaben:
+- version
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: eingeschraenkt
+    angabe_version: genannt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: keine
+    ton: veraergert
+    sprache: en
+  abgleich: keine
+mail:
+  from: Sandra Vogt <s.vogt@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Fristenkalender shows every deadline twice – all workstations affected
+  body: 'Hello,
+
+
+    since around 8 o''clock this morning, every single deadline in the Fristenkalender in Aktenwerk Kanzlei shows up twice,
+    and frankly this is the last thing we need on a Monday. This isn''t just one computer. It''s happening on every workstation
+    in our office, so my colleagues and I are all looking at the same mess. Whenever the calendar loads we get the message
+    "Kalendersynchronisation fehlgeschlagen (0x5A)", and after that the duplicates appear. The rest of Aktenwerk works fine
+    and we can open and edit files as usual. Only the deadline calendar is broken, and it has also become really slow. We''re
+    on version 8.2.1. In a notary''s office we depend on that calendar being correct, and right now we have to check every
+    deadline by hand to work out which entries are real, which is incredibly frustrating and takes up our whole morning. Please
+    look into this as soon as possible and tell us how to fix it.
+
+
+    Kind regards,
+
+    Sandra Vogt
+
+    Notariat Lindner'
+generiert_mit: claude-opus

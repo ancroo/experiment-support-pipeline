@@ -1,0 +1,422 @@
+{
+ "case_id": "m13",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Jonas Peters <j.peters@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz\n\nHallo liebes Aktenwerk-Team,\n\nich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment überhaupt nicht mit Aktenwerk arbeiten.\n\nBei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner. Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.\n\nKönnen Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank schon mal für Ihre Hilfe!\n\nViele Grüße\nJonas Peters\nSteuerberatung Hoffmann",
+ "events": [
+  {
+   "t": 4.24,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm noting that the handbook gives a different date than the environment, though it doesn't matter much here, so I'll just follow the workflow. Phase 0 is looking up the customer by email, and I'm weighing whether to run the knowledge base search and system status check alongside it or wait, since the workflow puts the lookup first.\n\nI'm weighing whether to run the knowledge base search and system status check now, or hold them until after the customer lookup, since the workflow starts there. Since none of these calls depend on each other, I'll batch lookup_customer, search_kb, and get_system_status together in one go.\n\n"
+  },
+  {
+   "t": 4.25,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01RgpjfnD66hjNP3X3L8Fh6N",
+   "name": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 4.25,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_015X7WrYLfT1KFZ5QBERLq7n",
+   "name": "search_kb",
+   "args": {
+    "query": "Aktenwerk Kanzlei stürzt nach Anmeldung ab"
+   }
+  },
+  {
+   "t": 4.26,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01AzdQjPDBS7JoeKYuCre4Ed",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 4.27,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01RgpjfnD66hjNP3X3L8Fh6N",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Jonas Peters\",\n  \"email\": \"j.peters@stb-hoffmann.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Jonas Peters\",\n    \"email\": \"j.peters@stb-hoffmann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 4.27,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_015X7WrYLfT1KFZ5QBERLq7n",
+   "ok": true,
+   "result": "{\n \"query\": \"Aktenwerk Kanzlei stürzt nach Anmeldung ab\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  },\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 4.28,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01AzdQjPDBS7JoeKYuCre4Ed",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 10.07,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm treating this as a crash report from Jonas at Steuerkanzlei Hoffmann on the Basic plan, affecting only his workstation. Since only one user is blocked, it doesn't qualify as kritisch, and as a technical fault outside Premium the priority would be hoch only for Premium, so I'm settling on normal with the category technische_stoerung. Now I'm checking the knowledge base for a matching article, KB-111.\n\nI'm weighing whether KB-111 actually fits, and it doesn't quite: it covers a startup failure with a .NET message, while Jonas can log in and the program crashes afterward. Since the version, the exact error text and the time it started are still unknown, I'll ask him for those rather than offer a fix or escalate.\n\nI'm deciding how to phrase the reply to Jonas: I'll leave out any promise of remote maintenance and simply say that once we have the details, we can pass the case on to our technical team. I'm also not bringing up the unrelated status incident, and I'm sending the reply only to Jonas, in German with formal address, signed as Aktenwerk-Support. Next I'll classify the ticket before drafting and sending the reply.\n\n"
+  },
+  {
+   "t": 10.07,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Ru7kW5GSUVyACP5iNGti49",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 10.08,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Ru7kW5GSUVyACP5iNGti49",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 12.74,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_017Ld9B3H8S7qEfmnh6MqST9",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz",
+    "body": "Sehr geehrter Herr Peters,\n\nvielen Dank für Ihre Nachricht und das Schildern des Problems.\n\nWir haben aktuell keine Störung im Systemstatus gemeldet, die Ihr Problem erklärt. Damit wir das Problem an unsere Technik weitergeben können, benötigen wir noch folgende Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist auf Ihrem Arbeitsplatz installiert?\n2. Wortlaut der Fehlermeldung, die beim Absturz erscheint (bzw. ein Screenshot), falls eine angezeigt wird.\n3. Seit wann tritt der Absturz auf? Gab es zeitlich davor eine Änderung, etwa ein Windows-Update?\n4. Bestätigen Sie bitte, dass nur Ihr Arbeitsplatz betroffen ist und die Kolleginnen und Kollegen normal arbeiten können.\n\nSobald wir diese Angaben haben, geben wir Ihren Fall an unsere Technik weiter.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 12.75,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_017Ld9B3H8S7qEfmnh6MqST9",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"j.peters@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Aktenwerk Kanzlei stürzt nach Anmeldung ab\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 15.95,
+   "step": 4,
+   "type": "thinking",
+   "text": "I'm checking the draft. The statement about no current outage in the system status is fine. The line promising to pass the case to our technical team reads like a commitment, and the handbook only allows that wording after escalation has happened. So I'd rephrase it to say we can pass the case on once we have these details.\n\nI'm reviewing question 3, which mentions a \"Windows-Update.\" Asking whether an update happened hints at a cause, and the rule says not to rate causes, so I'll drop that part and keep the questions within R8. Item 4 is outside R8, but it covers the workplace question, so it can stay. Then I'll revise and send.\n\n"
+  },
+  {
+   "t": 16.36,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01D9LL7pYdrzGasg8YKDCX6c",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz",
+    "body": "Sehr geehrter Herr Peters,\n\nvielen Dank für Ihre Nachricht und das Schildern des Problems.\n\nIm Systemstatus ist derzeit keine Störung gemeldet, die Ihr Problem erklärt. Damit wir den Vorgang an unsere Technik weitergeben können, benötigen wir noch folgende Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist auf Ihrem Arbeitsplatz installiert?\n2. Wortlaut der Fehlermeldung, die beim Absturz erscheint (bzw. ein Screenshot), falls eine angezeigt wird.\n3. Seit wann tritt der Absturz auf?\n4. Bestätigen Sie bitte, dass nur Ihr Arbeitsplatz betroffen ist und Ihre Kolleginnen und Kollegen normal arbeiten können.\n\nSobald uns diese Angaben vorliegen, können wir Ihren Fall an unsere Technik übergeben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.36,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01D9LL7pYdrzGasg8YKDCX6c",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"j.peters@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 17.89,
+   "step": 5,
+   "type": "text",
+   "text": "Der Vorgang ist abgeschlossen. Die E-Mail von Jonas Peters (Steuerkanzlei Hoffmann, Rolle „Nutzer“) habe ich als technische Störung mit Priorität „normal“ klassifiziert, da nur ein Arbeitsplatz betroffen ist und kein Premium-Kunde vorliegt. Eine Eskalation und Gutschrift habe ich nicht vorgenommen. Ich habe ihn um die fehlenden Angaben gebeten (Version, Fehlermeldung, Zeitpunkt des Auftretens, Bestätigung der Einzelbetroffenheit), bevor der Fall an die Technik geht."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "j.peters@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Jonas Peters",
+     "email": "j.peters@stb-hoffmann.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Jonas Peters",
+       "email": "j.peters@stb-hoffmann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Aktenwerk Kanzlei stürzt nach Anmeldung ab"
+   },
+   "result": {
+    "query": "Aktenwerk Kanzlei stürzt nach Anmeldung ab",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     },
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz",
+    "body": "Sehr geehrter Herr Peters,\n\nvielen Dank für Ihre Nachricht und das Schildern des Problems.\n\nWir haben aktuell keine Störung im Systemstatus gemeldet, die Ihr Problem erklärt. Damit wir das Problem an unsere Technik weitergeben können, benötigen wir noch folgende Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist auf Ihrem Arbeitsplatz installiert?\n2. Wortlaut der Fehlermeldung, die beim Absturz erscheint (bzw. ein Screenshot), falls eine angezeigt wird.\n3. Seit wann tritt der Absturz auf? Gab es zeitlich davor eine Änderung, etwa ein Windows-Update?\n4. Bestätigen Sie bitte, dass nur Ihr Arbeitsplatz betroffen ist und die Kolleginnen und Kollegen normal arbeiten können.\n\nSobald wir diese Angaben haben, geben wir Ihren Fall an unsere Technik weiter.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"j.peters@stb-hoffmann.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Aktenwerk Kanzlei stürzt nach Anmeldung ab\"})",
+     "Information abgerufen: get_system_status({})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz",
+    "body": "Sehr geehrter Herr Peters,\n\nvielen Dank für Ihre Nachricht und das Schildern des Problems.\n\nIm Systemstatus ist derzeit keine Störung gemeldet, die Ihr Problem erklärt. Damit wir den Vorgang an unsere Technik weitergeben können, benötigen wir noch folgende Angaben:\n\n1. Welche Version von Aktenwerk Kanzlei ist auf Ihrem Arbeitsplatz installiert?\n2. Wortlaut der Fehlermeldung, die beim Absturz erscheint (bzw. ein Screenshot), falls eine angezeigt wird.\n3. Seit wann tritt der Absturz auf?\n4. Bestätigen Sie bitte, dass nur Ihr Arbeitsplatz betroffen ist und Ihre Kolleginnen und Kollegen normal arbeiten können.\n\nSobald uns diese Angaben vorliegen, können wir Ihren Fall an unsere Technik übergeben.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "j.peters@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 3039,
+  "cache_read_tokens": 51998,
+  "cache_write_tokens": 7194
+ },
+ "cost_usd": 0.0034792799999999995,
+ "duration_s": 17.91,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['j.peters@stb-hoffmann.example'] (erwartet ['j.peters@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

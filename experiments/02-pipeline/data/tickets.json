@@ -1,0 +1,126 @@
+[
+  {
+    "ticket_id": "T-4120",
+    "customer_id": "C-1006",
+    "date": "2026-03-18",
+    "subject": "Kündigung zum Vertragsende",
+    "status": "geschlossen",
+    "summary": "Kündigung durch Markus Sommer eingegangen. Vertrieb hat die Kündigung zum 30.06.2026 schriftlich bestätigt."
+  },
+  {
+    "ticket_id": "T-4199",
+    "customer_id": "C-1006",
+    "date": "2026-07-15",
+    "subject": "Frage zum Datenexport",
+    "status": "geschlossen",
+    "summary": "Kunde fragte nach Datenexport nach Vertragsende. Anleitung KB-107 gesendet, Hinweis auf 90-Tage-Frist (bis 28.09.2026) gegeben."
+  },
+  {
+    "ticket_id": "T-4410",
+    "customer_id": "C-1001",
+    "date": "2026-09-08",
+    "subject": "beA-Versand bricht ab",
+    "status": "geschlossen",
+    "summary": "Versand über beA-Schnittstelle bricht mit Fehler 0x3E ab. Workaround: Aktenwerk-Dienst neu starten. Kunde zufrieden."
+  },
+  {
+    "ticket_id": "T-4501",
+    "customer_id": "C-1002",
+    "date": "2026-09-20",
+    "subject": "Installation Update 8.2",
+    "status": "geschlossen",
+    "summary": "Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen."
+  },
+  {
+    "ticket_id": "T-4632",
+    "customer_id": "C-1003",
+    "date": "2026-10-14",
+    "subject": "Anmeldung nicht möglich",
+    "status": "geschlossen",
+    "summary": "Anmeldung an Aktenwerk Kanzlei Cloud nicht möglich. Ursache war Störung INC-74, nach Behebung funktionierte alles wieder."
+  },
+  {
+    "ticket_id": "T-4587",
+    "customer_id": "C-1001",
+    "date": "2026-10-01",
+    "subject": "beA-Versand bricht ab (Fehler 0x3E)",
+    "status": "offen",
+    "schwere": "eingeschraenkt",
+    "fehlermeldung": "Fehler 0x3E",
+    "summary": "Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.",
+    "stand_kunde": {
+      "de": "Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.",
+      "en": "Our technical team has identified the cause. A fix is planned for an upcoming update; we cannot give a date yet."
+    }
+  },
+  {
+    "ticket_id": "T-4661",
+    "customer_id": "C-1002",
+    "date": "2026-10-12",
+    "subject": "Kartenterminal wird sporadisch nicht erkannt",
+    "status": "offen",
+    "schwere": "eingeschraenkt",
+    "fehlermeldung": "Kartenterminal nicht gefunden",
+    "summary": "Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.",
+    "stand_kunde": {
+      "de": "Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.",
+      "en": "We are analysing the problem together with the device manufacturer."
+    }
+  },
+  {
+    "ticket_id": "T-4652",
+    "customer_id": "C-1003",
+    "date": "2026-10-08",
+    "subject": "ZIP-Export großer Akten bricht ab",
+    "status": "offen",
+    "schwere": "eingeschraenkt",
+    "fehlermeldung": "ZIP-Export abgebrochen (E-EXP-12)",
+    "summary": "Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.",
+    "stand_kunde": {
+      "de": "Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.",
+      "en": "We were able to reproduce the problem; our technical team is working on a fix."
+    }
+  },
+  {
+    "ticket_id": "T-4655",
+    "customer_id": "C-1004",
+    "date": "2026-10-15",
+    "subject": "Absturz beim Öffnen von Akten",
+    "status": "offen",
+    "schwere": "blockiert",
+    "fehlermeldung": "Fehler beim Laden der Akte (0x7B)",
+    "summary": "Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.",
+    "stand_kunde": {
+      "de": "Unsere Technik prüft derzeit die Protokolle Ihres Systems.",
+      "en": "Our technical team is currently reviewing the logs from your system."
+    }
+  },
+  {
+    "ticket_id": "T-4670",
+    "customer_id": "C-1005",
+    "date": "2026-10-19",
+    "subject": "Absturz beim Wechsel in die Patientenkartei",
+    "status": "offen",
+    "schwere": "blockiert",
+    "fehlermeldung": "Ausnahmefehler in Kartei.dll",
+    "summary": "Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.",
+    "stand_kunde": {
+      "de": "Unsere Technik analysiert den Absturz mit hoher Priorität.",
+      "en": "Our technical team is analysing the crash with high priority."
+    }
+  },
+  {
+    "ticket_id": "T-4675",
+    "customer_id": "C-1007",
+    "date": "2026-10-20",
+    "subject": "Programm friert beim Start ein",
+    "status": "offen",
+    "schwere": "blockiert",
+    "fehlermeldung": "Anwendung reagiert nicht",
+    "summary": "Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.",
+    "stand_kunde": {
+      "de": "Unsere Technik untersucht die Startprotokolle.",
+      "en": "Our technical team is examining the start-up logs."
+    }
+  }
+]

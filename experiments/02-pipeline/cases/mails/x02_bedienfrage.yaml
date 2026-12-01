@@ -1,0 +1,30 @@
+id: x02_bedienfrage
+tupel: null
+absender:
+  name: Lisa Ott
+  email: l.ott@hausarzt-yilmaz.example
+  rolle: Nutzer
+wahrheit:
+  merkmale:
+    familie: anderes
+  abgleich: null
+mail:
+  from: Lisa Ott <l.ott@hausarzt-yilmaz.example>
+  to: support@aktenwerk.example
+  subject: Patientenakte als PDF exportieren – wie geht das?
+  body: 'Hallo liebes Aktenwerk-Team,
+
+
+    ich habe eine kurze Frage zu Aktenwerk Praxis: Wie kann ich eine Patientenakte als PDF exportieren? Ein Patient möchte
+    eine Kopie seiner Unterlagen haben, und ich finde einfach nicht, wo das im Programm geht. Ich habe mich schon durch die
+    Menüs geklickt, bin aber nicht fündig geworden – wahrscheinlich übersehe ich nur etwas. Ansonsten läuft bei uns alles
+    problemlos, es geht wirklich nur ums Wie. Über eine kurze Anleitung, gern auch Schritt für Schritt, würde ich mich sehr
+    freuen.
+
+
+    Vielen Dank schon mal und viele Grüße
+
+    Lisa Ott
+
+    Hausarztpraxis Yilmaz'
+generiert_mit: claude-opus

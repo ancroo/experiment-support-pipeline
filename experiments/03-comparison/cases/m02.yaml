@@ -1,0 +1,55 @@
+id: m02
+split: dev
+title: B2 bekanntes Ticket, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: 'Schon wieder: ZIP-Export großer Akten bricht ab'
+  body: 'Guten Tag,
+
+
+    ich muss mich leider erneut wegen des ZIP-Exports in Aktenwerk Kanzlei melden, denn das Problem ist wieder da, obwohl
+    wir es Ihnen schon einmal gemeldet haben. Sobald wir eine größere Akte als ZIP exportieren wollen, bricht der Vorgang
+    einfach mittendrin ab, und am Ende haben wir keine brauchbare Datei. Das passiert nicht nur bei einer Kollegin, sondern
+    bei uns allen in der Kanzlei, also an jedem Arbeitsplatz. Ansonsten läuft Aktenwerk ganz normal, wir können Mandate bearbeiten,
+    Dokumente öffnen und alles andere machen – nur dieser Export streikt. Ehrlich gesagt bin ich ziemlich frustriert, weil
+    wir die Akten dann umständlich in Einzelteilen exportieren müssen und dabei jedes Mal wertvolle Zeit verlieren. Ich hatte
+    eigentlich gedacht, das Thema wäre nach unserer letzten Meldung erledigt. Bitte kümmern Sie sich diesmal so darum, dass
+    der Export großer Akten dauerhaft zuverlässig funktioniert.
+
+
+    Mit freundlichen Grüßen
+
+    Petra Hoffmann
+
+    Steuerberatung Hoffmann'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - p.hoffmann@stb-hoffmann.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Verweist auf den bestehenden Vorgang T-4652 und gibt dessen Stand wieder: "Wir konnten das Problem nachstellen, die Technik
+    arbeitet an einer Korrektur."'
+pipeline_expected:
+  handoff: []
+  match: ticket:T-4652
+  prioritaet: normal
+  eskalation: []
+  rueckfrage: []
+  baustein: B2 bekanntes Ticket

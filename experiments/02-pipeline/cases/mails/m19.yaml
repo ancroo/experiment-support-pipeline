@@ -1,0 +1,59 @@
+id: m19
+tupel:
+  absender: Nutzer
+  tarif: Business
+  bekanntheit: neu
+  umfang_schwere: ein/eingeschraenkt
+  angaben: teilweise
+  ton: kuendigungsandrohung
+  sprache: de
+kunde: C-1004
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Sandra Vogt
+  email: s.vogt@notariat-lindner.example
+  rolle: Nutzer
+problem:
+  quelle: neu
+  id: null
+  beschreibung: Im Fristenkalender werden alle Fristen doppelt angezeigt.
+  fehlermeldung: Kalendersynchronisation fehlgeschlagen (0x5A)
+angaben:
+- fehlermeldung
+- seit_wann
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: eingeschraenkt
+    angabe_version: fehlt
+    angabe_fehlermeldung: genannt
+    angabe_seit_wann: genannt
+    verweis_frueher: nein
+    drohung: kuendigung
+    ton: veraergert
+    sprache: de
+  abgleich: keine
+mail:
+  from: Sandra Vogt <s.vogt@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Fristenkalender zeigt alle Fristen doppelt – so kann ich nicht arbeiten
+  body: 'Guten Tag,
+
+
+    seit heute Morgen gegen 8 Uhr steht in meinem Fristenkalender in Aktenwerk Kanzlei jede einzelne Frist doppelt drin, und
+    dazu kommt ständig die Meldung „Kalendersynchronisation fehlgeschlagen (0x5A)“. Der Kalender selbst ist außerdem quälend
+    langsam geworden. Der Rest von Aktenwerk läuft normal, also Akten, Dokumente und so weiter, nur eben der Fristenkalender
+    nicht. Meine Kolleginnen haben das Problem an ihren Rechnern übrigens nicht, es betrifft nur meinen Arbeitsplatz. In einem
+    Notariat sind Fristen aber nun mal das Wichtigste, und ich habe keine Lust, jeden Eintrag von Hand zu prüfen, ob er echt
+    ist oder nur ein Duplikat. Ich erwarte, dass sich heute noch jemand darum kümmert. Wenn das so weitergeht, werde ich unserem
+    Chef ganz offen empfehlen, den Vertrag zu kündigen und zu einem anderen Anbieter zu wechseln.
+
+
+    Mit freundlichen Grüßen
+
+    Sandra Vogt
+
+    Notariat Lindner'
+generiert_mit: claude-opus

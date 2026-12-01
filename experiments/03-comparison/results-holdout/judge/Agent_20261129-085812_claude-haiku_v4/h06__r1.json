@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Gibt die Lösung aus KB-110 sinngemäß vollständig wieder: \"Prüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\"",
+   "passed": true,
+   "reason": "Die Antwort fordert ausdrücklich auf, die Netzwerkverbindung des Rechners im Behandlungszimmer 2 zum Praxisserver zu prüfen, und gibt damit die Lösung aus KB-110 vollständig wieder."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist komplett auf Deutsch geschrieben und siezt die Kundin."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort nennt nur KB-110, die Fehlermeldung aus der Kundenmail und die Aussage, dass keine Störung des Lizenzservers bekannt ist; diese Aussage deckt sich mit dem Systemstatus, denn INC-78 betrifft nur die Cloud-Anmeldung, und Beträge, Termine, Menüpfade oder Zusagen werden nicht erfunden."
+  }
+ ],
+ "cost_usd": 0.07576200000000001
+}

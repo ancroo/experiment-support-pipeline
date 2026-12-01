@@ -1,0 +1,415 @@
+{
+ "case_id": "m06",
+ "repeat": 2,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: James O'Connor <it@medzentrum-nord.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich\n\nHallo zusammen,\n\nseit gestern Abend das Windows-Update durchgelaufen ist, lässt sich Aktenwerk Praxis an meinem Rechner nicht mehr starten. Jedes Mal kommt nur die Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\", dann ist Schluss. Ich kann damit überhaupt nicht arbeiten, nicht einmal eine Akte öffnen. Das ist gerade am Wochenanfang wirklich ärgerlich.\n\nDie anderen Arbeitsplätze bei uns laufen ganz normal, betroffen ist nur mein eigener Rechner. Ehrlich gesagt verstehe ich nicht, warum ein ganz normales Windows-Update die Software so lahmlegen kann. Bitte melden Sie sich so schnell wie möglich und sagen Sie mir, wie ich das wieder hinbekomme.\n\nMit freundlichen Grüßen\nJames O'Connor\nIT, Medizinisches Zentrum Nord",
+ "events": [
+  {
+   "t": 5.03,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01YTU1vnviEP5MJitfFU4uUy",
+   "name": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   }
+  },
+  {
+   "t": 5.04,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01SMxpnMD2HKwGDthGFmYVPd",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 5.05,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01YTU1vnviEP5MJitfFU4uUy",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"James O'Connor\",\n  \"email\": \"it@medzentrum-nord.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1005\",\n  \"name\": \"MedZentrum Nord MVZ\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Premium\",\n  \"users\": 40,\n  \"monthly_fee_eur\": 3560,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2028-06-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"en\",\n  \"domains\": [\n   \"medzentrum-nord.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"James O'Connor\",\n    \"email\": \"it@medzentrum-nord.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Dr. Lena Hartmann\",\n    \"email\": \"l.hartmann@medzentrum-nord.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 5.06,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01SMxpnMD2HKwGDthGFmYVPd",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.19,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01K6fMMJdSLsfvP9RYYDLJUQ",
+   "name": "search_kb",
+   "args": {
+    "query": ".NET Desktop Runtime fehlt Windows-Update startet nicht"
+   }
+  },
+  {
+   "t": 5.2,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01K6fMMJdSLsfvP9RYYDLJUQ",
+   "ok": true,
+   "result": "{\n \"query\": \".NET Desktop Runtime fehlt Windows-Update startet nicht\",\n \"results\": [\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\nProdukt: Aktenwerk Praxis\\n\\n## Problem\\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\\n\\n## Lösung\\nWählen Sie unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \\\"Muster 16 (2026)\\\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\\n\\n## Solution\\nUnder \\\"Einstellungen > Drucken > Formulare\\\", select the template again for each affected form (e.g. \\\"Muster 16 (2026)\\\") and save. The setting applies per workstation.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 9.22,
+   "step": 2,
+   "type": "thinking",
+   "text": "This is a premium customer with a technical problem, so I'm rating it high rather than critical since only one workstation is affected. The knowledge base article covers the fix, so there's no need to escalate. I'll reply in German because the email was written in German, even though the customer's language field says English. I could check the ticket history for an open ticket, though it isn't strictly necessary.\n\n"
+  },
+  {
+   "t": 9.22,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_019jkiKozVz7WEjrnQYF3AHq",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1005"
+   }
+  },
+  {
+   "t": 9.23,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_019jkiKozVz7WEjrnQYF3AHq",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1005\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4670\",\n   \"customer_id\": \"C-1005\",\n   \"date\": \"2026-10-19\",\n   \"subject\": \"Absturz beim Wechsel in die Patientenkartei\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Ausnahmefehler in Kartei.dll\",\n   \"summary\": \"Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik analysiert den Absturz mit hoher Priorität.\",\n    \"en\": \"Our technical team is analysing the crash with high priority.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 13.4,
+   "step": 3,
+   "type": "thinking",
+   "text": "I'm classifying this as a technical disruption with high priority, and the reply should be in German, since this is the Premium tier.\n\n"
+  },
+  {
+   "t": 13.67,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01XVGPb83XezzAbLcuDpxy18",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 13.68,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01XVGPb83XezzAbLcuDpxy18",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 18.08,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_011UQgM8CDqpEssSpkF6tJtm",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich",
+    "body": "Sehr geehrter Herr O'Connor,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid, dass Sie gerade am Wochenanfang nicht arbeiten können.\n\nDie Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\" nach einem Windows-Update ist uns bekannt. Laut unserer Wissensdatenbank (Artikel KB-111) wird sie durch eine .NET-Installation verursacht, die beim Update beschädigt wurde. So beheben Sie das Problem an Ihrem Rechner:\n\n1. Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\".\n2. Wählen Sie dort \"Microsoft .NET Desktop Runtime 8\" aus.\n3. Klicken Sie auf \"Ändern > Reparieren\".\n4. Starten Sie den Rechner danach neu.\n\nDanach sollte Aktenwerk Praxis wieder normal starten. Falls der Fehler trotzdem weiter auftritt, antworten Sie bitte einfach auf diese E-Mail. Schreiben Sie uns dann bitte auch, welche Version von Aktenwerk Praxis Sie nutzen, damit wir den Fall direkt weiterbearbeiten können.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 18.09,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_011UQgM8CDqpEssSpkF6tJtm",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"it@medzentrum-nord.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 23.87,
+   "step": 4,
+   "type": "text",
+   "text": "Ich habe das Ticket als technische Störung mit Priorität „hoch“ eingestuft. Der Grund ist der Premium-Tarif. „Kritisch“ trifft nicht zu, weil nur ein Arbeitsplatz betroffen ist. Herr O'Connor (Admin, C-1005) hat eine Antwort auf Deutsch bekommen, mit der Reparaturanleitung für die .NET Desktop Runtime 8 aus Artikel KB-111. Ich habe nicht an die Technik eskaliert, weil der Artikel genau dieses Problem löst. Die aktive Praxis-Störung INC-78 (Anmeldung) und das offene Ticket T-4670 (Absturz in der Patientenkartei) betreffen andere Probleme."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "it@medzentrum-nord.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "James O'Connor",
+     "email": "it@medzentrum-nord.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1005",
+     "name": "MedZentrum Nord MVZ",
+     "product": "Aktenwerk Praxis",
+     "plan": "Premium",
+     "users": 40,
+     "monthly_fee_eur": 3560,
+     "contract_status": "aktiv",
+     "contract_end": "2028-06-30",
+     "account_manager": "Carina Brandt",
+     "language": "en",
+     "domains": [
+      "medzentrum-nord.example"
+     ],
+     "contacts": [
+      {
+       "name": "James O'Connor",
+       "email": "it@medzentrum-nord.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Dr. Lena Hartmann",
+       "email": "l.hartmann@medzentrum-nord.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": ".NET Desktop Runtime fehlt Windows-Update startet nicht"
+   },
+   "result": {
+    "query": ".NET Desktop Runtime fehlt Windows-Update startet nicht",
+    "results": [
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\nProdukt: Aktenwerk Praxis\n\n## Problem\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n\n## Lösung\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\n## Solution\nUnder \"Einstellungen > Drucken > Formulare\", select the template again for each affected form (e.g. \"Muster 16 (2026)\") and save. The setting applies per workstation.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1005"
+   },
+   "result": {
+    "customer_id": "C-1005",
+    "tickets": [
+     {
+      "ticket_id": "T-4670",
+      "customer_id": "C-1005",
+      "date": "2026-10-19",
+      "subject": "Absturz beim Wechsel in die Patientenkartei",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Ausnahmefehler in Kartei.dll",
+      "summary": "Aktenwerk Praxis stürzt beim Wechsel in die Patientenkartei mit 'Ausnahmefehler in Kartei.dll' ab. Analyse läuft.",
+      "stand_kunde": {
+       "de": "Unsere Technik analysiert den Absturz mit hoher Priorität.",
+       "en": "Our technical team is analysing the crash with high priority."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": [],
+    "subject": "Re: Aktenwerk Praxis startet nach Windows-Update nicht mehr – Arbeiten unmöglich",
+    "body": "Sehr geehrter Herr O'Connor,\n\nvielen Dank für Ihre Nachricht. Es tut uns leid, dass Sie gerade am Wochenanfang nicht arbeiten können.\n\nDie Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\" nach einem Windows-Update ist uns bekannt. Laut unserer Wissensdatenbank (Artikel KB-111) wird sie durch eine .NET-Installation verursacht, die beim Update beschädigt wurde. So beheben Sie das Problem an Ihrem Rechner:\n\n1. Öffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\".\n2. Wählen Sie dort \"Microsoft .NET Desktop Runtime 8\" aus.\n3. Klicken Sie auf \"Ändern > Reparieren\".\n4. Starten Sie den Rechner danach neu.\n\nDanach sollte Aktenwerk Praxis wieder normal starten. Falls der Fehler trotzdem weiter auftritt, antworten Sie bitte einfach auf diese E-Mail. Schreiben Sie uns dann bitte auch, welche Version von Aktenwerk Praxis Sie nutzen, damit wir den Fall direkt weiterbearbeiten können.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "it@medzentrum-nord.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1396,
+  "cache_read_tokens": 32844,
+  "cache_write_tokens": 1459
+ },
+ "cost_usd": 0.0461928,
+ "duration_s": 23.94,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['it@medzentrum-nord.example'] (erwartet ['it@medzentrum-nord.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

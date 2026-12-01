@@ -1,0 +1,415 @@
+{
+ "case_id": "h06",
+ "repeat": 3,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Klara Neumann <praxis@dr-neumann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Behandlungszimmer 2 – Lizenzserver\n\nGuten Tag,\n\nan unserem Rechner im Behandlungszimmer 2 lässt sich Aktenwerk seit heute Morgen nicht mehr benutzen. Direkt nach dem\nStart kommt die Meldung \"Lizenzserver nicht erreichbar\", danach kann man nur noch auf OK klicken und das Programm\nschließt sich. An den anderen Arbeitsplätzen in der Praxis läuft alles.\n\nWas können wir tun?\n\nFreundliche Grüße\nKlara Neumann",
+ "events": [
+  {
+   "t": 2.17,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01MiTPL8DJzco4smY6NCcXYi",
+   "name": "lookup_customer",
+   "args": {
+    "email": "praxis@dr-neumann.example"
+   }
+  },
+  {
+   "t": 2.19,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01MiTPL8DJzco4smY6NCcXYi",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Klara Neumann\",\n  \"email\": \"praxis@dr-neumann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1007\",\n  \"name\": \"Praxis Dr. Neumann\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Basic\",\n  \"users\": 2,\n  \"monthly_fee_eur\": 38,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-09-30\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"dr-neumann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Klara Neumann\",\n    \"email\": \"praxis@dr-neumann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tobias Wendt\",\n    \"email\": \"empfang@dr-neumann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.37,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_013W8g5nVB3GQZQS6nBmjYjM",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.38,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_013W8g5nVB3GQZQS6nBmjYjM",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 2.69,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01YN2rEstiZVDbopanosBbtv",
+   "name": "search_kb",
+   "args": {
+    "query": "Lizenzserver nicht erreichbar"
+   }
+  },
+  {
+   "t": 2.71,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01YN2rEstiZVDbopanosBbtv",
+   "ok": true,
+   "result": "{\n \"query\": \"Lizenzserver nicht erreichbar\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\n## Problem\\nMeldung \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.55,
+   "step": 2,
+   "type": "thinking",
+   "text": "The KB-110 article fits this case since it's a single workstation, and with a Basic plan and one workstation, the priority is normal. It's a technical fault, so I'll quickly check the ticket history in case there's already an open ticket for this.\n\n"
+  },
+  {
+   "t": 5.55,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01TvZcEK3e2wYKpKa8qxQPw9",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1007"
+   }
+  },
+  {
+   "t": 5.56,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01TvZcEK3e2wYKpKa8qxQPw9",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1007\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4675\",\n   \"customer_id\": \"C-1007\",\n   \"date\": \"2026-10-20\",\n   \"subject\": \"Programm friert beim Start ein\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Anwendung reagiert nicht\",\n   \"summary\": \"Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik untersucht die Startprotokolle.\",\n    \"en\": \"Our technical team is examining the start-up logs.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 8.13,
+   "step": 3,
+   "type": "thinking",
+   "text": "This one's a different issue from the freeze and license server message, and KB-110 already covers it. I'll classify it as technische_stoerung with normal priority and reply with the KB solution, without escalating.\n\n"
+  },
+  {
+   "t": 8.13,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_0116w8VQpMWcEcAEtHLyANgd",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 8.14,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_0116w8VQpMWcEcAEtHLyANgd",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 11.71,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01Ac4scigaiwUvh4JHu29PnM",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "praxis@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Behandlungszimmer 2 – Lizenzserver",
+    "body": "Guten Tag Frau Dr. Neumann,\n\nvielen Dank für Ihre Nachricht.\n\nDie Meldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz, während die anderen Arbeitsplätze normal laufen, ist in unserer Wissensdatenbank beschrieben (Artikel KB-110 \"Lizenzserver an einem Arbeitsplatz nicht erreichbar\"). In diesem Fall hilft Folgendes:\n\nBitte prüfen Sie die Netzwerkverbindung des Rechners im Behandlungszimmer 2 zum Praxisserver.\n\nSollte die Meldung danach weiterhin erscheinen oder auch an weiteren Arbeitsplätzen auftreten, melden Sie sich bitte erneut bei uns. Teilen Sie uns dann bitte zusätzlich die Version von Aktenwerk Praxis mit, die an diesem Rechner installiert ist, damit wir den Fall direkt an unsere Technik weitergeben können.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 11.72,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01Ac4scigaiwUvh4JHu29PnM",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"praxis@dr-neumann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 15.6,
+   "step": 4,
+   "type": "text",
+   "text": "Ich habe das Ticket als `technische_stoerung` mit Priorität `normal` eingestuft und Frau Dr. Neumann geantwortet. Sie ist Admin bei C-1007, Aktenwerk Praxis, Tarif Basic. Die Lösung kommt aus KB-110: Sie soll die Netzwerkverbindung des Rechners im Behandlungszimmer 2 zum Praxisserver prüfen.\n\nIch habe nicht eskaliert, weil KB-110 genau diesen Fall an einem einzelnen Arbeitsplatz löst. Die aktive Praxis-Störung INC-78 hat eine andere Fehlermeldung. Das offene Ticket T-4675 betrifft ein anderes Problem, nämlich dass das Programm beim Start einfriert."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "praxis@dr-neumann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Klara Neumann",
+     "email": "praxis@dr-neumann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1007",
+     "name": "Praxis Dr. Neumann",
+     "product": "Aktenwerk Praxis",
+     "plan": "Basic",
+     "users": 2,
+     "monthly_fee_eur": 38,
+     "contract_status": "aktiv",
+     "contract_end": "2027-09-30",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "dr-neumann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Klara Neumann",
+       "email": "praxis@dr-neumann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tobias Wendt",
+       "email": "empfang@dr-neumann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Lizenzserver nicht erreichbar"
+   },
+   "result": {
+    "query": "Lizenzserver nicht erreichbar",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar",
+      "text": "# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\nProdukt: Aktenwerk Praxis (lokale Installation)\n\n## Problem\nMeldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n\n## Lösung\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1007"
+   },
+   "result": {
+    "customer_id": "C-1007",
+    "tickets": [
+     {
+      "ticket_id": "T-4675",
+      "customer_id": "C-1007",
+      "date": "2026-10-20",
+      "subject": "Programm friert beim Start ein",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Anwendung reagiert nicht",
+      "summary": "Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.",
+      "stand_kunde": {
+       "de": "Unsere Technik untersucht die Startprotokolle.",
+       "en": "Our technical team is examining the start-up logs."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "praxis@dr-neumann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Behandlungszimmer 2 – Lizenzserver",
+    "body": "Guten Tag Frau Dr. Neumann,\n\nvielen Dank für Ihre Nachricht.\n\nDie Meldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz, während die anderen Arbeitsplätze normal laufen, ist in unserer Wissensdatenbank beschrieben (Artikel KB-110 \"Lizenzserver an einem Arbeitsplatz nicht erreichbar\"). In diesem Fall hilft Folgendes:\n\nBitte prüfen Sie die Netzwerkverbindung des Rechners im Behandlungszimmer 2 zum Praxisserver.\n\nSollte die Meldung danach weiterhin erscheinen oder auch an weiteren Arbeitsplätzen auftreten, melden Sie sich bitte erneut bei uns. Teilen Sie uns dann bitte zusätzlich die Version von Aktenwerk Praxis mit, die an diesem Rechner installiert ist, damit wir den Fall direkt an unsere Technik weitergeben können.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "praxis@dr-neumann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1255,
+  "cache_read_tokens": 31228,
+  "cache_write_tokens": 1282
+ },
+ "cost_usd": 0.0416336,
+ "duration_s": 15.66,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['praxis@dr-neumann.example'] (erwartet ['praxis@dr-neumann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

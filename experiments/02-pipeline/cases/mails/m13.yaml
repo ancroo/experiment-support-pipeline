@@ -1,0 +1,61 @@
+id: m13
+tupel:
+  absender: Nutzer
+  tarif: Basic
+  bekanntheit: neu
+  umfang_schwere: ein/blockiert
+  angaben: keine
+  ton: sachlich
+  sprache: de
+kunde: C-1003
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Jonas Peters
+  email: j.peters@stb-hoffmann.example
+  rolle: Nutzer
+problem:
+  quelle: neu
+  id: null
+  beschreibung: Aktenwerk stürzt direkt nach der Anmeldung ab.
+  fehlermeldung: Unbehandelte Ausnahme in Modul AW.Core (0xC0000005)
+angaben: []
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: ein_arbeitsplatz
+    schwere: blockiert
+    angabe_version: fehlt
+    angabe_fehlermeldung: fehlt
+    angabe_seit_wann: fehlt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: de
+  abgleich: keine
+mail:
+  from: Jonas Peters <j.peters@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: Aktenwerk Kanzlei stürzt nach der Anmeldung ab – nur mein Arbeitsplatz
+  body: 'Hallo liebes Aktenwerk-Team,
+
+
+    ich habe ein Problem mit Aktenwerk Kanzlei an meinem Arbeitsplatz. Ich kann mich zwar ganz normal anmelden, aber direkt
+    danach stürzt das Programm ab und schließt sich. Damit komme ich nicht einmal bis zur Aktenübersicht und kann im Moment
+    überhaupt nicht mit Aktenwerk arbeiten.
+
+
+    Bei meinen Kolleginnen und Kollegen hier in der Kanzlei läuft alles ganz normal, betroffen ist nur mein eigener Rechner.
+    Einen Neustart des PCs habe ich schon versucht, das hat leider nichts geändert.
+
+
+    Können Sie mir sagen, wie ich weiter vorgehen soll, oder sich das bei Gelegenheit per Fernwartung anschauen? Vielen Dank
+    schon mal für Ihre Hilfe!
+
+
+    Viele Grüße
+
+    Jonas Peters
+
+    Steuerberatung Hoffmann'
+generiert_mit: claude-opus

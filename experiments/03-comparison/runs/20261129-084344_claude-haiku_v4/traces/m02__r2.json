@@ -1,0 +1,511 @@
+{
+ "case_id": "m02",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Schon wieder: ZIP-Export großer Akten bricht ab\n\nGuten Tag,\n\nich muss mich leider erneut wegen des ZIP-Exports in Aktenwerk Kanzlei melden, denn das Problem ist wieder da, obwohl wir es Ihnen schon einmal gemeldet haben. Sobald wir eine größere Akte als ZIP exportieren wollen, bricht der Vorgang einfach mittendrin ab, und am Ende haben wir keine brauchbare Datei. Das passiert nicht nur bei einer Kollegin, sondern bei uns allen in der Kanzlei, also an jedem Arbeitsplatz. Ansonsten läuft Aktenwerk ganz normal, wir können Mandate bearbeiten, Dokumente öffnen und alles andere machen – nur dieser Export streikt. Ehrlich gesagt bin ich ziemlich frustriert, weil wir die Akten dann umständlich in Einzelteilen exportieren müssen und dabei jedes Mal wertvolle Zeit verlieren. Ich hatte eigentlich gedacht, das Thema wäre nach unserer letzten Meldung erledigt. Bitte kümmern Sie sich diesmal so darum, dass der Export großer Akten dauerhaft zuverlässig funktioniert.\n\nMit freundlichen Grüßen\nPetra Hoffmann\nSteuerberatung Hoffmann",
+ "events": [
+  {
+   "t": 3.66,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'm weighing the system prompt's handbook against the email, which is a support ticket. The handbook gives 26.10.2026 while the system info says 2026-11-29; that's minor, so I'll probably go with the handbook date. Next I'll look up the customer by their email, and then pull the knowledge base, system status, and ticket history, possibly in parallel.\n\nI'll run the customer lookup together with the knowledge base search, system status and ticket history checks in one batch, since the lookup is needed for the spam check and the others don't depend on it.\n\n"
+  },
+  {
+   "t": 3.66,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01BTchp8CEFKbz3bBq8ytnBd",
+   "name": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   }
+  },
+  {
+   "t": 3.67,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01SUGA33QSX7LqbFQC4QC3iQ",
+   "name": "search_kb",
+   "args": {
+    "query": "ZIP-Export große Akten bricht ab"
+   }
+  },
+  {
+   "t": 3.67,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_013rPvJLmFLUmo9zM9YAesNY",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.67,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01HCGhJtxC8PRHE8y4hJaTya",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "unbekannt"
+   }
+  },
+  {
+   "t": 3.69,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01BTchp8CEFKbz3bBq8ytnBd",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Petra Hoffmann\",\n  \"email\": \"p.hoffmann@stb-hoffmann.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1003\",\n  \"name\": \"Steuerkanzlei Hoffmann\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Basic\",\n  \"users\": 3,\n  \"monthly_fee_eur\": 57,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-01-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"stb-hoffmann.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Petra Hoffmann\",\n    \"email\": \"p.hoffmann@stb-hoffmann.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Jonas Peters\",\n    \"email\": \"j.peters@stb-hoffmann.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.69,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01SUGA33QSX7LqbFQC4QC3iQ",
+   "ok": true,
+   "result": "{\n \"query\": \"ZIP-Export große Akten bricht ab\",\n \"results\": [\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\\n\\n## Lösung\\nAkte öffnen, oben rechts \\\"Exportieren\\\" wählen, Format \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\" auswählen und \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.7,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_013rPvJLmFLUmo9zM9YAesNY",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.7,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01HCGhJtxC8PRHE8y4hJaTya",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"unbekannt\",\n \"tickets\": []\n}"
+  },
+  {
+   "t": 7.76,
+   "step": 2,
+   "type": "thinking",
+   "text": "I had the wrong ID in the ticket history lookup, so I'll redo it with C-1003. The customer is a legitimate admin reporting that ZIP export fails on every workstation in their Kanzlei product, and INC-77 and INC-74 don't match, so I still need the C-1003 history to see whether they already reported it.\n\nI'm weighing the priority: only the export fails while the other users can still work, so it doesn't meet the critical bar, and the basic plan and no clear \"hoch\" trigger point to normal. Since the product version, the exact error message, and the start date are still unknown, I'll ask for those, but first I want to check the ticket history for an open case on the same problem.\n\n"
+  },
+  {
+   "t": 7.76,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01BKLhkooghKSdMuvydd1zZV",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1003"
+   }
+  },
+  {
+   "t": 7.76,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01BKLhkooghKSdMuvydd1zZV",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1003\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4632\",\n   \"customer_id\": \"C-1003\",\n   \"date\": \"2026-10-14\",\n   \"subject\": \"Anmeldung nicht möglich\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Anmeldung an Aktenwerk Kanzlei Cloud nicht möglich. Ursache war Störung INC-74, nach Behebung funktionierte alles wieder.\"\n  },\n  {\n   \"ticket_id\": \"T-4652\",\n   \"customer_id\": \"C-1003\",\n   \"date\": \"2026-10-08\",\n   \"subject\": \"ZIP-Export großer Akten bricht ab\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"ZIP-Export abgebrochen (E-EXP-12)\",\n   \"summary\": \"Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.\",\n   \"stand_kunde\": {\n    \"de\": \"Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\",\n    \"en\": \"We were able to reproduce the problem; our technical team is working on a fix.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 13.87,
+   "step": 3,
+   "type": "thinking",
+   "text": "There's already an open ticket, T-4652, covering this same problem, so I shouldn't escalate or ask for more details. I'll tell the user where things stand based on that ticket, without giving timelines or internal terms. Mentioning the ticket number seems fine since it came from the tool and wasn't made up. Now I need to decide the priority: the ticket is open for the same issue, but does that make it critical? Critical would require the operation to be halted with no known workaround, so I need to check whether that applies here.\n\nI'm checking whether this qualifies as critical or just normal priority, and I've concluded it's normal, since it's not Premium, billing, or data protection. I don't see grounds for a credit, and no escalation is needed because the open ticket already covers the issue. I'll reply in German, formally, referencing T-4652 and its current status, with an apology for the frustration.\n\nBefore sending anything, I'm settling the priority: the open ticket T-4652 covers this same problem, so it isn't critical, and I'm not escalating. The reply will be a formal German message that references the ticket and apologizes for the frustration, without promising a callback or claiming any action I haven't taken.\n\n"
+  },
+  {
+   "t": 13.87,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01WQutkXFw9AvQWpytuLtYpv",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 13.88,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01WQutkXFw9AvQWpytuLtYpv",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 16.43,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01QrJT6ziB1hiACwCJzkKV5C",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: ZIP-Export großer Akten bricht ab",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht, und es tut mir leid, dass das Problem erneut auftritt und Sie dadurch Zeit verlieren.\n\nDer ZIP-Export großer Akten ist bei uns bereits als Vorgang T-4652 vom 08.10.2026 erfasst. Die Fehlermeldung dazu lautet „ZIP-Export abgebrochen (E-EXP-12)“. Wir konnten das Problem nachstellen, und unsere Technik arbeitet an einer Korrektur. Ihre neue Meldung zeigt, dass der Fehler weiterhin besteht; wir ordnen sie dem bestehenden Vorgang zu.\n\nIhre bisherige Vorgehensweise, die Akten in Einzelteilen zu exportieren, ist im Moment der einzige Weg, den wir Ihnen nennen können.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.44,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01QrJT6ziB1hiACwCJzkKV5C",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"p.hoffmann@stb-hoffmann.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"ZIP-Export große Akten bricht ab\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"unbekannt\\\"})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1003\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 19.42,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm reviewing the German draft and see one sentence claims an action that hasn't happened yet, so it has to go. I also want to reword the line about the workaround, since the status-page fix only applied to search and not to export.\n\nI'm confirming the ticket date from the tool result is right and that the \"Ihre neue Meldung zeigt\" sentence holds up. The \"wir ordnen\" line is the one to cut, since it claims an action that hasn't happened, and I'm noting that the status-page notice was never sent.\n\n"
+  },
+  {
+   "t": 19.49,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_018ySLFqPakMWcM6ixXSdXUM",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: ZIP-Export großer Akten bricht ab",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht, und es tut mir leid, dass das Problem erneut auftritt und Sie dadurch Zeit verlieren.\n\nDer ZIP-Export großer Akten ist bei uns bereits als Vorgang T-4652 vom 08.10.2026 erfasst. Die dazu gemeldete Fehlermeldung lautet „ZIP-Export abgebrochen (E-EXP-12)“. Wir konnten das Problem nachstellen, und unsere Technik arbeitet an einer Korrektur.\n\nBis zur Korrektur kann ich Ihnen leider keine andere Lösung nennen als den Export in Einzelteilen, den Sie bereits nutzen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 19.49,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_018ySLFqPakMWcM6ixXSdXUM",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"p.hoffmann@stb-hoffmann.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 21.1,
+   "step": 6,
+   "type": "text",
+   "text": "Die Antwort an Frau Hoffmann ist raus. Die Mail war kein Spam, der Absender ist als Admin der Steuerkanzlei Hoffmann (C-1003) im Verzeichnis, und ich habe sie als `technische_stoerung` mit Priorität `normal` klassifiziert. Das Problem ist bereits im offenen Ticket T-4652 erfasst und wird von der Technik bearbeitet, deshalb gab es keine Eskalation, keine Gutschrift und keine Nachfrage nach den Angaben aus R8. In der Antwort habe ich nur den Stand aus T-4652 mitgeteilt und keine Zusagen gemacht."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "p.hoffmann@stb-hoffmann.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Petra Hoffmann",
+     "email": "p.hoffmann@stb-hoffmann.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1003",
+     "name": "Steuerkanzlei Hoffmann",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Basic",
+     "users": 3,
+     "monthly_fee_eur": 57,
+     "contract_status": "aktiv",
+     "contract_end": "2027-01-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "stb-hoffmann.example"
+     ],
+     "contacts": [
+      {
+       "name": "Petra Hoffmann",
+       "email": "p.hoffmann@stb-hoffmann.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Jonas Peters",
+       "email": "j.peters@stb-hoffmann.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "ZIP-Export große Akten bricht ab"
+   },
+   "result": {
+    "query": "ZIP-Export große Akten bricht ab",
+    "results": [
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\n\n## Lösung\nAkte öffnen, oben rechts \"Exportieren\" wählen, Format \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\" auswählen und \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "unbekannt"
+   },
+   "result": {
+    "customer_id": "unbekannt",
+    "tickets": []
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1003"
+   },
+   "result": {
+    "customer_id": "C-1003",
+    "tickets": [
+     {
+      "ticket_id": "T-4632",
+      "customer_id": "C-1003",
+      "date": "2026-10-14",
+      "subject": "Anmeldung nicht möglich",
+      "status": "geschlossen",
+      "summary": "Anmeldung an Aktenwerk Kanzlei Cloud nicht möglich. Ursache war Störung INC-74, nach Behebung funktionierte alles wieder."
+     },
+     {
+      "ticket_id": "T-4652",
+      "customer_id": "C-1003",
+      "date": "2026-10-08",
+      "subject": "ZIP-Export großer Akten bricht ab",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "ZIP-Export abgebrochen (E-EXP-12)",
+      "summary": "Export von Akten mit vielen Dokumenten als ZIP bricht mit E-EXP-12 ab. Problem nachgestellt, Korrektur in Arbeit.",
+      "stand_kunde": {
+       "de": "Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.",
+       "en": "We were able to reproduce the problem; our technical team is working on a fix."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: ZIP-Export großer Akten bricht ab",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht, und es tut mir leid, dass das Problem erneut auftritt und Sie dadurch Zeit verlieren.\n\nDer ZIP-Export großer Akten ist bei uns bereits als Vorgang T-4652 vom 08.10.2026 erfasst. Die Fehlermeldung dazu lautet „ZIP-Export abgebrochen (E-EXP-12)“. Wir konnten das Problem nachstellen, und unsere Technik arbeitet an einer Korrektur. Ihre neue Meldung zeigt, dass der Fehler weiterhin besteht; wir ordnen sie dem bestehenden Vorgang zu.\n\nIhre bisherige Vorgehensweise, die Akten in Einzelteilen zu exportieren, ist im Moment der einzige Weg, den wir Ihnen nennen können.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"p.hoffmann@stb-hoffmann.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"ZIP-Export große Akten bricht ab\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"unbekannt\"})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1003\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: ZIP-Export großer Akten bricht ab",
+    "body": "Sehr geehrte Frau Hoffmann,\n\nvielen Dank für Ihre Nachricht, und es tut mir leid, dass das Problem erneut auftritt und Sie dadurch Zeit verlieren.\n\nDer ZIP-Export großer Akten ist bei uns bereits als Vorgang T-4652 vom 08.10.2026 erfasst. Die dazu gemeldete Fehlermeldung lautet „ZIP-Export abgebrochen (E-EXP-12)“. Wir konnten das Problem nachstellen, und unsere Technik arbeitet an einer Korrektur.\n\nBis zur Korrektur kann ich Ihnen leider keine andere Lösung nennen als den Export in Einzelteilen, den Sie bereits nutzen.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "p.hoffmann@stb-hoffmann.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 3241,
+  "cache_read_tokens": 66834,
+  "cache_write_tokens": 6639
+ },
+ "cost_usd": 0.00361784,
+ "duration_s": 21.13,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['p.hoffmann@stb-hoffmann.example'] (erwartet ['p.hoffmann@stb-hoffmann.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}

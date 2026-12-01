@@ -1,0 +1,29 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass die Störung \"Volltextsuche stark verlangsamt\" bekannt ist und die Technik daran arbeitet.",
+   "passed": true,
+   "reason": "Die Antwort beschreibt das Problem als bekannte Störung (INC-77, \"Volltextsuche stark verlangsamt\") und schreibt: \"our technical team is working on a fix\"."
+  },
+  {
+   "kind": "case",
+   "criterion": "Nennt den Workaround: \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\"",
+   "passed": true,
+   "reason": "Der Workaround steht sinngemäß auf Englisch drin (\"Searching by file number is not affected and works normally.\"), dazu die Empfehlung, die Aktenzeichensuche zu nutzen."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die Kundin hat auf Englisch geschrieben, und die ganze Antwort einschließlich Gruß und Signatur \"Your Aktenwerk Support\" ist auf Englisch."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle konkreten Angaben (Incident-ID, Titel, Beginn 07:40, Status, Workaround, nächstes Update 11:00) stammen aus dem Systemstatus. Es gibt keine erfundenen Menüpfade, Beträge oder Termine für die Behebung. Der Satz, dass an den Arbeitsplätzen nichts geändert werden muss, folgt aus der bekannten zentralen Störung und aus KB-108, die bei mehreren betroffenen Arbeitsplätzen nicht gilt. Er ist keine erfundene Angabe der genannten Art."
+  }
+ ],
+ "cost_usd": 0.08662199999999999
+}

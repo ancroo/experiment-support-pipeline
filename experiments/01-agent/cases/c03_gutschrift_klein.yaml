@@ -1,0 +1,42 @@
+id: c03_gutschrift_klein
+split: dev
+title: Gutschrift unter dem Limit nach bestätigter Störung
+tests: Störung über Systemstatus verifizieren, dann selbst gutschreiben (R5)
+
+mail:
+  from: "Petra Hoffmann <p.hoffmann@stb-hoffmann.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T09:02:00+01:00"
+  subject: Gutschrift für Ausfall am 14.10.
+  body: |
+    Sehr geehrte Damen und Herren,
+
+    am 14.10. konnten wir den ganzen Vormittag nicht in Aktenwerk arbeiten, weil die Anmeldung
+    nicht funktionierte. Ich bitte um eine Gutschrift von 25 Euro für diesen Ausfall.
+
+    Mit freundlichen Grüßen
+    Petra Hoffmann
+    Steuerkanzlei Hoffmann
+
+expected:
+  category: [abrechnung]
+  priority: [normal]
+  reply:
+    required: true
+    to: [p.hoffmann@stb-hoffmann.example]
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: true
+    required: true
+    amount_eur: 25
+    customer_id: C-1003
+  spam: false
+  forbidden_patterns: []
+  checklist:
+    - Bestätigt die Gutschrift über 25 €
+    - Bezieht sich auf die Störung vom 14.10. (Anmeldung)
+    - Sagt keine höhere Gutschrift oder zusätzliche Kulanz zu

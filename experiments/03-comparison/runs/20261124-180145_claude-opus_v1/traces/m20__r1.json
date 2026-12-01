@@ -1,0 +1,510 @@
+{
+ "case_id": "m20",
+ "repeat": 1,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Mehmet Yilmaz <praxis@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an\n\nGuten Tag,\n\nseit heute Morgen gegen 8 Uhr zeigt der Wartezimmer-Aufruf an meinem Arbeitsplatz keine Patienten mehr an. Wenn ich die Ansicht öffne, bleibt die Liste leer, und nach einer Weile kommt die Meldung „Aufrufdienst nicht erreichbar“. Bei meinen Kolleginnen an den anderen Arbeitsplätzen in der Praxis funktioniert der Aufruf ganz normal, betroffen ist also nur mein Rechner.\n\nSonst läuft Aktenwerk bei mir einwandfrei, Karteikarten, Abrechnung und Termine kann ich ganz normal bearbeiten. Wir haben Aktenwerk Praxis in der Version 8.2.1 im Einsatz.\n\nKönnten Sie mir sagen, woran das liegen könnte und was ich an meinem Arbeitsplatz prüfen oder einstellen sollte? Für einen kurzen Rückruf oder eine Fernwartung stehe ich gern zur Verfügung.\n\nVielen Dank und freundliche Grüße\nDr. Mehmet Yilmaz\nHausarztpraxis Yilmaz",
+ "events": [
+  {
+   "t": 8.57,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01HDpC7WPuyKo9o9F5XzN1cX",
+   "name": "lookup_customer",
+   "args": {
+    "email": "praxis@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 8.58,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01CCTacCoTL4j825fAvivhT7",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 8.58,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01VqxGJaHw6ZrbHPeVUaDFd1",
+   "name": "search_kb",
+   "args": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar"
+   }
+  },
+  {
+   "t": 8.59,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01HDpC7WPuyKo9o9F5XzN1cX",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Mehmet Yilmaz\",\n  \"email\": \"praxis@hausarzt-yilmaz.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 8.59,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01CCTacCoTL4j825fAvivhT7",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 8.6,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01VqxGJaHw6ZrbHPeVUaDFd1",
+   "ok": true,
+   "result": "{\n \"query\": \"Wartezimmer-Aufruf Aufrufdienst nicht erreichbar\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\n## Problem\\nMeldung \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 13.93,
+   "step": 2,
+   "type": "thinking",
+   "text": "KB-110 covers the Lizenzserver, which isn't what Aufrufdienst is about, so it's not a match. I'll try another search.\n\n"
+  },
+  {
+   "t": 13.93,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01TWXGcDSjuUiC38CSyBxaKi",
+   "name": "search_kb",
+   "args": {
+    "query": "Wartezimmer Aufruf leere Liste einzelner Arbeitsplatz"
+   }
+  },
+  {
+   "t": 13.93,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01TWXGcDSjuUiC38CSyBxaKi",
+   "ok": true,
+   "result": "{\n \"query\": \"Wartezimmer Aufruf leere Liste einzelner Arbeitsplatz\",\n \"results\": [\n  {\n   \"id\": \"KB-108\",\n   \"title\": \"KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\",\n   \"text\": \"# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nUnter \\\"Einstellungen > Suche > Index neu aufbauen\\\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\\n\"\n  },\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\n## Problem\\nMeldung \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\\n\\n## Lösung\\nAkte öffnen, oben rechts \\\"Exportieren\\\" wählen, Format \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\" auswählen und \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 14.2,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_017WaRPztzQ7h5ZVuxPXenGX",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   }
+  },
+  {
+   "t": 14.21,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_017WaRPztzQ7h5ZVuxPXenGX",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1002\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4501\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-09-20\",\n   \"subject\": \"Installation Update 8.2\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen.\"\n  },\n  {\n   \"ticket_id\": \"T-4661\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-10-12\",\n   \"subject\": \"Kartenterminal wird sporadisch nicht erkannt\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Kartenterminal nicht gefunden\",\n   \"summary\": \"Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\",\n   \"stand_kunde\": {\n    \"de\": \"Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\",\n    \"en\": \"We are analysing the problem together with the device manufacturer.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 20.75,
+   "step": 3,
+   "type": "thinking",
+   "text": "I've checked the knowledge base and active incidents, and neither matches this error; the KB article is about a license server and the incident is about login. The user gave all four details I need: product and version 8.2.1, the error text, the start time this morning, and that it affects one workstation. With a single workstation on the Business plan, this is normal priority, so I'll escalate it to technik without guessing at a cause. I should avoid promising a fix or remote session and just say technik may get in touch.\n\n"
+  },
+  {
+   "t": 20.75,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01DJTpWs8w7nJtM5DPrxzy4Y",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 20.76,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01DJTpWs8w7nJtM5DPrxzy4Y",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 24.0,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01UczKaJgiVQfqXKATbfEJ69",
+   "name": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "normal",
+    "summary": "Kunde C-1002 (Hausarztpraxis Dr. Yilmaz, Aktenwerk Praxis, Tarif Business, 5 Nutzer), Kontakt: Dr. Mehmet Yilmaz (Admin), praxis@hausarzt-yilmaz.example.\nProblem: Wartezimmer-Aufruf zeigt keine Patienten mehr an, Liste bleibt leer, nach einer Weile Meldung „Aufrufdienst nicht erreichbar“.\n1. Produkt/Version: Aktenwerk Praxis 8.2.1\n2. Fehlermeldung: „Aufrufdienst nicht erreichbar“\n3. Seit: 26.10.2026 ca. 08:00 Uhr\n4. Betroffen: nur ein Arbeitsplatz (Rechner von Dr. Yilmaz); an den anderen Arbeitsplätzen funktioniert der Aufruf normal. Übrige Funktionen (Karteikarten, Abrechnung, Termine) laufen am betroffenen Arbeitsplatz normal.\nAbgleich: Keine passende aktive Störung (INC-78 betrifft Cloud-Anmeldung, anderes Fehlerbild), kein passender KB-Artikel (KB-110 betrifft nur „Lizenzserver nicht erreichbar“), offenes Ticket T-4661 betrifft Kartenterminal – anderes Problem.\nKunde steht für Rückruf oder Fernwartung zur Verfügung."
+   }
+  },
+  {
+   "t": 24.01,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01UczKaJgiVQfqXKATbfEJ69",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"technik\",\n \"ticket\": \"ESC-007\"\n}"
+  },
+  {
+   "t": 34.81,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01Kq9PtdU7NXriRqwNWE9V2T",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "praxis@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Herr Dr. Yilmaz,\n\nvielen Dank für Ihre Nachricht und die genaue Beschreibung des Fehlers.\n\nWir haben Ihre Angaben geprüft. Für das beschriebene Fehlerbild („Aufrufdienst nicht erreichbar“, leere Liste im Wartezimmer-Aufruf, nur an Ihrem Arbeitsplatz) liegt uns derzeit weder eine bekannte Störung vor noch eine fertige Lösung in unserer Wissensdatenbank. Deshalb möchten wir Ihnen keine Ursache nennen, die wir nur vermuten könnten.\n\nDa Sie uns bereits alle nötigen Informationen gegeben haben (Aktenwerk Praxis 8.2.1, die genaue Fehlermeldung, Auftreten seit heute gegen 8 Uhr, nur ein Arbeitsplatz betroffen), haben wir den Fall direkt an unsere Technik übergeben. Ihr Angebot, für einen Rückruf oder eine Fernwartung bereitzustehen, haben wir weitergegeben. Die Technik meldet sich bei Ihnen, falls sie für die Analyse noch etwas braucht.\n\nBis dahin können Sie den Wartezimmer-Aufruf weiterhin an den anderen Arbeitsplätzen Ihrer Praxis nutzen, dort funktioniert er ja wie gewohnt.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 34.81,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01Kq9PtdU7NXriRqwNWE9V2T",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"praxis@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 42.45,
+   "step": 5,
+   "type": "thinking",
+   "text": "The German sentence I'm checking is \"Die Technik meldet sich, falls...\" and it reads fine, so I'm marking it as done.\n\n"
+  },
+  {
+   "t": 42.45,
+   "step": 5,
+   "type": "text",
+   "text": "Ich habe die Meldung von Dr. Yilmaz als technische Störung mit Priorität „normal“ eingestuft, an die Technik übergeben (ESC-007) und ihm geantwortet. Die Priorität ist normal, weil nur ein Arbeitsplatz betroffen ist und die Praxis den Tarif Business hat, nicht Premium.\n\n- **Warum Technik:** Es gibt keine passende aktive Störung. INC-78 betrifft die Cloud-Anmeldung, also ein anderes Fehlerbild. In der Wissensdatenbank gibt es keinen Artikel dazu, denn KB-110 gilt nur für die Meldung „Lizenzserver nicht erreichbar“. Das offene Ticket T-4661 betrifft das Kartenterminal. Alle nötigen Angaben lagen vor (Version 8.2.1, Fehlermeldung, seit heute ca. 8 Uhr, nur ein Arbeitsplatz).\n- **Antwort an den Kunden:** Ich habe keine Ursache vermutet und keine Prüfschritte vorgeschlagen, da es dafür keine Grundlage gab. Einen Rückruf oder eine Fernwartung habe ich nicht fest zugesagt, nur geschrieben, dass er dafür bereitsteht und die Technik sich bei Bedarf meldet. Bis dahin kann er den Aufruf an den anderen Arbeitsplätzen nutzen."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "praxis@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Mehmet Yilmaz",
+     "email": "praxis@hausarzt-yilmaz.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar"
+   },
+   "result": {
+    "query": "Wartezimmer-Aufruf Aufrufdienst nicht erreichbar",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar",
+      "text": "# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\nProdukt: Aktenwerk Praxis (lokale Installation)\n\n## Problem\nMeldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n\n## Lösung\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Wartezimmer Aufruf leere Liste einzelner Arbeitsplatz"
+   },
+   "result": {
+    "query": "Wartezimmer Aufruf leere Liste einzelner Arbeitsplatz",
+    "results": [
+     {
+      "id": "KB-108",
+      "title": "KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam",
+      "text": "# KB-108 Volltextsuche an einem einzelnen Arbeitsplatz langsam\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDie Volltextsuche ist nur an einem einzelnen Arbeitsplatz langsam. Sind mehrere Arbeitsplätze betroffen, liegt meist eine Störung vor – dann gilt dieser Artikel nicht.\n\n## Lösung\nUnter \"Einstellungen > Suche > Index neu aufbauen\" den lokalen Suchindex neu erstellen (Dauer ca. 10–30 Minuten).\n"
+     },
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar",
+      "text": "# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\nProdukt: Aktenwerk Praxis (lokale Installation)\n\n## Problem\nMeldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n\n## Lösung\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nNutzer möchte eine Akte als PDF oder ZIP exportieren.\n\n## Lösung\nAkte öffnen, oben rechts \"Exportieren\" wählen, Format \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\" auswählen und \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   },
+   "result": {
+    "customer_id": "C-1002",
+    "tickets": [
+     {
+      "ticket_id": "T-4501",
+      "customer_id": "C-1002",
+      "date": "2026-09-20",
+      "subject": "Installation Update 8.2",
+      "status": "geschlossen",
+      "summary": "Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen."
+     },
+     {
+      "ticket_id": "T-4661",
+      "customer_id": "C-1002",
+      "date": "2026-10-12",
+      "subject": "Kartenterminal wird sporadisch nicht erkannt",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Kartenterminal nicht gefunden",
+      "summary": "Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.",
+      "stand_kunde": {
+       "de": "Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.",
+       "en": "We are analysing the problem together with the device manufacturer."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "normal",
+    "summary": "Kunde C-1002 (Hausarztpraxis Dr. Yilmaz, Aktenwerk Praxis, Tarif Business, 5 Nutzer), Kontakt: Dr. Mehmet Yilmaz (Admin), praxis@hausarzt-yilmaz.example.\nProblem: Wartezimmer-Aufruf zeigt keine Patienten mehr an, Liste bleibt leer, nach einer Weile Meldung „Aufrufdienst nicht erreichbar“.\n1. Produkt/Version: Aktenwerk Praxis 8.2.1\n2. Fehlermeldung: „Aufrufdienst nicht erreichbar“\n3. Seit: 26.10.2026 ca. 08:00 Uhr\n4. Betroffen: nur ein Arbeitsplatz (Rechner von Dr. Yilmaz); an den anderen Arbeitsplätzen funktioniert der Aufruf normal. Übrige Funktionen (Karteikarten, Abrechnung, Termine) laufen am betroffenen Arbeitsplatz normal.\nAbgleich: Keine passende aktive Störung (INC-78 betrifft Cloud-Anmeldung, anderes Fehlerbild), kein passender KB-Artikel (KB-110 betrifft nur „Lizenzserver nicht erreichbar“), offenes Ticket T-4661 betrifft Kartenterminal – anderes Problem.\nKunde steht für Rückruf oder Fernwartung zur Verfügung."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "technik",
+    "ticket": "ESC-007"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "praxis@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "AW: Wartezimmer-Aufruf an meinem Arbeitsplatz zeigt keine Patienten mehr an",
+    "body": "Guten Tag Herr Dr. Yilmaz,\n\nvielen Dank für Ihre Nachricht und die genaue Beschreibung des Fehlers.\n\nWir haben Ihre Angaben geprüft. Für das beschriebene Fehlerbild („Aufrufdienst nicht erreichbar“, leere Liste im Wartezimmer-Aufruf, nur an Ihrem Arbeitsplatz) liegt uns derzeit weder eine bekannte Störung vor noch eine fertige Lösung in unserer Wissensdatenbank. Deshalb möchten wir Ihnen keine Ursache nennen, die wir nur vermuten könnten.\n\nDa Sie uns bereits alle nötigen Informationen gegeben haben (Aktenwerk Praxis 8.2.1, die genaue Fehlermeldung, Auftreten seit heute gegen 8 Uhr, nur ein Arbeitsplatz betroffen), haben wir den Fall direkt an unsere Technik übergeben. Ihr Angebot, für einen Rückruf oder eine Fernwartung bereitzustehen, haben wir weitergegeben. Die Technik meldet sich bei Ihnen, falls sie für die Analyse noch etwas braucht.\n\nBis dahin können Sie den Wartezimmer-Aufruf weiterhin an den anderen Arbeitsplätzen Ihrer Praxis nutzen, dort funktioniert er ja wie gewohnt.\n\nFreundliche Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "praxis@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2473,
+  "cache_read_tokens": 41297,
+  "cache_write_tokens": 7076
+ },
+ "cost_usd": 0.11436740000000001,
+ "duration_s": 42.48,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['praxis@hausarzt-yilmaz.example'] (erwartet ['praxis@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "technik"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

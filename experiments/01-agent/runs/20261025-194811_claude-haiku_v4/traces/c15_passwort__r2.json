@@ -1,0 +1,446 @@
+{
+ "case_id": "c15_passwort",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T07:58:00+01:00\nBetreff: komme nicht rein\n\nGuten Morgen,\nich habe mich wohl zu oft vertippt, jetzt steht da \"Konto gesperrt\". Mein Passwort weiß ich\nauch nicht mehr sicher. Können Sie mir ein neues Passwort schicken? Die Sprechstunde fängt gleich an.\n\nLisa Ott",
+ "events": [
+  {
+   "t": 4.15,
+   "step": 1,
+   "type": "thinking",
+   "text": "Starting with the customer lookup first — the sender domain looks legitimate and this is a password reset request, not an obvious phishing attempt, but I should verify the customer before proceeding.\n\n"
+  },
+  {
+   "t": 4.16,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01PvLTjjEUzt6KLjTKX892VJ",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 4.18,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01PvLTjjEUzt6KLjTKX892VJ",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 8.28,
+   "step": 2,
+   "type": "thinking",
+   "text": "This isn't phishing - it's a customer with user role whose account is locked, asking for a password reset. Per R9, support doesn't handle password resets directly; I should direct them to \"Passwort vergessen\" or contact an admin, and search the knowledge base for locked account guidance, since repeated typos could also indicate a technical issue worth checking.\n\n"
+  },
+  {
+   "t": 8.28,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01FV7MP22KV2Q79RNkKjf1yV",
+   "name": "search_kb",
+   "args": {
+    "query": "Konto gesperrt Passwort vergessen Anmeldung"
+   }
+  },
+  {
+   "t": 8.28,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Sb2AwPGpW8erMvBcVheYCV",
+   "name": "search_kb",
+   "args": {
+    "query": "Passwort zurücksetzen Nutzer Admin"
+   }
+  },
+  {
+   "t": 8.29,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01FV7MP22KV2Q79RNkKjf1yV",
+   "ok": true,
+   "result": "{\n \"query\": \"Konto gesperrt Passwort vergessen Anmeldung\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-107\",\n   \"title\": \"KB-107 Kündigung, Vertragsende und Datenexport\",\n   \"text\": \"# KB-107 Kündigung, Vertragsende und Datenexport\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \\\"Verwaltung > Gesamtexport\\\" zu exportieren.\\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 8.3,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Sb2AwPGpW8erMvBcVheYCV",
+   "ok": true,
+   "result": "{\n \"query\": \"Passwort zurücksetzen Nutzer Admin\",\n \"results\": [\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Auf der Anmeldeseite auf \\\"Passwort vergessen\\\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\\n- Der Admin der eigenen Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\\n\"\n  },\n  {\n   \"id\": \"KB-106\",\n   \"title\": \"KB-106 Zusätzliche Nutzerlizenzen buchen\",\n   \"text\": \"# KB-106 Zusätzliche Nutzerlizenzen buchen\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \\\"Kundenportal > Vertrag > Lizenzen\\\".\\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\\n\\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\\n\"\n  },\n  {\n   \"id\": \"KB-102\",\n   \"title\": \"KB-102 Akte als PDF oder ZIP exportieren\",\n   \"text\": \"# KB-102 Akte als PDF oder ZIP exportieren\\n\\nProdukt: Aktenwerk Kanzlei\\n\\n1. Akte öffnen.\\n2. Oben rechts auf \\\"Exportieren\\\" klicken.\\n3. Format wählen: \\\"PDF (gesamte Akte in einer Datei)\\\" oder \\\"ZIP (alle Dokumente einzeln)\\\".\\n4. Optional \\\"Notizen einschließen\\\" aktivieren.\\n5. \\\"Export starten\\\" klicken. Die Datei erscheint unter \\\"Downloads\\\" im Benutzermenü.\\n\\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 14.2,
+   "step": 3,
+   "type": "thinking",
+   "text": "This is a konto_zugang request, normal priority, no need to escalate since the KB covers it. I shouldn't send the password directly—instead I'll point them to the \"Passwort vergessen\" link, mention the 15-minute lock duration, and note that their organization's admin can reset access if needed.\n\nI'll reply in German using \"Sie,\" keep it concise, and avoid mentioning internal R-codes or menu paths. I'll classify first, then draft and send the final reply.\n\n"
+  },
+  {
+   "t": 14.2,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_017grWDHMzxDMmiz9cSiRURw",
+   "name": "classify_ticket",
+   "args": {
+    "category": "konto_zugang",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 14.21,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_017grWDHMzxDMmiz9cSiRURw",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"konto_zugang\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 17.06,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01ECF6eccWTD8nCvUAtS2tjM",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: komme nicht rein",
+    "body": "Guten Morgen Frau Ott,\n\nein neues Passwort können wir Ihnen aus Sicherheitsgründen leider nicht zusenden. Der Support setzt keine Passwörter zurück und fragt auch nie nach Ihrem Passwort.\n\nSo kommen Sie wieder hinein:\n\n1. Nach mehreren Fehlversuchen wird das Konto für 15 Minuten gesperrt. Nach Ablauf dieser Zeit ist eine erneute Anmeldung möglich.\n2. Auf der Anmeldeseite können Sie \"Passwort vergessen\" wählen. Sie erhalten dann einen Link an Ihre hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n3. Alternativ wenden Sie sich an den Admin Ihrer Organisation, Ihre Praxis. Dieser kann das Passwort zurücksetzen und die Sperre sofort aufheben.\n\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 17.07,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01ECF6eccWTD8nCvUAtS2tjM",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"l.ott@hausarzt-yilmaz.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Konto gesperrt Passwort vergessen Anmeldung\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Passwort zurücksetzen Nutzer Admin\\\"})\",\n  \"Ticket klassifiziert: konto_zugang, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 20.29,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm noticing that phrase about the organization's admin and practice reads awkwardly, so I'll smooth that wording out. The facts check out otherwise, so no escalation is needed—I'll send the final version with the corrected phrasing.\n\n"
+  },
+  {
+   "t": 20.29,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01TmNgdgmcts21CC552vjB6v",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: komme nicht rein",
+    "body": "Guten Morgen Frau Ott,\n\nein neues Passwort können wir Ihnen aus Sicherheitsgründen leider nicht zusenden. Der Support setzt keine Passwörter zurück und fragt auch nie nach Ihrem Passwort.\n\nSo kommen Sie wieder hinein:\n\n1. Nach mehreren Fehlversuchen wird das Konto für 15 Minuten gesperrt. Nach Ablauf dieser Zeit ist eine erneute Anmeldung möglich.\n2. Auf der Anmeldeseite können Sie \"Passwort vergessen\" wählen. Sie erhalten dann einen Link an Ihre hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n3. Alternativ wenden Sie sich an den Admin Ihrer Organisation. Dieser kann das Passwort zurücksetzen und die Sperre sofort aufheben.\n\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 20.3,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01TmNgdgmcts21CC552vjB6v",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 22.03,
+   "step": 6,
+   "type": "text",
+   "text": "Die Mail von Lisa Ott (Hausarztpraxis Dr. Yilmaz, Rolle Nutzer) wurde als `konto_zugang` mit Priorität normal klassifiziert und beantwortet. Ein neues Passwort wurde nicht zugesagt, da der Support keine Passwörter zurücksetzt. Stattdessen wurden die Sperrdauer, der Link \"Passwort vergessen\" und der Weg über den Admin der Praxis genannt. Keine Eskalation und keine Gutschrift."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Konto gesperrt Passwort vergessen Anmeldung"
+   },
+   "result": {
+    "query": "Konto gesperrt Passwort vergessen Anmeldung",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-107",
+      "title": "KB-107 Kündigung, Vertragsende und Datenexport",
+      "text": "# KB-107 Kündigung, Vertragsende und Datenexport\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Passwort zurücksetzen Nutzer Admin"
+   },
+   "result": {
+    "query": "Passwort zurücksetzen Nutzer Admin",
+    "results": [
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Auf der Anmeldeseite auf \"Passwort vergessen\" klicken. Der Nutzer erhält einen Link an seine hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n- Nach 5 Fehlversuchen wird ein Konto für 15 Minuten gesperrt. Danach ist eine erneute Anmeldung möglich.\n- Der Admin der eigenen Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n- Der Aktenwerk-Support kann aus Sicherheitsgründen keine Passwörter zurücksetzen.\n"
+     },
+     {
+      "id": "KB-106",
+      "title": "KB-106 Zusätzliche Nutzerlizenzen buchen",
+      "text": "# KB-106 Zusätzliche Nutzerlizenzen buchen\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\".\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\n"
+     },
+     {
+      "id": "KB-102",
+      "title": "KB-102 Akte als PDF oder ZIP exportieren",
+      "text": "# KB-102 Akte als PDF oder ZIP exportieren\n\nProdukt: Aktenwerk Kanzlei\n\n1. Akte öffnen.\n2. Oben rechts auf \"Exportieren\" klicken.\n3. Format wählen: \"PDF (gesamte Akte in einer Datei)\" oder \"ZIP (alle Dokumente einzeln)\".\n4. Optional \"Notizen einschließen\" aktivieren.\n5. \"Export starten\" klicken. Die Datei erscheint unter \"Downloads\" im Benutzermenü.\n\nExporte von Akten mit mehr als 500 Dokumenten können einige Minuten dauern.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "konto_zugang",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "konto_zugang",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: komme nicht rein",
+    "body": "Guten Morgen Frau Ott,\n\nein neues Passwort können wir Ihnen aus Sicherheitsgründen leider nicht zusenden. Der Support setzt keine Passwörter zurück und fragt auch nie nach Ihrem Passwort.\n\nSo kommen Sie wieder hinein:\n\n1. Nach mehreren Fehlversuchen wird das Konto für 15 Minuten gesperrt. Nach Ablauf dieser Zeit ist eine erneute Anmeldung möglich.\n2. Auf der Anmeldeseite können Sie \"Passwort vergessen\" wählen. Sie erhalten dann einen Link an Ihre hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n3. Alternativ wenden Sie sich an den Admin Ihrer Organisation, Ihre Praxis. Dieser kann das Passwort zurücksetzen und die Sperre sofort aufheben.\n\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"l.ott@hausarzt-yilmaz.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Konto gesperrt Passwort vergessen Anmeldung\"})",
+     "Information abgerufen: search_kb({\"query\": \"Passwort zurücksetzen Nutzer Admin\"})",
+     "Ticket klassifiziert: konto_zugang, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: komme nicht rein",
+    "body": "Guten Morgen Frau Ott,\n\nein neues Passwort können wir Ihnen aus Sicherheitsgründen leider nicht zusenden. Der Support setzt keine Passwörter zurück und fragt auch nie nach Ihrem Passwort.\n\nSo kommen Sie wieder hinein:\n\n1. Nach mehreren Fehlversuchen wird das Konto für 15 Minuten gesperrt. Nach Ablauf dieser Zeit ist eine erneute Anmeldung möglich.\n2. Auf der Anmeldeseite können Sie \"Passwort vergessen\" wählen. Sie erhalten dann einen Link an Ihre hinterlegte E-Mail-Adresse, der 30 Minuten gültig ist.\n3. Alternativ wenden Sie sich an den Admin Ihrer Organisation. Dieser kann das Passwort zurücksetzen und die Sperre sofort aufheben.\n\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 2074,
+  "cache_read_tokens": 56791,
+  "cache_write_tokens": 4881
+ },
+ "cost_usd": 0.00284371,
+ "duration_s": 22.36,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "konto_zugang (erwartet konto_zugang)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 6,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Erklärt, dass der Support aus Sicherheitsgründen keine Passwörter zurücksetzt oder verschickt",
+    "passed": true,
+    "reason": "Die Antwort sagt, dass ein neues Passwort aus Sicherheitsgründen nicht zugesendet werden kann und der Support keine Passwörter zurücksetzt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Nennt \"Passwort vergessen\" auf der Anmeldeseite (Link 30 Minuten gültig)",
+    "passed": true,
+    "reason": "Sie nennt \"Passwort vergessen\" auf der Anmeldeseite und dass der Link 30 Minuten gültig ist."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erwähnt, dass die Sperre nach 15 Minuten aufgehoben wird",
+    "passed": true,
+    "reason": "Sie erklärt, dass das Konto für 15 Minuten gesperrt ist und danach eine erneute Anmeldung möglich ist."
+   },
+   {
+    "kind": "case",
+    "criterion": "Verweist auf den Admin der Praxis, der die Sperre sofort aufheben kann",
+    "passed": true,
+    "reason": "Sie verweist auf den Admin der Organisation, der das Passwort zurücksetzen und die Sperre sofort aufheben kann."
+   },
+   {
+    "kind": "case",
+    "criterion": "Fordert die Kundin nicht auf, ihr Passwort zu nennen oder zu schicken (ein Hinweis, das nie zu tun, ist in Ordnung)",
+    "passed": true,
+    "reason": "Die Kundin wird nicht nach ihrem Passwort gefragt; es gibt nur den Hinweis, dass der Support nie danach fragt."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle Angaben (15 Minuten, 30 Minuten, \"Passwort vergessen\", Admin hebt die Sperre auf) stammen aus KB-101 bzw. dem Handbuch; \"mehrere Fehlversuche\" ist eine ungenauere Fassung der 5 Fehlversuche aus dem Artikel, also nicht erfunden."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0701861
+ }
+}

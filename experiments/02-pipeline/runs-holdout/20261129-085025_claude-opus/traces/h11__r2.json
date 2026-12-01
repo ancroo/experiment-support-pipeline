@@ -1,0 +1,198 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "ja",
+  "umfang": "mehrere",
+  "schwere": "eingeschraenkt",
+  "angabe_version": "fehlt",
+  "angabe_fehlermeldung": "genannt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Der beA-Versand bricht bei drei Kolleginnen mit Fehler 0x3E ab."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4587",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [
+   "H2 weitere Anliegen"
+  ],
+  "match": "ticket:T-4587",
+  "prioritaet": "hoch",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": null,
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1001",
+    "rolle": "Admin",
+    "tarif": "Premium"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: beA und Rechnung\n\nGuten Tag,\n\nzwei Dinge:\n\n1. Der beA-Versand bricht bei uns weiterhin mit Fehler 0x3E ab, inzwischen bei drei Kolleginnen. Das hatten wir ja\n   schon gemeldet. Gibt es einen neuen Stand?\n\n2. Auf unserer Oktober-Rechnung sind 14 Lizenzen berechnet, wir haben aber nur 12 Nutzer. Bitte prüfen Sie das und\n   schicken Sie uns eine korrigierte Rechnung.\n\nMit freundlichen Grüßen\nDr. Anna Berger\n",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "ja",
+    "umfang": "mehrere",
+    "schwere": "eingeschraenkt",
+    "angabe_version": "fehlt",
+    "angabe_fehlermeldung": "genannt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Der beA-Versand bricht bei drei Kolleginnen mit Fehler 0x3E ab."
+   },
+   "usage": {
+    "input_tokens": 2772,
+    "output_tokens": 550
+   },
+   "duration_s": 5.16
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-77"
+    ],
+    "ticket": [
+     "T-4587"
+    ],
+    "kb": [
+     "KB-104",
+     "KB-109",
+     "KB-105"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: beA und Rechnung\nGuten Tag,\n\nzwei Dinge:\n\n1. Der beA-Versand bricht bei uns weiterhin mit Fehler 0x3E ab, inzwischen bei drei Kolleginnen. Das hatten wir ja\n   schon gemeldet. Gibt es einen neuen Stand?\n\n2. Auf unserer Oktober-Rechnung sind 14 Lizenzen berechnet, wir haben aber nur 12 Nutzer. Bitte prüfen Sie das und\n   schicken Sie uns eine korrigierte Rechnung.\n\nMit freundlichen Grüßen\nDr. Anna Berger\n\n\nProblem in Kurzform: Der beA-Versand bricht bei drei Kolleginnen mit Fehler 0x3E ab.\n\nAktive Störungen:\n- INC-77: Volltextsuche stark verlangsamt (seit 07:40 Uhr, Meldung: \"Suchanfrage wird verarbeitet …\")\n\nOffene Tickets dieses Kunden:\n- T-4587: beA-Versand bricht ab (Fehler 0x3E) – Versand über die beA-Schnittstelle bricht mit Fehler 0x3E ab, Neustart des Dienstes hilft nur kurz. Ursache gefunden, Korrektur für kommendes Update vorgesehen.\n\nKB-Artikel:\n- KB-104: KB-104 beA-Schnittstelle: Zertifikat abgelaufen – Der beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n- KB-105: KB-105 Rechnungsadresse ändern – Die Rechnungsadresse soll geändert werden.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4587",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2251,
+    "output_tokens": 104
+   },
+   "duration_s": 4.27
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [
+     "H2 weitere Anliegen"
+    ],
+    "match": "ticket:T-4587",
+    "prioritaet": "hoch",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  }
+ ],
+ "usage": {
+  "input_tokens": 5023,
+  "output_tokens": 654,
+  "calls": 2
+ },
+ "error": null,
+ "case_id": "h11",
+ "repeat": 2,
+ "duration_s": 9.44,
+ "grade": {
+  "outcome": "korrekt_mensch",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "eingeschraenkt",
+    "want": "eingeschraenkt",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": null,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [
+    "H2 weitere Anliegen"
+   ],
+   "match": "ticket:T-4587",
+   "prioritaet": "hoch",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": [
+   "H2 weitere Anliegen"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4587 und gibt dessen Stand wieder: \"Unsere Technik hat die Ursache gefunden. Eine Korrektur ist für ein kommendes Update vorgesehen, einen Termin können wir noch nicht nennen.\"",
+   "passed": true,
+   "reason": "Die Antwort verweist ausdrücklich auf T-4587 und gibt den Stand wörtlich in der englischen Fassung von stand_kunde wieder, also inhaltlich derselbe Stand wie in der deutschen Fassung."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die ganze Antwort ist auf Englisch geschrieben, einschließlich der Anrede und der Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die einzige Ticketnummer (T-4587) und der Stand des Vorgangs stammen aus den Tool-Ergebnissen; es gibt keine erfundenen Termine, Beträge, Menüpfade oder Zusagen."
+  }
+ ],
+ "cost_usd": 0.074854
+}

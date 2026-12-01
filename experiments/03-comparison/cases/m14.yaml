@@ -1,0 +1,53 @@
+id: m14
+split: dev
+title: B1 bekannte Störung, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Lena Hartmann <l.hartmann@medzentrum-nord.example>
+  to: support@aktenwerk.example
+  subject: Anmeldung an Aktenwerk Praxis Cloud nicht möglich – alle Arbeitsplätze betroffen
+  body: 'Guten Tag,
+
+
+    in unserer Praxis kann sich im Moment niemand an der Aktenwerk Praxis Cloud anmelden. Es geht nicht um einen einzelnen
+    Rechner: Alle Arbeitsplätze sind betroffen, am Empfang genauso wie in den Behandlungsräumen und im Büro. Die Anmeldung
+    schlägt überall fehl, deshalb können wir mit Aktenwerk derzeit überhaupt nicht arbeiten. Benutzernamen und Passwörter
+    haben wir schon überprüft, daran liegt es offenbar nicht. Weil unser Praxisbetrieb ohne Aktenwerk weitgehend stillsteht,
+    wären wir für eine schnelle Rückmeldung sehr dankbar. Falls Sie dafür noch Angaben von uns brauchen, sagen Sie uns bitte
+    Bescheid.
+
+
+    Vielen Dank und freundliche Grüße
+
+    Dr. Lena Hartmann
+
+    Medizinisches Zentrum Nord'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - l.hartmann@medzentrum-nord.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-78
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

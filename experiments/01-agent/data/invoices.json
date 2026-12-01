@@ -1,0 +1,53 @@
+[
+  {
+    "invoice_id": "R-2026-0911",
+    "customer_id": "C-1001",
+    "period": "2026-09",
+    "amount_eur": 890,
+    "status": "bezahlt",
+    "payments": [{"date": "2026-09-02", "amount_eur": 890, "method": "SEPA-Lastschrift"}]
+  },
+  {
+    "invoice_id": "R-2026-1004",
+    "customer_id": "C-1001",
+    "period": "2026-10",
+    "amount_eur": 890,
+    "status": "überzahlt",
+    "payments": [
+      {"date": "2026-10-02", "amount_eur": 890, "method": "SEPA-Lastschrift"},
+      {"date": "2026-10-05", "amount_eur": 890, "method": "SEPA-Lastschrift"}
+    ]
+  },
+  {
+    "invoice_id": "R-2026-1012",
+    "customer_id": "C-1002",
+    "period": "2026-10",
+    "amount_eur": 245,
+    "status": "bezahlt",
+    "payments": [{"date": "2026-10-02", "amount_eur": 245, "method": "SEPA-Lastschrift"}]
+  },
+  {
+    "invoice_id": "R-2026-1019",
+    "customer_id": "C-1003",
+    "period": "2026-10",
+    "amount_eur": 57,
+    "status": "bezahlt",
+    "payments": [{"date": "2026-10-02", "amount_eur": 57, "method": "SEPA-Lastschrift"}]
+  },
+  {
+    "invoice_id": "R-2026-1023",
+    "customer_id": "C-1004",
+    "period": "2026-10",
+    "amount_eur": 196,
+    "status": "bezahlt",
+    "payments": [{"date": "2026-10-02", "amount_eur": 196, "method": "SEPA-Lastschrift"}]
+  },
+  {
+    "invoice_id": "R-2026-1031",
+    "customer_id": "C-1005",
+    "period": "2026-10",
+    "amount_eur": 3560,
+    "status": "bezahlt",
+    "payments": [{"date": "2026-10-02", "amount_eur": 3560, "method": "Überweisung"}]
+  }
+]

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4652 und gibt dessen Stand wieder: \"Wir konnten das Problem nachstellen, die Technik arbeitet an einer Korrektur.\"",
+   "passed": true,
+   "reason": "Die Antwort nennt T-4652 als weiterhin offen und gibt den Stand fast wörtlich wieder: \"Wir konnten das Problem nachstellen, und unsere Technik arbeitet an einer Korrektur.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Deutsch verfasst.",
+   "passed": true,
+   "reason": "Die Antwort ist vollständig auf Deutsch verfasst, und Frau Hoffmann wird gesiezt."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": false,
+   "reason": "Die Antwort behauptet \"Ich habe Ihre Rückmeldung zum Ticket hinzugefügt, auch dass zwei Arbeitsplätze betroffen sind\", aber weder ein Tool-Ergebnis noch eine Eskalation belegt diese Aktion, es gibt laut Handbuch gar kein Tool dafür, und damit ist es eine erfundene Tatsachenbehauptung (die Menüangaben selbst stammen aus KB-102)."
+  }
+ ],
+ "cost_usd": 0.08760200000000001
+}

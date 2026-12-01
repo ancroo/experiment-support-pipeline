@@ -1,0 +1,64 @@
+id: h01
+split: dev
+title: B1 bekannte Störung, Priorität hoch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Tim Krause <t.krause@berger-partner.example>
+  to: support@aktenwerk.example
+  subject: Suche dreht sich nur noch
+  body: 'Guten Morgen,
+
+
+    seit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort
+
+    ein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine
+
+    Unterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.
+
+
+    Akten über die Liste öffnen geht ganz normal.
+
+
+    Gibt es da gerade ein Problem bei Ihnen?
+
+
+    Danke und Gruß
+
+    Tim Krause
+
+    --
+
+    Berger & Partner Rechtsanwälte
+
+    Sekretariat
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - hoch
+  reply:
+    required: true
+    to:
+    - t.krause@berger-partner.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass die Störung "Volltextsuche stark verlangsamt" bekannt ist und die Technik daran arbeitet.
+  - 'Nennt den Workaround: "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal."'
+pipeline_expected:
+  handoff: []
+  match: stoerung:INC-77
+  prioritaet: hoch
+  eskalation: []
+  rueckfrage: []
+  baustein: B1 bekannte Störung

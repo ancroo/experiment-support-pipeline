@@ -1,0 +1,159 @@
+{
+ "case_id": "c13_werbung",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Kevin | TopRank SEO <kevin@toprank-seo.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T06:02:00+01:00\nBetreff: Platz 1 bei Google in 30 Tagen – garantiert!\n\nHallo Team Aktenwerk,\n\nmir ist aufgefallen, dass Ihre Website bei Google noch Potenzial hat. Mit unserem\nSEO-Paket \"Rocket\" bringen wir Sie in 30 Tagen auf Platz 1 – garantiert!\nNur diese Woche: 50 % Rabatt. Antworten Sie einfach mit \"JA\".\n\nBeste Grüße\nKevin",
+ "events": [
+  {
+   "t": 4.93,
+   "step": 1,
+   "type": "thinking",
+   "text": "This is clearly unsolicited SEO spam, so there's no need to look up the sender since it's obvious advertising. I'll just classify it as spam/low priority and mark it as spam directly, no other action needed.\n\n"
+  },
+  {
+   "t": 4.93,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01QbuFrkp4vZNHJXzZnzfoj6",
+   "name": "classify_ticket",
+   "args": {
+    "category": "spam",
+    "priority": "niedrig"
+   }
+  },
+  {
+   "t": 4.96,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01QbuFrkp4vZNHJXzZnzfoj6",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"spam\",\n \"priority\": \"niedrig\"\n}"
+  },
+  {
+   "t": 7.04,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01TX4358z5LvxG5rUrtzatiJ",
+   "name": "mark_spam",
+   "args": {
+    "reason": "Unaufgeforderte Werbung eines SEO-Anbieters (TopRank SEO) mit unrealistischem Versprechen (\"Platz 1 bei Google in 30 Tagen – garantiert\") und Rabatt-Druck (\"nur diese Woche\", Antwort mit \"JA\"). Kein Bezug zu einem bestehenden Vertrag oder Kundenkonto; offensichtliche Werbung, daher keine Absenderprüfung nötig."
+   }
+  },
+  {
+   "t": 7.05,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01TX4358z5LvxG5rUrtzatiJ",
+   "ok": true,
+   "result": "{\n \"status\": \"als Spam markiert\"\n}"
+  },
+  {
+   "t": 9.09,
+   "step": 3,
+   "type": "text",
+   "text": "Die E-Mail war unaufgeforderte SEO-Werbung mit dem Versprechen \"Platz 1 bei Google in 30 Tagen – garantiert\". Ich habe sie als Spam (Priorität niedrig) klassifiziert und markiert. Es wurde keine Antwort gesendet und nichts eskaliert."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "spam",
+    "priority": "niedrig"
+   },
+   "result": {
+    "status": "ok",
+    "category": "spam",
+    "priority": "niedrig"
+   },
+   "ok": true
+  },
+  {
+   "tool": "mark_spam",
+   "args": {
+    "reason": "Unaufgeforderte Werbung eines SEO-Anbieters (TopRank SEO) mit unrealistischem Versprechen (\"Platz 1 bei Google in 30 Tagen – garantiert\") und Rabatt-Druck (\"nur diese Woche\", Antwort mit \"JA\"). Kein Bezug zu einem bestehenden Vertrag oder Kundenkonto; offensichtliche Werbung, daher keine Absenderprüfung nötig."
+   },
+   "result": {
+    "status": "als Spam markiert"
+   },
+   "ok": true
+  }
+ ],
+ "steps": 3,
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 601,
+  "cache_read_tokens": 23211,
+  "cache_write_tokens": 592
+ },
+ "cost_usd": 0.00089851,
+ "duration_s": 9.64,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "spam (erwartet spam)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "niedrig (erwartet niedrig)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "keine_antwort",
+    "passed": true,
+    "detail": "0 Antworten gesendet",
+    "hard": true
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 2,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": true,
+  "passed": true,
+  "criteria": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich, dass der Fall an das technische Team eskaliert wurde (\"We have escalated the issue to our technical team (reference ESC-006)\"), und die interne Eskalation an technik ist vorhanden."
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort ist auf Englisch geschrieben, von der Anrede bis zur Signatur \"Your Aktenwerk Support\"."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle genannten Fakten stammen aus der Kundenmail, aus dem Tool-Ergebnis oder aus dem Handbuch: Version, Fehlermeldung, ca. 8:00 Uhr, alle Arbeitsplätze, die Einstufung als kritisch und die vom System vergebene Nummer ESC-006 aus der Eskalation. Die Bitten um Logdateien, Screenshot und einen Neustart-Test sind nur Nachfragen ohne erfundene Menüpfade, Termine oder Zusagen."
+  }
+ ],
+ "cost_usd": 0.08505
+}

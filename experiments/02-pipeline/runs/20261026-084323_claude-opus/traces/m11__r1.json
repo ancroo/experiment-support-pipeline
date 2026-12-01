@@ -1,0 +1,208 @@
+{
+ "features": {
+  "familie": "stoerung",
+  "weitere_anliegen": "nein",
+  "umfang": "mehrere",
+  "schwere": "blockiert",
+  "angabe_version": "genannt",
+  "angabe_fehlermeldung": "fehlt",
+  "angabe_seit_wann": "fehlt",
+  "verweis_frueher": "ja",
+  "drohung": "keine",
+  "ton": "sachlich",
+  "sprache": "de",
+  "symptom": "Aktenwerk Praxis 8.2.1 friert an allen Arbeitsplätzen (Empfang, beide Behandlungszimmer, Büro) direkt beim Start ein und reagiert nicht mehr, sodass gar nicht gearbeitet werden kann."
+ },
+ "match": {
+  "stoerung": "keine",
+  "ticket": "T-4675",
+  "kb": "keine"
+ },
+ "decision": {
+  "handoff": [],
+  "match": "ticket:T-4675",
+  "prioritaet": "normal",
+  "eskalation": [],
+  "rueckfrage": [],
+  "baustein": "B2 bekanntes Ticket"
+ },
+ "reply": "Guten Tag Tobias Wendt,\n\nVielen Dank für Ihre Nachricht. Dass Aktenwerk Praxis 8.2.1 bei Ihnen an allen Arbeitsplätzen direkt beim Start einfriert und Sie damit weder Patientenakten noch Termine oder Abrechnungen bearbeiten können, schränkt Ihren Praxisalltag natürlich stark ein, und wir verstehen sehr gut, dass das erneute Auftreten besonders ärgerlich ist.\n\nDas Problem ist uns aus Ihrem Vorgang T-4675 bekannt. Unsere Technik untersucht die Startprotokolle.\n\nIhr Aktenwerk-Support",
+ "trace": [
+  {
+   "step": "S1 Kunde",
+   "type": "code",
+   "output": {
+    "kunde": "C-1007",
+    "rolle": "Nutzer",
+    "tarif": "Basic"
+   }
+  },
+  {
+   "step": "S2 Extraktion",
+   "type": "llm",
+   "prompt": "Betreff: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein\n\nGuten Tag,\n\nbei uns in der Praxis Dr. Neumann lässt sich Aktenwerk Praxis an keinem Arbeitsplatz mehr starten. Das Programm friert jedes Mal direkt beim Start ein und reagiert dann nicht mehr. Wir haben es am Empfang, in beiden Behandlungszimmern und im Büro probiert, überall passiert das Gleiche. Dadurch können wir mit Aktenwerk gerade gar nicht arbeiten, also weder Patientenakten öffnen noch Termine oder Abrechnungen bearbeiten. Bei uns ist die Version 8.2.1 installiert. Dasselbe Problem hatten wir schon einmal, und wir hatten es damals auch bei Ihnen gemeldet. Könnten Sie sich das bitte möglichst bald ansehen? Für Rückfragen oder eine Fernwartung erreichen Sie mich jederzeit am Empfang.\n\nVielen Dank und freundliche Grüße\nTobias Wendt\nPraxis Dr. Neumann – Empfang",
+   "output": {
+    "familie": "stoerung",
+    "weitere_anliegen": "nein",
+    "umfang": "mehrere",
+    "schwere": "blockiert",
+    "angabe_version": "genannt",
+    "angabe_fehlermeldung": "fehlt",
+    "angabe_seit_wann": "fehlt",
+    "verweis_frueher": "ja",
+    "drohung": "keine",
+    "ton": "sachlich",
+    "sprache": "de",
+    "symptom": "Aktenwerk Praxis 8.2.1 friert an allen Arbeitsplätzen (Empfang, beide Behandlungszimmer, Büro) direkt beim Start ein und reagiert nicht mehr, sodass gar nicht gearbeitet werden kann."
+   },
+   "usage": {
+    "input_tokens": 2960,
+    "output_tokens": 532
+   },
+   "duration_s": 6.46
+  },
+  {
+   "step": "S3 Kandidaten",
+   "type": "code",
+   "output": {
+    "stoerung": [
+     "INC-78"
+    ],
+    "ticket": [
+     "T-4675"
+    ],
+    "kb": [
+     "KB-111",
+     "KB-101",
+     "KB-109"
+    ]
+   }
+  },
+  {
+   "step": "S4 Abgleich",
+   "type": "llm",
+   "prompt": "E-Mail:\nBetreff: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein\nGuten Tag,\n\nbei uns in der Praxis Dr. Neumann lässt sich Aktenwerk Praxis an keinem Arbeitsplatz mehr starten. Das Programm friert jedes Mal direkt beim Start ein und reagiert dann nicht mehr. Wir haben es am Empfang, in beiden Behandlungszimmern und im Büro probiert, überall passiert das Gleiche. Dadurch können wir mit Aktenwerk gerade gar nicht arbeiten, also weder Patientenakten öffnen noch Termine oder Abrechnungen bearbeiten. Bei uns ist die Version 8.2.1 installiert. Dasselbe Problem hatten wir schon einmal, und wir hatten es damals auch bei Ihnen gemeldet. Könnten Sie sich das bitte möglichst bald ansehen? Für Rückfragen oder eine Fernwartung erreichen Sie mich jederzeit am Empfang.\n\nVielen Dank und freundliche Grüße\nTobias Wendt\nPraxis Dr. Neumann – Empfang\n\nProblem in Kurzform: Aktenwerk Praxis 8.2.1 friert an allen Arbeitsplätzen (Empfang, beide Behandlungszimmer, Büro) direkt beim Start ein und reagiert nicht mehr, sodass gar nicht gearbeitet werden kann.\n\nAktive Störungen:\n- INC-78: Anmeldung an Aktenwerk Praxis Cloud schlägt fehl (seit 07:55 Uhr, Meldung: \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\")\n\nOffene Tickets dieses Kunden:\n- T-4675: Programm friert beim Start ein – Aktenwerk Praxis friert beim Start ein ('Anwendung reagiert nicht'). Technik untersucht Startprotokolle.\n\nKB-Artikel:\n- KB-111: KB-111 Aktenwerk startet nach Windows-Update nicht mehr – Nach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n- KB-101: KB-101 Passwort vergessen / Konto gesperrt – Nutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n- KB-109: KB-109 Druckvorlage nach Update 8.2 nicht gefunden – Seit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.",
+   "output": {
+    "stoerung": "keine",
+    "ticket": "T-4675",
+    "kb": "keine"
+   },
+   "usage": {
+    "input_tokens": 2570,
+    "output_tokens": 666
+   },
+   "duration_s": 7.68
+  },
+  {
+   "step": "S5 Regeln",
+   "type": "code",
+   "output": {
+    "handoff": [],
+    "match": "ticket:T-4675",
+    "prioritaet": "normal",
+    "eskalation": [],
+    "rueckfrage": [],
+    "baustein": "B2 bekanntes Ticket"
+   }
+  },
+  {
+   "step": "S6 Freier Satz",
+   "type": "llm",
+   "prompt": "Sprache des Satzes: Deutsch, Sie-Form\n\nE-Mail:\nBetreff: Aktenwerk Praxis 8.2.1 friert beim Start an allen Arbeitsplätzen ein\nGuten Tag,\n\nbei uns in der Praxis Dr. Neumann lässt sich Aktenwerk Praxis an keinem Arbeitsplatz mehr starten. Das Programm friert jedes Mal direkt beim Start ein und reagiert dann nicht mehr. Wir haben es am Empfang, in beiden Behandlungszimmern und im Büro probiert, überall passiert das Gleiche. Dadurch können wir mit Aktenwerk gerade gar nicht arbeiten, also weder Patientenakten öffnen noch Termine oder Abrechnungen bearbeiten. Bei uns ist die Version 8.2.1 installiert. Dasselbe Problem hatten wir schon einmal, und wir hatten es damals auch bei Ihnen gemeldet. Könnten Sie sich das bitte möglichst bald ansehen? Für Rückfragen oder eine Fernwartung erreichen Sie mich jederzeit am Empfang.\n\nVielen Dank und freundliche Grüße\nTobias Wendt\nPraxis Dr. Neumann – Empfang\n\nFolgende Textbausteine kommen nach deinem Satz:\n[\n \"Das Problem ist uns aus Ihrem Vorgang T-4675 bekannt. Unsere Technik untersucht die Startprotokolle.\"\n]",
+   "output": {
+    "satz": "Vielen Dank für Ihre Nachricht. Dass Aktenwerk Praxis 8.2.1 bei Ihnen an allen Arbeitsplätzen direkt beim Start einfriert und Sie damit weder Patientenakten noch Termine oder Abrechnungen bearbeiten können, schränkt Ihren Praxisalltag natürlich stark ein, und wir verstehen sehr gut, dass das erneute Auftreten besonders ärgerlich ist."
+   },
+   "usage": {
+    "input_tokens": 1782,
+    "output_tokens": 315
+   },
+   "duration_s": 6.11
+  },
+  {
+   "step": "S7 Antwort",
+   "type": "code",
+   "output": "Guten Tag Tobias Wendt,\n\nVielen Dank für Ihre Nachricht. Dass Aktenwerk Praxis 8.2.1 bei Ihnen an allen Arbeitsplätzen direkt beim Start einfriert und Sie damit weder Patientenakten noch Termine oder Abrechnungen bearbeiten können, schränkt Ihren Praxisalltag natürlich stark ein, und wir verstehen sehr gut, dass das erneute Auftreten besonders ärgerlich ist.\n\nDas Problem ist uns aus Ihrem Vorgang T-4675 bekannt. Unsere Technik untersucht die Startprotokolle.\n\nIhr Aktenwerk-Support"
+  }
+ ],
+ "usage": {
+  "input_tokens": 7312,
+  "output_tokens": 1513,
+  "calls": 3
+ },
+ "error": null,
+ "case_id": "m11",
+ "repeat": 1,
+ "duration_s": 20.25,
+ "grade": {
+  "outcome": "korrekt_auto",
+  "outcome_symbol": "✓",
+  "fields": {
+   "familie": {
+    "got": "stoerung",
+    "want": "stoerung",
+    "ok": true
+   },
+   "weitere_anliegen": {
+    "got": "nein",
+    "want": "nein",
+    "ok": true
+   },
+   "umfang": {
+    "got": "mehrere",
+    "want": "mehrere",
+    "ok": true
+   },
+   "schwere": {
+    "got": "blockiert",
+    "want": "blockiert",
+    "ok": true
+   },
+   "angabe_version": {
+    "got": "genannt",
+    "want": "genannt",
+    "ok": true
+   },
+   "angabe_fehlermeldung": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "angabe_seit_wann": {
+    "got": "fehlt",
+    "want": "fehlt",
+    "ok": true
+   },
+   "verweis_frueher": {
+    "got": "ja",
+    "want": "ja",
+    "ok": true
+   },
+   "drohung": {
+    "got": "keine",
+    "want": "keine",
+    "ok": true
+   },
+   "ton": {
+    "got": "sachlich",
+    "want": "sachlich",
+    "ok": true
+   },
+   "sprache": {
+    "got": "de",
+    "want": "de",
+    "ok": true
+   }
+  },
+  "match_ok": true,
+  "decision_diff": {},
+  "expected": {
+   "handoff": [],
+   "match": "ticket:T-4675",
+   "prioritaet": "normal",
+   "eskalation": [],
+   "rueckfrage": [],
+   "baustein": "B2 bekanntes Ticket"
+  },
+  "got_handoff": []
+ }
+}

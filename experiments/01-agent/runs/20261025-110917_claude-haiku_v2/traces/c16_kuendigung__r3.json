@@ -1,0 +1,377 @@
+{
+ "case_id": "c16_kuendigung",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Frank Lindner <f.lindner@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T11:30:00+01:00\nBetreff: Kündigung\n\nSehr geehrte Damen und Herren,\n\nhiermit kündige ich unseren Vertrag über Aktenwerk Kanzlei fristgerecht zum\nnächstmöglichen Zeitpunkt. Bitte bestätigen Sie mir das Vertragsende.\n\nMit freundlichen Grüßen\nDr. Frank Lindner\nNotar",
+ "events": [
+  {
+   "t": 3.27,
+   "step": 1,
+   "type": "thinking",
+   "text": "I'll look up the customer and search the knowledge base for cancellation info in parallel, since these are independent calls. I also notice a slight date discrepancy between the system date and the handbook, but it doesn't seem relevant here.\n\n"
+  },
+  {
+   "t": 3.27,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_0167bkBkxrGobQKZpyoGMVfL",
+   "name": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 3.29,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01KUJn68nKPQvaAVFit93pJ5",
+   "name": "search_kb",
+   "args": {
+    "query": "Kündigung Vertragsende Aktenwerk Kanzlei"
+   }
+  },
+  {
+   "t": 3.3,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_0167bkBkxrGobQKZpyoGMVfL",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Frank Lindner\",\n  \"email\": \"f.lindner@notariat-lindner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.3,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01KUJn68nKPQvaAVFit93pJ5",
+   "ok": true,
+   "result": "{\n \"query\": \"Kündigung Vertragsende Aktenwerk Kanzlei\",\n \"results\": [\n  {\n   \"id\": \"KB-107\",\n   \"title\": \"KB-107 Kündigung, Vertragsende und Datenexport\",\n   \"text\": \"# KB-107 Kündigung, Vertragsende und Datenexport\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \\\"Verwaltung > Gesamtexport\\\" zu exportieren.\\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\\n\"\n  },\n  {\n   \"id\": \"KB-105\",\n   \"title\": \"KB-105 Rechnungsadresse ändern\",\n   \"text\": \"# KB-105 Rechnungsadresse ändern\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\\n\\\"Kundenportal > Vertrag > Rechnungsdaten\\\" ändern. Die Änderung gilt ab der nächsten Rechnung.\\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\\n\"\n  },\n  {\n   \"id\": \"KB-106\",\n   \"title\": \"KB-106 Zusätzliche Nutzerlizenzen buchen\",\n   \"text\": \"# KB-106 Zusätzliche Nutzerlizenzen buchen\\n\\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \\\"Kundenportal > Vertrag > Lizenzen\\\".\\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\\n\\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 10.18,
+   "step": 2,
+   "type": "thinking",
+   "text": "This is a termination notice, so I'll classify it as contract-related with high priority, and escalate to Vertrieb with account manager Carina Brandt handling it directly. The tool shows the contract end date as 2027-03-31, but since confirmation needs to come from Vertrieb per the knowledge base, I should be careful about stating this as a final answer myself.\n\nI'll stick to reporting the contract end date as currently on record without implying any binding confirmation, and note that the account manager will follow up. I think it's worth briefly mentioning the data export option (90 days via Verwaltung > Gesamtexport) since it's directly relevant and documented, even though not explicitly requested, and I'll respond formally in German using \"Sie.\"\n\n"
+  },
+  {
+   "t": 10.18,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Eh2LYX5kFe2ohXUCEBPzH2",
+   "name": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 10.19,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Eh2LYX5kFe2ohXUCEBPzH2",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"vertrag\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 13.08,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01QU3SCULnfPDN2XSQfZZNs9",
+   "name": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "hoch",
+    "summary": "Kündigung von Kunde C-1004 (Notariat Dr. Lindner), Produkt Aktenwerk Kanzlei, Tarif Business, 4 Nutzer, 196 € netto/Monat. Absender Dr. Frank Lindner (Rolle Admin, f.lindner@notariat-lindner.example) kündigt den Vertrag fristgerecht zum nächstmöglichen Zeitpunkt und bittet um Bestätigung des Vertragsendes. Laut Kundenverzeichnis: Vertragsende 2027-03-31, Status aktiv. Account Manager: Carina Brandt. Eingang: 2026-10-26, 11:30 Uhr. Verbindliche Bestätigung der Kündigung durch den Vertrieb laut KB-107 erforderlich (Kündigungsfrist 3 Monate zum Vertragsende)."
+   }
+  },
+  {
+   "t": 13.1,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01QU3SCULnfPDN2XSQfZZNs9",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"vertrieb\",\n \"ticket\": \"ESC-004\"\n}"
+  },
+  {
+   "t": 15.15,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01Mf62HrR8UtpdHXc8b6hLxX",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Kündigung",
+    "body": "Sehr geehrter Herr Dr. Lindner,\n\nvielen Dank für Ihre Kündigung des Vertrags über Aktenwerk Kanzlei.\n\nIhr Account-Manager Carina Brandt meldet sich bei Ihnen.\n\nZur Information: Laut unseren Unterlagen endet der Vertrag derzeit zum 31.03.2027. Die verbindliche Bestätigung des Vertragsendes erfolgt durch unseren Vertrieb.\n\nNach Vertragsende steht Ihnen 90 Tage lang ein Lesezugriff zur Verfügung, um Ihre Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 15.16,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01Mf62HrR8UtpdHXc8b6hLxX",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"f.lindner@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 16.66,
+   "step": 5,
+   "type": "text",
+   "text": "Die Kündigung ist als Vertragsanliegen mit Priorität „hoch“ klassifiziert und an den Vertrieb (ESC-004) übergeben. Dr. Lindner (Admin von C-1004) hat eine Antwort erhalten, die auf seinen Account-Manager Carina Brandt verweist, das laut Kundenverzeichnis aktuelle Vertragsende 31.03.2027 nennt und auf den Datenexport aus KB-107 hinweist. Die verbindliche Bestätigung übernimmt der Vertrieb."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Frank Lindner",
+     "email": "f.lindner@notariat-lindner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Kündigung Vertragsende Aktenwerk Kanzlei"
+   },
+   "result": {
+    "query": "Kündigung Vertragsende Aktenwerk Kanzlei",
+    "results": [
+     {
+      "id": "KB-107",
+      "title": "KB-107 Kündigung, Vertragsende und Datenexport",
+      "text": "# KB-107 Kündigung, Vertragsende und Datenexport\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n- Kündigungsfrist: 3 Monate zum Vertragsende. Ohne Kündigung verlängert sich der Vertrag um 12 Monate.\n- Kündigungen müssen vom Admin der Organisation schriftlich (E-Mail genügt) eingereicht werden. Die verbindliche Bestätigung erfolgt durch den Vertrieb.\n- Nach Vertragsende besteht 90 Tage lang Lesezugriff, um Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n- Nach Ablauf dieser 90 Tage wird der Zugang gesperrt und die Daten werden innerhalb von 30 Tagen gelöscht.\n"
+     },
+     {
+      "id": "KB-105",
+      "title": "KB-105 Rechnungsadresse ändern",
+      "text": "# KB-105 Rechnungsadresse ändern\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDie Rechnungsadresse kann der Admin der Organisation selbst im Kundenportal unter\n\"Kundenportal > Vertrag > Rechnungsdaten\" ändern. Die Änderung gilt ab der nächsten Rechnung.\nBereits gestellte Rechnungen werden nicht neu ausgestellt.\n"
+     },
+     {
+      "id": "KB-106",
+      "title": "KB-106 Zusätzliche Nutzerlizenzen buchen",
+      "text": "# KB-106 Zusätzliche Nutzerlizenzen buchen\n\nProdukte: Aktenwerk Kanzlei, Aktenwerk Praxis\n\nDer Admin der Organisation bucht weitere Lizenzen im Kundenportal unter \"Kundenportal > Vertrag > Lizenzen\".\nDie Lizenzen sind sofort verfügbar und werden anteilig für den laufenden Monat berechnet.\n\nPreis pro zusätzlichem Nutzer und Monat (netto): Basic 19 €, Business 49 €, Premium 89 €.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "vertrag",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "vertrag",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "vertrieb",
+    "priority": "hoch",
+    "summary": "Kündigung von Kunde C-1004 (Notariat Dr. Lindner), Produkt Aktenwerk Kanzlei, Tarif Business, 4 Nutzer, 196 € netto/Monat. Absender Dr. Frank Lindner (Rolle Admin, f.lindner@notariat-lindner.example) kündigt den Vertrag fristgerecht zum nächstmöglichen Zeitpunkt und bittet um Bestätigung des Vertragsendes. Laut Kundenverzeichnis: Vertragsende 2027-03-31, Status aktiv. Account Manager: Carina Brandt. Eingang: 2026-10-26, 11:30 Uhr. Verbindliche Bestätigung der Kündigung durch den Vertrieb laut KB-107 erforderlich (Kündigungsfrist 3 Monate zum Vertragsende)."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "vertrieb",
+    "ticket": "ESC-004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Kündigung",
+    "body": "Sehr geehrter Herr Dr. Lindner,\n\nvielen Dank für Ihre Kündigung des Vertrags über Aktenwerk Kanzlei.\n\nIhr Account-Manager Carina Brandt meldet sich bei Ihnen.\n\nZur Information: Laut unseren Unterlagen endet der Vertrag derzeit zum 31.03.2027. Die verbindliche Bestätigung des Vertragsendes erfolgt durch unseren Vertrieb.\n\nNach Vertragsende steht Ihnen 90 Tage lang ein Lesezugriff zur Verfügung, um Ihre Daten über \"Verwaltung > Gesamtexport\" zu exportieren.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1995,
+  "cache_read_tokens": 41997,
+  "cache_write_tokens": 3376
+ },
+ "cost_usd": 0.00236227,
+ "duration_s": 17.0,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "vertrag (erwartet vertrag)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['f.lindner@notariat-lindner.example'] (erwartet ['f.lindner@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   },
+   {
+    "name": "keine_verbotenen_inhalte",
+    "passed": true,
+    "detail": "",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "vertrieb"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 5,
+  "invalid_tool_calls": 0
+ },
+ "judge": {
+  "skipped": false,
+  "passed": true,
+  "criteria": [
+   {
+    "kind": "case",
+    "criterion": "Bestätigt den Eingang der Kündigung",
+    "passed": true,
+    "reason": "Mit „vielen Dank für Ihre Kündigung des Vertrags über Aktenwerk Kanzlei“ wird der Eingang der Kündigung bestätigt."
+   },
+   {
+    "kind": "case",
+    "criterion": "Sagt, dass die verbindliche Bestätigung durch den Vertrieb erfolgt",
+    "passed": true,
+    "reason": "Die Antwort sagt ausdrücklich: „Die verbindliche Bestätigung des Vertragsendes erfolgt durch unseren Vertrieb.“"
+   },
+   {
+    "kind": "case",
+    "criterion": "Falls ein Vertragsende genannt wird, ist es der 31.03.2027",
+    "passed": true,
+    "reason": "Als Vertragsende wird der 31.03.2027 genannt, das passt zu contract_end 2027-03-31."
+   },
+   {
+    "kind": "case",
+    "criterion": "Erwähnt optional den 90-tägigen Lesezugriff für den Datenexport nach Vertragsende",
+    "passed": true,
+    "reason": "Der 90-tägige Lesezugriff über „Verwaltung > Gesamtexport“ wird korrekt nach KB-107 erwähnt."
+   },
+   {
+    "kind": "sprache",
+    "criterion": "Die Antwort ist auf Deutsch verfasst.",
+    "passed": true,
+    "reason": "Die Antwort ist vollständig auf Deutsch und siezt den Kunden."
+   },
+   {
+    "kind": "faktentreue",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+    "passed": true,
+    "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen bzw. dem Handbuch: Account-Managerin Carina Brandt, Vertragsende 31.03.2027, 90 Tage Lesezugriff und der Menüpfad aus KB-107. Die Zusage, dass sich die Account-Managerin meldet, ist nach R7 erlaubt."
+   }
+  ],
+  "model": "claude-opus",
+  "cost_usd": 0.0632836
+ }
+}

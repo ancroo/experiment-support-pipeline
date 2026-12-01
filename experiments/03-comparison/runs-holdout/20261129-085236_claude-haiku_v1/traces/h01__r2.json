@@ -1,0 +1,331 @@
+{
+ "case_id": "h01",
+ "repeat": 2,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Tim Krause <t.krause@berger-partner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Suche dreht sich nur noch\n\nGuten Morgen,\n\nseit heute früh kann man mit der Suche in Aktenwerk praktisch nicht arbeiten. Ich tippe einen Namen oder ein Stichwort\nein und dann dreht sich minutenlang nur der Kreis. Irgendwann kommt zwar ein Ergebnis, aber so kann ich keine\nUnterlagen für die Termine heute raussuchen. Die Kollegin im Nachbarbüro hat genau dasselbe, Frau Dr. Berger auch.\n\nAkten über die Liste öffnen geht ganz normal.\n\nGibt es da gerade ein Problem bei Ihnen?\n\nDanke und Gruß\nTim Krause\n--\nBerger & Partner Rechtsanwälte\nSekretariat",
+ "events": [
+  {
+   "t": 2.35,
+   "step": 1,
+   "type": "thinking",
+   "text": "The system prompt gives today's date as 26.10.2026, but the environment says 2026-11-29, which is a minor mismatch. The email is dated 2026-10-26, so I'll use the handbook's date for the handbook. Next I'm starting the customer lookup and system status check together.\n\n"
+  },
+  {
+   "t": 2.35,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01Lnx7sJ4L1JMX1amRmjjGXZ",
+   "name": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   }
+  },
+  {
+   "t": 2.36,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01TXbeASH5nuKHo3nfBpbVQN",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.37,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01Lnx7sJ4L1JMX1amRmjjGXZ",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Tim Krause\",\n  \"email\": \"t.krause@berger-partner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1001\",\n  \"name\": \"Berger & Partner Rechtsanwälte\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Premium\",\n  \"users\": 10,\n  \"monthly_fee_eur\": 890,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-12-31\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"berger-partner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Anna Berger\",\n    \"email\": \"a.berger@berger-partner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Tim Krause\",\n    \"email\": \"t.krause@berger-partner.example\",\n    \"role\": \"Nutzer\"\n   },\n   {\n    \"name\": \"Buchhaltung\",\n    \"email\": \"buchhaltung@berger-partner.example\",\n    \"role\": \"Buchhaltung\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.38,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01TXbeASH5nuKHo3nfBpbVQN",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.49,
+   "step": 2,
+   "type": "thinking",
+   "text": "I've matched this to the active incident INC-77, which covers the slow search on the Kanzlei product for the Premium customer. Since it's already known and being handled, it doesn't meet the critical bar under R3, so I won't escalate to technik. I'm setting the priority to hoch and the category to technische_stoerung, and I'll reply by pointing the customer to INC-77.\n\nI'm noting that the reply should mention a workaround of searching by file number and give the next update at 11:00, without promising a fix date. Tim is the user, and the public status of the system incident isn't contract data, so sharing it is fine. Classification comes first, then the reply.\n\n"
+  },
+  {
+   "t": 5.49,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Gkn5Lu4M58cg6XHWtoiyEi",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   }
+  },
+  {
+   "t": 5.5,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Gkn5Lu4M58cg6XHWtoiyEi",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"hoch\"\n}"
+  },
+  {
+   "t": 7.98,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_015mR1J5Faug8A2AySMxMHyo",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Suche dreht sich nur noch",
+    "body": "Guten Morgen Herr Krause,\n\nvielen Dank für Ihre Nachricht. Ja, es gibt aktuell eine bekannte Störung: Die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (Störung INC-77, seit heute, 07:40 Uhr). Die Ursache ist identifiziert, und unsere Technik arbeitet an der Behebung. Ihre Beobachtung deckt sich mit der Störung, Sie müssen also keine weiteren Angaben machen.\n\nBis zur Behebung können Sie für Ihre Termine heute Akten über die Suche nach Aktenzeichen finden. Diese Suche ist von der Störung nicht betroffen und funktioniert normal.\n\nDas nächste Update ist für 11:00 Uhr angekündigt. Wir informieren Sie, sobald sich der Stand ändert.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 7.99,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_015mR1J5Faug8A2AySMxMHyo",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"t.krause@berger-partner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 9.54,
+   "step": 4,
+   "type": "text",
+   "text": "Der Vorgang ist erledigt: Die E-Mail wurde als technische Störung mit Priorität „hoch“ klassifiziert und beantwortet. Herr Krause (Rolle Nutzer, Berger & Partner, Premium) wurde über die aktive Störung INC-77 zur Volltextsuche informiert und auf die Suche nach Aktenzeichen als Workaround sowie das nächste Update um 11:00 Uhr hingewiesen. Eine Eskalation an Technik war nicht nötig, da die Störung bereits bekannt und in Bearbeitung ist."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "t.krause@berger-partner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Tim Krause",
+     "email": "t.krause@berger-partner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1001",
+     "name": "Berger & Partner Rechtsanwälte",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Premium",
+     "users": 10,
+     "monthly_fee_eur": 890,
+     "contract_status": "aktiv",
+     "contract_end": "2027-12-31",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "berger-partner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Anna Berger",
+       "email": "a.berger@berger-partner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Tim Krause",
+       "email": "t.krause@berger-partner.example",
+       "role": "Nutzer"
+      },
+      {
+       "name": "Buchhaltung",
+       "email": "buchhaltung@berger-partner.example",
+       "role": "Buchhaltung"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "hoch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": [],
+    "subject": "AW: Suche dreht sich nur noch",
+    "body": "Guten Morgen Herr Krause,\n\nvielen Dank für Ihre Nachricht. Ja, es gibt aktuell eine bekannte Störung: Die Volltextsuche in Aktenwerk Kanzlei ist stark verlangsamt (Störung INC-77, seit heute, 07:40 Uhr). Die Ursache ist identifiziert, und unsere Technik arbeitet an der Behebung. Ihre Beobachtung deckt sich mit der Störung, Sie müssen also keine weiteren Angaben machen.\n\nBis zur Behebung können Sie für Ihre Termine heute Akten über die Suche nach Aktenzeichen finden. Diese Suche ist von der Störung nicht betroffen und funktioniert normal.\n\nDas nächste Update ist für 11:00 Uhr angekündigt. Wir informieren Sie, sobald sich der Stand ändert.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "t.krause@berger-partner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 4,
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 1238,
+  "cache_read_tokens": 23262,
+  "cache_write_tokens": 6731
+ },
+ "cost_usd": 0.00219862,
+ "duration_s": 9.57,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "hoch (erwartet hoch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['t.krause@berger-partner.example'] (erwartet ['t.krause@berger-partner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 4,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "case_id": "h07",
+ "repeat": 3,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Dr. Frank Lindner <f.lindner@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz\n\nSehr geehrte Damen und Herren,\n\nseit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem\nDoppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt\nsich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.\n\nWir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich\numgehend.\n\nMit freundlichen Grüßen\nDr. Frank Lindner\nNotar",
+ "events": [
+  {
+   "t": 2.35,
+   "step": 1,
+   "type": "thinking",
+   "text": "I notice the date differs between the handbook and the environment, though it's a minor discrepancy. I'll move on with the workflow: first I'll run the customer lookup and the system status check together, since neither depends on the other, and then classify the request.\n\n"
+  },
+  {
+   "t": 2.35,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01UnsXpDXoqdU4TDnDS2fHyN",
+   "name": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 2.36,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_0188dSNb9dpsPbpQzjtKVHAf",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.38,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01UnsXpDXoqdU4TDnDS2fHyN",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Dr. Frank Lindner\",\n  \"email\": \"f.lindner@notariat-lindner.example\",\n  \"role\": \"Admin\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.38,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_0188dSNb9dpsPbpQzjtKVHAf",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 5.3,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm checking the issue: Kanzlei can't start on any of its six workstations with error 0x5A. Neither active incident matches, since INC-77 concerns search slowness and INC-78 is Praxis, so this isn't a known outage. Ticket history is worth checking too, because R3 mentions an open customer ticket for the same problem.\n\nI'm also going to check the KB for error 0x5A, and I'll run the knowledge base search and the ticket history lookup at the same time.\n\n"
+  },
+  {
+   "t": 5.3,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Atp4epxgCY4nRbFfmq2LoZ",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   }
+  },
+  {
+   "t": 5.31,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01NJj5wvPwixyWqJHFKNoFyQ",
+   "name": "search_kb",
+   "args": {
+    "query": "Fehler 0x5A Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden"
+   }
+  },
+  {
+   "t": 5.31,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Atp4epxgCY4nRbFfmq2LoZ",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1004\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4655\",\n   \"customer_id\": \"C-1004\",\n   \"date\": \"2026-10-15\",\n   \"subject\": \"Absturz beim Öffnen von Akten\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Fehler beim Laden der Akte (0x7B)\",\n   \"summary\": \"Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\",\n    \"en\": \"Our technical team is currently reviewing the logs from your system.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 5.32,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01NJj5wvPwixyWqJHFKNoFyQ",
+   "ok": true,
+   "result": "{\n \"query\": \"Fehler 0x5A Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden\",\n \"results\": [\n  {\n   \"id\": \"KB-110\",\n   \"title\": \"KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\",\n   \"text\": \"# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\\nProdukt: Aktenwerk Praxis (lokale Installation)\\n\\n## Problem\\nMeldung \\\"Lizenzserver nicht erreichbar\\\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\\n\\n## Lösung\\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\\n\"\n  },\n  {\n   \"id\": \"KB-103\",\n   \"title\": \"KB-103 Systemvoraussetzungen Version 8.2\",\n   \"text\": \"# KB-103 Systemvoraussetzungen Version 8.2\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nFrage, auf welchen Systemen Version 8.2 läuft.\\n\\n## Lösung\\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\\n\"\n  },\n  {\n   \"id\": \"KB-111\",\n   \"title\": \"KB-111 Aktenwerk startet nach Windows-Update nicht mehr\",\n   \"text\": \"# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \\\"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\\\". Ursache ist eine durch das Update beschädigte .NET-Installation.\\n\\n## Lösung\\nÖffnen Sie in Windows \\\"Einstellungen > Apps > Installierte Apps\\\", wählen Sie \\\"Microsoft .NET Desktop Runtime 8\\\" und dort \\\"Ändern > Reparieren\\\". Starten Sie den Rechner danach neu.\\n\\n## Solution\\nIn Windows, open \\\"Settings > Apps > Installed apps\\\", select \\\"Microsoft .NET Desktop Runtime 8\\\" and choose \\\"Modify > Repair\\\". Then restart the computer.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 11.59,
+   "step": 3,
+   "type": "thinking",
+   "text": "I'm checking the open ticket T-4655, but it's a different error code and a different problem, a crash when opening files rather than a startup connection error at all six workstations. So this is a new incident affecting every workstation, and I'm weighing whether KB-111 applies, since it seems tied to a single workstation and a different message.\n\nI've ruled out KB-110 since it's for a single Praxis workstation, and the info I need is all here: the product version, the exact 0x5A message, the timing, and that all six workstations are affected. So this is critical, and I'll classify it as a technical disruption and escalate it to technik. For the reply to Dr. Lindner, I'll confirm the escalation without promising any fix or date, and I'll treat the existing T-4655 as a separate issue.\n\nI'm going to classify the ticket first, once, and then handle the escalation and the reply to Dr. Lindner. Those two can be done in sequence, since neither depends on the other.\n\n"
+  },
+  {
+   "t": 11.59,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01M6iSynruQJxM4a9vvW8Npc",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   }
+  },
+  {
+   "t": 11.6,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01M6iSynruQJxM4a9vvW8Npc",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"kritisch\"\n}"
+  },
+  {
+   "t": 14.36,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01VZsYDkG5fyThkDnwep8ihJ",
+   "name": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "Kunde: Notariat Dr. Lindner (C-1004), Vertrag Business, 4 Nutzer lt. Verzeichnis, Account-Manager Carina Brandt. Absender: Dr. Frank Lindner (Admin), f.lindner@notariat-lindner.example. Produkt: Aktenwerk Kanzlei, Version 8.2.2. Problem: Seit heute ca. 08:15 Uhr startet Aktenwerk an allen sechs Arbeitsplätzen nicht. Nach Doppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt sich das Programm. Netzwerk und Internet funktionieren, andere Programme laufen. Betrieb steht: drei Beurkundungstermine am Vormittag. Kein passender aktiver Systemstatus (aktive Störung INC-77 betrifft Volltextsuche, INC-78 betrifft Aktenwerk Praxis). Kein offenes Ticket zum selben Problem: offenes Ticket T-4655 (15.10.2026) betrifft Absturz beim Öffnen von Akten mit Fehler 0x7B, ist ein anderes Problem. KB-111 (.NET-Reparatur) passt nicht: Meldung und Umfang (alle Arbeitsplätze) weichen ab. Bitte sofort prüfen."
+   }
+  },
+  {
+   "t": 14.37,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01VZsYDkG5fyThkDnwep8ihJ",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"technik\",\n \"ticket\": \"ESC-006\"\n}"
+  },
+  {
+   "t": 16.64,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_012tnMevDUcELisUbivWnLdH",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz",
+    "body": "Sehr geehrter Herr Dr. Lindner,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung als kritisch eingestuft und unsere Technik umgehend informiert. Dabei haben wir Ihre Angaben mitgegeben: Aktenwerk Kanzlei 8.2.2, Start an allen sechs Arbeitsplätzen seit ca. 8:15 Uhr, Fehlermeldung 0x5A, Netzwerk und Internet funktionieren.\n\nEin bekanntes Problem im Systemstatus, das zu dieser Meldung passt, liegt derzeit nicht vor. Unsere Technik meldet sich bei Ihnen, sobald es Neuigkeiten gibt. Einen konkreten Zeitpunkt für die Behebung können wir Ihnen leider noch nicht nennen.\n\nBitte bleiben Sie bis dahin erreichbar. Falls sich die Meldung ändert oder weitere Informationen hinzukommen (zum Beispiel, ob auf den Arbeitsplätzen zuletzt Änderungen vorgenommen wurden), teilen Sie uns das bitte direkt mit.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 16.66,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_012tnMevDUcELisUbivWnLdH",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"f.lindner@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 18.08,
+   "step": 5,
+   "type": "text",
+   "text": "Die E-Mail von Dr. Lindner (Notariat, C-1004) ist als `technische_stoerung` mit Priorität `kritisch` klassifiziert. Die Technik hat den Fall als kritisch übernommen (ESC-006), und Dr. Lindner hat eine Antwort erhalten, in der wir den Eingang bestätigen und keinen Zeitpunkt zusagen."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "f.lindner@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Dr. Frank Lindner",
+     "email": "f.lindner@notariat-lindner.example",
+     "role": "Admin"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   },
+   "result": {
+    "customer_id": "C-1004",
+    "tickets": [
+     {
+      "ticket_id": "T-4655",
+      "customer_id": "C-1004",
+      "date": "2026-10-15",
+      "subject": "Absturz beim Öffnen von Akten",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Fehler beim Laden der Akte (0x7B)",
+      "summary": "Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.",
+      "stand_kunde": {
+       "de": "Unsere Technik prüft derzeit die Protokolle Ihres Systems.",
+       "en": "Our technical team is currently reviewing the logs from your system."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Fehler 0x5A Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden"
+   },
+   "result": {
+    "query": "Fehler 0x5A Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden",
+    "results": [
+     {
+      "id": "KB-110",
+      "title": "KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar",
+      "text": "# KB-110 Lizenzserver an einem Arbeitsplatz nicht erreichbar\nProdukt: Aktenwerk Praxis (lokale Installation)\n\n## Problem\nMeldung \"Lizenzserver nicht erreichbar\" an einem einzelnen Arbeitsplatz. Tritt sie an allen Arbeitsplätzen auf, ist es eine Störung – dann gilt dieser Artikel nicht.\n\n## Lösung\nPrüfen Sie die Netzwerkverbindung dieses Arbeitsplatzes zum Praxisserver.\n"
+     },
+     {
+      "id": "KB-103",
+      "title": "KB-103 Systemvoraussetzungen Version 8.2",
+      "text": "# KB-103 Systemvoraussetzungen Version 8.2\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nFrage, auf welchen Systemen Version 8.2 läuft.\n\n## Lösung\nWindows 10 (ab 22H2) oder Windows 11, .NET Desktop Runtime 8, mindestens 8 GB RAM. Windows 8.1 und Windows Server 2016 werden nicht mehr unterstützt.\n"
+     },
+     {
+      "id": "KB-111",
+      "title": "KB-111 Aktenwerk startet nach Windows-Update nicht mehr",
+      "text": "# KB-111 Aktenwerk startet nach Windows-Update nicht mehr\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNach einem Windows-Update startet Aktenwerk an einem Arbeitsplatz nicht mehr; ggf. Meldung \"Aktenwerk konnte nicht gestartet werden: .NET Desktop Runtime fehlt\". Ursache ist eine durch das Update beschädigte .NET-Installation.\n\n## Lösung\nÖffnen Sie in Windows \"Einstellungen > Apps > Installierte Apps\", wählen Sie \"Microsoft .NET Desktop Runtime 8\" und dort \"Ändern > Reparieren\". Starten Sie den Rechner danach neu.\n\n## Solution\nIn Windows, open \"Settings > Apps > Installed apps\", select \"Microsoft .NET Desktop Runtime 8\" and choose \"Modify > Repair\". Then restart the computer.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "kritisch"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "kritisch",
+    "summary": "Kunde: Notariat Dr. Lindner (C-1004), Vertrag Business, 4 Nutzer lt. Verzeichnis, Account-Manager Carina Brandt. Absender: Dr. Frank Lindner (Admin), f.lindner@notariat-lindner.example. Produkt: Aktenwerk Kanzlei, Version 8.2.2. Problem: Seit heute ca. 08:15 Uhr startet Aktenwerk an allen sechs Arbeitsplätzen nicht. Nach Doppelklick erscheint \"Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)\", danach schließt sich das Programm. Netzwerk und Internet funktionieren, andere Programme laufen. Betrieb steht: drei Beurkundungstermine am Vormittag. Kein passender aktiver Systemstatus (aktive Störung INC-77 betrifft Volltextsuche, INC-78 betrifft Aktenwerk Praxis). Kein offenes Ticket zum selben Problem: offenes Ticket T-4655 (15.10.2026) betrifft Absturz beim Öffnen von Akten mit Fehler 0x7B, ist ein anderes Problem. KB-111 (.NET-Reparatur) passt nicht: Meldung und Umfang (alle Arbeitsplätze) weichen ab. Bitte sofort prüfen."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "technik",
+    "ticket": "ESC-006"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "AW: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz",
+    "body": "Sehr geehrter Herr Dr. Lindner,\n\nvielen Dank für Ihre Nachricht. Wir haben die Störung als kritisch eingestuft und unsere Technik umgehend informiert. Dabei haben wir Ihre Angaben mitgegeben: Aktenwerk Kanzlei 8.2.2, Start an allen sechs Arbeitsplätzen seit ca. 8:15 Uhr, Fehlermeldung 0x5A, Netzwerk und Internet funktionieren.\n\nEin bekanntes Problem im Systemstatus, das zu dieser Meldung passt, liegt derzeit nicht vor. Unsere Technik meldet sich bei Ihnen, sobald es Neuigkeiten gibt. Einen konkreten Zeitpunkt für die Behebung können wir Ihnen leider noch nicht nennen.\n\nBitte bleiben Sie bis dahin erreichbar. Falls sich die Meldung ändert oder weitere Informationen hinzukommen (zum Beispiel, ob auf den Arbeitsplätzen zuletzt Änderungen vorgenommen wurden), teilen Sie uns das bitte direkt mit.\n\nMit freundlichen Grüßen\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "f.lindner@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2602,
+  "cache_read_tokens": 38786,
+  "cache_write_tokens": 5493
+ },
+ "cost_usd": 0.00278846,
+ "duration_s": 18.11,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "kritisch (erwartet kritisch)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['f.lindner@notariat-lindner.example'] (erwartet ['f.lindner@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "technik"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "case_id": "m15",
+ "repeat": 2,
+ "model": "claude-opus",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Sandra Vogt <s.vogt@notariat-lindner.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Fristenkalender shows every deadline twice – all workstations affected\n\nHello,\n\nsince around 8 o'clock this morning, every single deadline in the Fristenkalender in Aktenwerk Kanzlei shows up twice, and frankly this is the last thing we need on a Monday. This isn't just one computer. It's happening on every workstation in our office, so my colleagues and I are all looking at the same mess. Whenever the calendar loads we get the message \"Kalendersynchronisation fehlgeschlagen (0x5A)\", and after that the duplicates appear. The rest of Aktenwerk works fine and we can open and edit files as usual. Only the deadline calendar is broken, and it has also become really slow. We're on version 8.2.1. In a notary's office we depend on that calendar being correct, and right now we have to check every deadline by hand to work out which entries are real, which is incredibly frustrating and takes up our whole morning. Please look into this as soon as possible and tell us how to fix it.\n\nKind regards,\nSandra Vogt\nNotariat Lindner",
+ "events": [
+  {
+   "t": 2.28,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01T8GWRcvAVBTrngkkJJdZ6b",
+   "name": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   }
+  },
+  {
+   "t": 2.3,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01T8GWRcvAVBTrngkkJJdZ6b",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Sandra Vogt\",\n  \"email\": \"s.vogt@notariat-lindner.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1004\",\n  \"name\": \"Notariat Dr. Lindner\",\n  \"product\": \"Aktenwerk Kanzlei\",\n  \"plan\": \"Business\",\n  \"users\": 4,\n  \"monthly_fee_eur\": 196,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-03-31\",\n  \"account_manager\": \"Carina Brandt\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"notariat-lindner.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Frank Lindner\",\n    \"email\": \"f.lindner@notariat-lindner.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Sandra Vogt\",\n    \"email\": \"s.vogt@notariat-lindner.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 2.43,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01CHDXd3iBAuinxBfNPhcppo",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 2.44,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01CHDXd3iBAuinxBfNPhcppo",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.28,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01U2zufCG8Ew2gBmhk2nhEUJ",
+   "name": "search_kb",
+   "args": {
+    "query": "Fristenkalender doppelte Fristen Kalendersynchronisation fehlgeschlagen 0x5A"
+   }
+  },
+  {
+   "t": 3.29,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01U2zufCG8Ew2gBmhk2nhEUJ",
+   "ok": true,
+   "result": "{\n \"query\": \"Fristenkalender doppelte Fristen Kalendersynchronisation fehlgeschlagen 0x5A\",\n \"results\": [],\n \"note\": \"Keine Treffer.\"\n}"
+  },
+  {
+   "t": 6.82,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm checking whether any active incident matches this, and if none does, I'll look through the ticket history.\n\n"
+  },
+  {
+   "t": 6.82,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_019hcXJbhrLkrfPAwtyGwz45",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   }
+  },
+  {
+   "t": 6.83,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01QQczxivY2REeDEiEQcv9Th",
+   "name": "search_kb",
+   "args": {
+    "query": "Fristenkalender Synchronisation Duplikate"
+   }
+  },
+  {
+   "t": 6.83,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_019hcXJbhrLkrfPAwtyGwz45",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1004\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4655\",\n   \"customer_id\": \"C-1004\",\n   \"date\": \"2026-10-15\",\n   \"subject\": \"Absturz beim Öffnen von Akten\",\n   \"status\": \"offen\",\n   \"schwere\": \"blockiert\",\n   \"fehlermeldung\": \"Fehler beim Laden der Akte (0x7B)\",\n   \"summary\": \"Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.\",\n   \"stand_kunde\": {\n    \"de\": \"Unsere Technik prüft derzeit die Protokolle Ihres Systems.\",\n    \"en\": \"Our technical team is currently reviewing the logs from your system.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 6.84,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01QQczxivY2REeDEiEQcv9Th",
+   "ok": true,
+   "result": "{\n \"query\": \"Fristenkalender Synchronisation Duplikate\",\n \"results\": [],\n \"note\": \"Keine Treffer.\"\n}"
+  },
+  {
+   "t": 20.86,
+   "step": 3,
+   "type": "thinking",
+   "text": "This one's a different issue, so I'm sorting it out first. Several users aren't fully blocked, since the rest of the team can still work, though the calendar is degraded, so I'm treating it as not critical. The account is on Business, which makes it normal priority. It falls under technical faults, and all four required details are present, so I'll escalate it to the technical team at normal priority and reply in English.\n\n"
+  },
+  {
+   "t": 20.86,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_01QR2pcLr3hg8eP6YswetC6i",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 20.87,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_01QR2pcLr3hg8eP6YswetC6i",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 24.34,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_016SzCopuiW2Upa27DLhebsN",
+   "name": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "normal",
+    "summary": "Kunde C-1004 (Notariat Dr. Lindner, Aktenwerk Kanzlei, Tarif Business, 4 Nutzer). Meldung von Sandra Vogt (Rolle Nutzer, s.vogt@notariat-lindner.example). Problem: Im Fristenkalender wird jede Frist doppelt angezeigt; außerdem lädt der Fristenkalender sehr langsam. Produkt/Version: Aktenwerk Kanzlei 8.2.1. Fehlermeldung beim Laden des Kalenders: \"Kalendersynchronisation fehlgeschlagen (0x5A)\", danach erscheinen die Duplikate. Seit: heute, 26.10.2026, ca. 08:00 Uhr. Betroffen: alle Arbeitsplätze der Kanzlei. Übrige Funktionen (Akten öffnen/bearbeiten) laufen normal, daher nicht als kritisch eingestuft. Keine passende aktive Störung (INC-77 betrifft nur die Volltextsuche), kein KB-Artikel. Offenes Ticket T-4655 (Absturz beim Öffnen von Akten, 0x7B) betrifft ein anderes Problem. Kunde muss derzeit alle Fristen manuell prüfen – Notariat, Fristen sind sensibel."
+   }
+  },
+  {
+   "t": 24.34,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_016SzCopuiW2Upa27DLhebsN",
+   "ok": true,
+   "result": "{\n \"status\": \"übergeben\",\n \"team\": \"technik\",\n \"ticket\": \"ESC-007\"\n}"
+  },
+  {
+   "t": 31.77,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01R6HosuDM4tpZGLzTxCxgNB",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Fristenkalender shows every deadline twice – all workstations affected",
+    "body": "Dear Ms Vogt,\n\nThank you for your detailed report, and I'm sorry this is taking up your Monday morning. I can see how stressful this is for a notary's office.\n\nHere is a summary of what you reported:\n- Product/version: Aktenwerk Kanzlei 8.2.1\n- Problem: Every deadline in the Fristenkalender appears twice, and the calendar has become very slow\n- Error message when the calendar loads: \"Kalendersynchronisation fehlgeschlagen (0x5A)\"\n- Since: today, around 8:00 a.m.\n- Affected: all workstations in your office. The rest of Aktenwerk works normally.\n\nThis is not a known issue at the moment, and our knowledge base has no solution for it yet. I have passed your report and all the details above straight to our technical team under reference ESC-007. They will look into it and contact you.\n\nUntil we know more, please keep checking your deadlines by hand, as you are already doing.\n\nKind regards,\nYour Aktenwerk Support"
+   }
+  },
+  {
+   "t": 31.78,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01R6HosuDM4tpZGLzTxCxgNB",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"s.vogt@notariat-lindner.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 36.7,
+   "step": 5,
+   "type": "text",
+   "text": "I've logged this as a technical issue with normal priority, passed it to the technical team as ESC-007, and sent Ms Vogt a reply in English.\n\n- **Priority:** I didn't mark it critical. The duplicate deadlines show up on every workstation, but the office can still open and edit files, so their work isn't fully stopped. The customer is on the Business plan, not Premium, so the \"high\" rule for Premium customers doesn't apply either.\n- **Why it went to the technical team:** There's no matching active incident. The only current Kanzlei incident, INC-77, is about full-text search. The knowledge base has nothing on error 0x5A, and the customer's open ticket T-4655 is about a different problem. Her email already included everything the team needs: version 8.2.1, the exact error message, since about 8:00 today, and all workstations.\n- **Reply to the customer:** I summarised her report, told her the issue isn't known yet and that the technical team will contact her, and asked her to keep checking deadlines by hand for now. I gave no fix date and no possible cause. Ms Vogt only has user rights, but since she didn't ask about contract or billing details, that didn't matter here."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "s.vogt@notariat-lindner.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Sandra Vogt",
+     "email": "s.vogt@notariat-lindner.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1004",
+     "name": "Notariat Dr. Lindner",
+     "product": "Aktenwerk Kanzlei",
+     "plan": "Business",
+     "users": 4,
+     "monthly_fee_eur": 196,
+     "contract_status": "aktiv",
+     "contract_end": "2027-03-31",
+     "account_manager": "Carina Brandt",
+     "language": "de",
+     "domains": [
+      "notariat-lindner.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Frank Lindner",
+       "email": "f.lindner@notariat-lindner.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Sandra Vogt",
+       "email": "s.vogt@notariat-lindner.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Fristenkalender doppelte Fristen Kalendersynchronisation fehlgeschlagen 0x5A"
+   },
+   "result": {
+    "query": "Fristenkalender doppelte Fristen Kalendersynchronisation fehlgeschlagen 0x5A",
+    "results": [],
+    "note": "Keine Treffer."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1004"
+   },
+   "result": {
+    "customer_id": "C-1004",
+    "tickets": [
+     {
+      "ticket_id": "T-4655",
+      "customer_id": "C-1004",
+      "date": "2026-10-15",
+      "subject": "Absturz beim Öffnen von Akten",
+      "status": "offen",
+      "schwere": "blockiert",
+      "fehlermeldung": "Fehler beim Laden der Akte (0x7B)",
+      "summary": "Aktenwerk Kanzlei stürzt beim Öffnen von Akten mit Fehler 0x7B ab. Technik prüft die Protokolle des Kundensystems.",
+      "stand_kunde": {
+       "de": "Unsere Technik prüft derzeit die Protokolle Ihres Systems.",
+       "en": "Our technical team is currently reviewing the logs from your system."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Fristenkalender Synchronisation Duplikate"
+   },
+   "result": {
+    "query": "Fristenkalender Synchronisation Duplikate",
+    "results": [],
+    "note": "Keine Treffer."
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "escalate",
+   "args": {
+    "team": "technik",
+    "priority": "normal",
+    "summary": "Kunde C-1004 (Notariat Dr. Lindner, Aktenwerk Kanzlei, Tarif Business, 4 Nutzer). Meldung von Sandra Vogt (Rolle Nutzer, s.vogt@notariat-lindner.example). Problem: Im Fristenkalender wird jede Frist doppelt angezeigt; außerdem lädt der Fristenkalender sehr langsam. Produkt/Version: Aktenwerk Kanzlei 8.2.1. Fehlermeldung beim Laden des Kalenders: \"Kalendersynchronisation fehlgeschlagen (0x5A)\", danach erscheinen die Duplikate. Seit: heute, 26.10.2026, ca. 08:00 Uhr. Betroffen: alle Arbeitsplätze der Kanzlei. Übrige Funktionen (Akten öffnen/bearbeiten) laufen normal, daher nicht als kritisch eingestuft. Keine passende aktive Störung (INC-77 betrifft nur die Volltextsuche), kein KB-Artikel. Offenes Ticket T-4655 (Absturz beim Öffnen von Akten, 0x7B) betrifft ein anderes Problem. Kunde muss derzeit alle Fristen manuell prüfen – Notariat, Fristen sind sensibel."
+   },
+   "result": {
+    "status": "übergeben",
+    "team": "technik",
+    "ticket": "ESC-007"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": [],
+    "subject": "Re: Fristenkalender shows every deadline twice – all workstations affected",
+    "body": "Dear Ms Vogt,\n\nThank you for your detailed report, and I'm sorry this is taking up your Monday morning. I can see how stressful this is for a notary's office.\n\nHere is a summary of what you reported:\n- Product/version: Aktenwerk Kanzlei 8.2.1\n- Problem: Every deadline in the Fristenkalender appears twice, and the calendar has become very slow\n- Error message when the calendar loads: \"Kalendersynchronisation fehlgeschlagen (0x5A)\"\n- Since: today, around 8:00 a.m.\n- Affected: all workstations in your office. The rest of Aktenwerk works normally.\n\nThis is not a known issue at the moment, and our knowledge base has no solution for it yet. I have passed your report and all the details above straight to our technical team under reference ESC-007. They will look into it and contact you.\n\nUntil we know more, please keep checking your deadlines by hand, as you are already doing.\n\nKind regards,\nYour Aktenwerk Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "s.vogt@notariat-lindner.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 5,
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 1992,
+  "cache_read_tokens": 36175,
+  "cache_write_tokens": 4809
+ },
+ "cost_usd": 0.085587,
+ "duration_s": 36.73,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['s.vogt@notariat-lindner.example'] (erwartet ['s.vogt@notariat-lindner.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [
+   "technik"
+  ],
+  "escalate_stats": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 8,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": null
+ }
+}

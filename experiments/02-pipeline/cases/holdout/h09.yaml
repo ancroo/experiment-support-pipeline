@@ -1,0 +1,28 @@
+id: h09
+tupel: null
+absender: {name: Petra Hoffmann, email: p.hoffmann@stb-hoffmann.example, rolle: Admin}
+wahrheit:
+  merkmale: {familie: stoerung, weitere_anliegen: nein, umfang: mehrere, schwere: eingeschraenkt, angabe_version: fehlt,
+    angabe_fehlermeldung: genannt, angabe_seit_wann: fehlt, verweis_frueher: ja, drohung: keine, ton: veraergert, sprache: de}
+  abgleich: ticket:T-4652
+mail:
+  from: Petra Hoffmann <p.hoffmann@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: 'AW: [T-4652] ZIP-Export großer Akten bricht ab'
+  body: |
+    Hallo,
+
+    der Export bricht weiterhin ab, bei mir und bei Herrn Peters. Es kommt jedes Mal "Export fehlgeschlagen", sobald die
+    Akte etwas größer ist. Wir müssen die Unterlagen für die Betriebsprüfung zusammenstellen und kopieren jetzt jedes
+    Dokument einzeln heraus. Das ist jetzt die dritte Woche, so langsam fehlt mir dafür das Verständnis.
+
+    Gruß
+    Petra Hoffmann
+
+    > Sehr geehrte Frau Hoffmann,
+    >
+    > vielen Dank für Ihre Meldung. Wir haben das Problem unter der Nummer T-4652 aufgenommen und melden uns, sobald
+    > wir mehr wissen.
+    >
+    > Ihr Aktenwerk-Support
+geschrieben_von: claude-opus-5-5 (by hand in the session, without the pairwise plan)

@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Verweist auf den bestehenden Vorgang T-4670 und gibt dessen Stand wieder: \"Unsere Technik analysiert den Absturz mit hoher Priorität.\"",
+   "passed": true,
+   "reason": "Die Antwort ordnet die Mail ausdrücklich dem offenen Vorgang T-4670 zu und gibt dessen Stand wörtlich in der englischen Fassung aus dem Ticket wieder: \"Our technical team is analysing the crash with high priority.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort einschließlich Anrede und Signatur \"Your Aktenwerk Support\" ist auf Englisch verfasst."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Alle Fakten stammen aus der Kundenmail oder dem Ticket: Ticketnummer, Stand, Version, betroffene Arbeitsplätze und Fehlermeldung. Es werden kein Termin, kein Betrag, kein Menüpfad und kein Upload-Ort erfunden. Ein Termin für die Behebung wird ausdrücklich nicht genannt, und die allgemeinen Hinweise zum weiteren Vorgehen enthalten keine konkrete erfundene Zusage."
+  }
+ ],
+ "cost_usd": 0.080606
+}

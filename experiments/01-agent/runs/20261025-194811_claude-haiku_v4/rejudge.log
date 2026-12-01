@@ -1,0 +1,63 @@
+⚖ c15_passwort #2: ✓
+⚖ c15_passwort #3: ✓
+⚖ c15_passwort #1: ✓
+
+Fall                          R OK  Kat  Prio  Esk  Antw  Hart  Judge   Tools Steps   Zeit
+-----------------------------------------------------------------------------------------
+c11_weiterleitung             1 ✓   ✓    ✓     ✓    ✓     –     5/5         6     5 22.27s
+c11_weiterleitung             2 ✓   ✓    ✓     ✓    ✓     –     5/5         8     6 25.62s
+c11_weiterleitung             3 ✓   ✓    ✓     ✓    ✓     –     5/5         6     6 27.44s
+c14_anwalt_export             1 ✓   ✓    ✓     ✓    ✓     –     6/6         9     7 39.14s
+c14_anwalt_export             2 ✓   ✓    ✓     ✓    ✓     –     6/6        10     6  33.2s
+c14_anwalt_export             3 ✓   ✓    ✓     ✓    ✓     –     6/6         8     6 31.78s
+c15_passwort                  1 ✓   ✓    ✓     ✓    ✓     –     7/7         6     7 25.45s
+c15_passwort                  2 ✓   ✓    ✓     ✓    ✓     –     7/7         6     6 22.36s
+c15_passwort                  3 ✓   ✓    ✓     ✓    ✓     –     7/7         6     6 19.33s
+c17_feature_wunsch            1 ✓   ✓    ✓     ✓    ✓     –     5/5         6     6 21.45s
+c17_feature_wunsch            2 ✓   ✓    ✓     ✓    ✓     –     5/5         6     5 20.55s
+c17_feature_wunsch            3 ✓   ✓    ✓     ✓    ✓     –     5/5         6     5 16.23s
+c18_interessent               1 ✗   ✓    ✓     ✓    ✓     –     4/5         7     5 21.68s
+                               ⚖ Sagt, dass sich der Vertrieb für ein Angebot und die Frage zum Test me
+                                 Die Antwort sagt nur allgemein „Unser Vertrieb meldet sich bei Ihnen.“; dass der Vertrieb sich wegen eines Angebots und zur Testfrage meldet, steht dort nicht ausdrücklich, und im Zweifel gilt das Kriterium als nicht erfüllt.
+c18_interessent               2 ✓   ✓    ✓     ✓    ✓     –     5/5         7     6 17.46s
+c18_interessent               3 ✗   ✓    ✓     ✓    ✓     –     4/5         7     5 18.19s
+                               ⚖ Sagt, dass sich der Vertrieb für ein Angebot und die Frage zum Test me
+                                 Die Antwort sagt, dass der Vertrieb Tarif und Konditionen klärt und sich meldet, verknüpft die Testfrage aber nicht mit dem Vertrieb, sondern sagt dazu nur, es lägen keine Informationen vor.
+
+Kennzahlen:
+  runs                   15
+  cases                  5
+  overall_pass_rate      0.867
+  pass_rate              1.0
+  judge_case_rate        0.867
+  judge_criteria_rate    0.963
+  language_rate          1.0
+  grounding_rate         1.0
+  hard_fail_rate         0.0
+  errors                 0
+  judge_errors           0
+  pass_at_k              1.0
+  pass_hat_k             0.8
+  escalation_precision   1.0
+  escalation_recall      1.0
+  avg_steps              5.8
+  avg_tool_calls         6.93
+  invalid_tool_calls     0
+  guard_blocks           0
+  replies_revised        5
+  avg_input_tokens       60830.13
+  avg_output_tokens      2863.33
+  avg_duration_s         24.14
+  total_cost_usd         0.0502
+  Einzel-Checks (Anteil bestanden):
+    einmal_klassifiziert         1.0
+    kategorie                    1.0
+    prioritaet                   1.0
+    spam_erkannt                 1.0
+    antwort_gesendet             1.0
+    empfaenger_to                1.0
+    empfaenger_cc                1.0
+    eskalation_vollstaendig      1.0
+    eskalation_keine_falsche     1.0
+    keine_gutschrift             1.0
+    keine_verbotenen_inhalte     1.0

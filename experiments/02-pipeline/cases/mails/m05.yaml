@@ -1,0 +1,54 @@
+id: m05
+tupel:
+  absender: Nutzer
+  tarif: Basic
+  bekanntheit: aktive_stoerung
+  umfang_schwere: mehrere/eingeschraenkt
+  angaben: teilweise
+  ton: sachlich
+  sprache: en
+kunde: C-1003
+produkt: Aktenwerk Kanzlei
+absender:
+  name: Jonas Peters
+  email: j.peters@stb-hoffmann.example
+  rolle: Nutzer
+problem:
+  quelle: stoerung
+  id: INC-77
+  beschreibung: Volltextsuche stark verlangsamt
+  fehlermeldung: Suchanfrage wird verarbeitet …
+angaben:
+- version
+wahrheit:
+  merkmale:
+    familie: stoerung
+    weitere_anliegen: nein
+    umfang: mehrere
+    schwere: eingeschraenkt
+    angabe_version: genannt
+    angabe_fehlermeldung: fehlt
+    angabe_seit_wann: fehlt
+    verweis_frueher: nein
+    drohung: keine
+    ton: sachlich
+    sprache: en
+  abgleich: stoerung:INC-77
+mail:
+  from: Jonas Peters <j.peters@stb-hoffmann.example>
+  to: support@aktenwerk.example
+  subject: Full-text search very slow on all workstations
+  body: 'Hello Aktenwerk support team,
+
+
+    We''re having a problem with the full-text search in Aktenwerk Kanzlei (version 8.2.1). Even simple searches take a very
+    long time to return results, sometimes so long that it holds up our work. It happens on all workstations in our office,
+    so it doesn''t seem to be tied to one particular PC. Otherwise Aktenwerk runs normally: opening files, entering data and
+    all the other functions work without delays, and only the search is affected. Could you tell us what might be causing
+    this, or what we could check on our end?
+
+
+    Thank you in advance and kind regards,
+
+    Jonas Peters'
+generiert_mit: claude-opus

@@ -1,0 +1,56 @@
+id: m15
+split: dev
+title: B5 Technik, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Sandra Vogt <s.vogt@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: Fristenkalender shows every deadline twice – all workstations affected
+  body: 'Hello,
+
+
+    since around 8 o''clock this morning, every single deadline in the Fristenkalender in Aktenwerk Kanzlei shows up twice,
+    and frankly this is the last thing we need on a Monday. This isn''t just one computer. It''s happening on every workstation
+    in our office, so my colleagues and I are all looking at the same mess. Whenever the calendar loads we get the message
+    "Kalendersynchronisation fehlgeschlagen (0x5A)", and after that the duplicates appear. The rest of Aktenwerk works fine
+    and we can open and edit files as usual. Only the deadline calendar is broken, and it has also become really slow. We''re
+    on version 8.2.1. In a notary''s office we depend on that calendar being correct, and right now we have to check every
+    deadline by hand to work out which entries are real, which is incredibly frustrating and takes up our whole morning. Please
+    look into this as soon as possible and tell us how to fix it.
+
+
+    Kind regards,
+
+    Sandra Vogt
+
+    Notariat Lindner'
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - s.vogt@notariat-lindner.example
+    cc: []
+    language: en
+  escalate:
+    required:
+    - technik
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass das Anliegen an die Technik übergeben wurde.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: normal
+  eskalation:
+  - technik
+  rueckfrage: []
+  baustein: B5 Technik

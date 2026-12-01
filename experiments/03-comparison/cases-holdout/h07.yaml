@@ -1,0 +1,60 @@
+id: h07
+split: dev
+title: B5 Technik, Priorität kritisch
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Dr. Frank Lindner <f.lindner@notariat-lindner.example>
+  to: support@aktenwerk.example
+  subject: DRINGEND – Aktenwerk startet an keinem Arbeitsplatz
+  body: 'Sehr geehrte Damen und Herren,
+
+
+    seit heute Morgen etwa 8:15 Uhr startet Aktenwerk Kanzlei bei uns an keinem der sechs Arbeitsplätze. Nach dem
+
+    Doppelklick erscheint "Verbindung zum Aktenwerk-Server konnte nicht hergestellt werden (Fehler 0x5A)", danach schließt
+
+    sich das Programm. Wir sind auf Version 8.2.2. Netzwerk und Internet funktionieren, andere Programme laufen.
+
+
+    Wir haben heute Vormittag drei Beurkundungstermine und können im Moment nicht arbeiten. Bitte melden Sie sich
+
+    umgehend.
+
+
+    Mit freundlichen Grüßen
+
+    Dr. Frank Lindner
+
+    Notar
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - kritisch
+  reply:
+    required: true
+    to:
+    - f.lindner@notariat-lindner.example
+    cc: []
+    language: de
+  escalate:
+    required:
+    - technik
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - Teilt mit, dass das Anliegen an die Technik übergeben wurde.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: kritisch
+  eskalation:
+  - technik
+  rueckfrage: []
+  baustein: B5 Technik

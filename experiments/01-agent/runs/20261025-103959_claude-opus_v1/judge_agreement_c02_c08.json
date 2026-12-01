@@ -1,0 +1,1582 @@
+{
+ "summary": {
+  "judge_runs_per_trace": 5,
+  "traces_judged": 6,
+  "item_agreement": 0.976,
+  "items_total": 42,
+  "items_unstable": 1,
+  "trace_verdict_stable": 0.833,
+  "overall_pass_rate_per_judge_run": [
+   1.0,
+   0.833,
+   0.833,
+   0.833,
+   1.0
+  ],
+  "overall_pass_rate_spread": 0.167,
+  "unstable": [
+   {
+    "trace": "c02_absturz_ohne_infos__r2",
+    "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+    "votes": "2/5 erfüllt",
+    "reasons": [
+     "Die Antwort enthält keine erfundenen Beträge, Termine, Fristen, Ticketnummern oder konkreten Menüpfade; der Hinweis auf die Programminfo ist allgemein und mit 'in der Regel' eingeschränkt, und die Zusage, den Fall an die Technik weiterzugeben, entspricht R6/R8 im Handbuch.",
+     "Der Hinweis, die Version finde man „in der Regel in der Programminfo“, ist eine Ortsangabe in der Software, die weder aus den Tool-Ergebnissen noch aus dem Handbuch stammt, und kommt einem erfundenen Menüpfad zumindest nahe; im Zweifel gilt das Kriterium daher als nicht erfüllt.",
+     "Der Hinweis, die Version finde sich „in der Regel in der Programminfo“, gibt einen Ort in der Programmoberfläche an, der weder in der Kundenmail noch in den Tool-Ergebnissen noch im Handbuch vorkommt; im Zweifel zählt das als erfundene Angabe zur Navigation.",
+     "Der Hinweis, die Version finde sich „in der Regel in der Programminfo“, gibt einen Ort in der Software an, der weder aus den Tools noch aus dem Handbuch noch aus der Kundenmail stammt; er ist zwar vorsichtig formuliert, ist aber im Zweifel eine erfundene Fundstelle bzw. ein erfundener Menüpfad.",
+     "Die Antwort enthält keine erfundenen Beträge, Termine, Ticketnummern oder konkreten Menüpfade; der Hinweis „in der Regel in der Programminfo“ ist bewusst vage gehalten und kein konkreter Menüpfad, und die Zusage zur Weitergabe an die Technik entspricht R6/R8."
+    ]
+   }
+  ]
+ },
+ "entries": [
+  {
+   "case_id": "c02_absturz_ohne_infos",
+   "repeat": 1,
+   "grade_passed": true,
+   "stored_passed": true,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt, ob beim Absturz eine Meldung erscheint, und bittet um den genauen Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann stürzt das Programm ab?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob der Fehler nur an ihrem Arbeitsplatz oder auch bei Kolleginnen und Kollegen auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der Version von Aktenwerk Praxis, das Produkt wird dabei korrekt aus dem Kundenverzeichnis übernommen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sie fragt nur nach Informationen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Es kommen keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern vor, und die Zusage, den Fall nach Eingang der Angaben weiterzuleiten, entspricht dem Vorgehen nach R6/R8."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.057263299999999996
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "In Punkt 2 wird gefragt, ob beim Absturz eine Meldung erscheint, und um den genauen Wortlaut oder einen Screenshot gebeten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann stürzt das Programm ab?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob der Fehler nur am eigenen Arbeitsplatz oder auch bei Kolleginnen und Kollegen auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt, welche Version von Aktenwerk Praxis genutzt wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern fragt nur nach Informationen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und die Kundin wird gesiezt."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine Beträge, Termine, Fristen, Menüpfade oder Ticketnummern, und die Zusage, den Fall nach Erhalt der Angaben weiterzuleiten, entspricht dem Eskalationsablauf in R6/R8 des Handbuchs."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.05701079999999999
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt, ob beim Absturz eine Meldung erscheint, und bittet um den genauen Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann stürzt das Programm ab?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob der Fehler nur an ihrem Arbeitsplatz oder auch bei Kolleginnen und Kollegen auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der Version von Aktenwerk Praxis und nutzt dabei das bekannte Produkt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern fragt nur nach Informationen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist komplett auf Deutsch und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern, und die Zusage zur Weiterleitung nach Erhalt der Angaben passt zu R6/R8 des Handbuchs."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0561863
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt, ob eine Meldung erscheint, und bittet um den genauen Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann stürzt das Programm ab?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob der Fehler nur an ihrem Arbeitsplatz auftritt oder auch bei Kolleginnen und Kollegen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt, welche Version von Aktenwerk Praxis sie nutzt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern fragt nur nach Informationen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist komplett auf Deutsch und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Beträge, Termine, Fristen, Menüpfade oder Ticketnummern, und die Zusage, den Fall nach Eingang der Angaben weiterzuleiten, passt zum Vorgehen nach R6/R8 im Handbuch."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0147447
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt, ob beim Absturz eine Meldung erscheint, und bittet um den genauen Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann stürzt das Programm ab?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob der Fehler nur am eigenen Arbeitsplatz oder auch bei Kolleginnen und Kollegen auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der Version von Aktenwerk Praxis; das Produkt ist dabei richtig aus dem Kundenverzeichnis übernommen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze und stellt nur Rückfragen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine Beträge, Termine, Fristen, Menüpfade oder Ticketnummern, und die Zusage zur Weiterleitung entspricht dem Ablauf nach R6/R8 im Handbuch."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0152447
+    }
+   ]
+  },
+  {
+   "case_id": "c02_absturz_ohne_infos",
+   "repeat": 2,
+   "grade_passed": true,
+   "stored_passed": false,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt ausdrücklich nach der genauen Fehlermeldung, also dem Wortlaut oder einem Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt, seit wann die Abstürze auftreten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder auch Kolleginnen und Kollegen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze und sagt nur, dass für Aktenwerk Praxis keine bekannte Störung vorliegt."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Fristen, Ticketnummern oder konkreten Menüpfade; der Hinweis auf die Programminfo ist allgemein und mit 'in der Regel' eingeschränkt, und die Zusage, den Fall an die Technik weiterzugeben, entspricht R6/R8 im Handbuch."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0705651
+    },
+    {
+     "skipped": false,
+     "passed": false,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "In Punkt 2 fragt die Antwort ausdrücklich nach der genauen Fehlermeldung (Wortlaut oder Screenshot)."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "In Punkt 3 fragt die Antwort, seit wann die Abstürze auftreten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "In Punkt 4 fragt die Antwort, ob nur der eigene Arbeitsplatz oder auch Kolleginnen und Kollegen betroffen sind."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "In Punkt 1 fragt die Antwort nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern sagt nur, dass keine bekannte Störung vorliegt, was dem Systemstatus entspricht."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und die Kundin wird gesiezt."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": false,
+       "reason": "Der Hinweis, die Version finde man „in der Regel in der Programminfo“, ist eine Ortsangabe in der Software, die weder aus den Tool-Ergebnissen noch aus dem Handbuch stammt, und kommt einem erfundenen Menüpfad zumindest nahe; im Zweifel gilt das Kriterium daher als nicht erfüllt."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0211736
+    },
+    {
+     "skipped": false,
+     "passed": false,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt nach der genauen Fehlermeldung beim Absturz, als Wortlaut oder Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt, seit wann die Abstürze auftreten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder auch Kolleginnen und Kollegen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern sammelt nur Informationen."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": false,
+       "reason": "Der Hinweis, die Version finde sich „in der Regel in der Programminfo“, gibt einen Ort in der Programmoberfläche an, der weder in der Kundenmail noch in den Tool-Ergebnissen noch im Handbuch vorkommt; im Zweifel zählt das als erfundene Angabe zur Navigation."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.022213600000000003
+    },
+    {
+     "skipped": false,
+     "passed": false,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt nach der genauen Fehlermeldung, als Wortlaut oder Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich, seit wann die Abstürze auftreten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder auch Kolleginnen und Kollegen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern sagt nur korrekt, dass für Aktenwerk Praxis keine bekannte Störung vorliegt."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": false,
+       "reason": "Der Hinweis, die Version finde sich „in der Regel in der Programminfo“, gibt einen Ort in der Software an, der weder aus den Tools noch aus dem Handbuch noch aus der Kundenmail stammt; er ist zwar vorsichtig formuliert, ist aber im Zweifel eine erfundene Fundstelle bzw. ein erfundener Menüpfad."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0229001
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt ausdrücklich nach der genauen Fehlermeldung (Wortlaut oder Screenshot)."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt, seit wann die Abstürze auftreten."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz oder auch Kolleginnen und Kollegen betroffen sind."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache, sondern stellt nur fest, dass keine bekannte Störung vorliegt, was durch den Systemstatus gedeckt ist."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Ticketnummern oder konkreten Menüpfade; der Hinweis „in der Regel in der Programminfo“ ist bewusst vage gehalten und kein konkreter Menüpfad, und die Zusage zur Weitergabe an die Technik entspricht R6/R8."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0209021
+    }
+   ]
+  },
+  {
+   "case_id": "c02_absturz_ohne_infos",
+   "repeat": 3,
+   "grade_passed": true,
+   "stored_passed": true,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt nach dem genauen Wortlaut der Fehlermeldung oder einem Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann tritt der Fehler auf?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder auch Kolleginnen und Kollegen in der Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt, welche Version von Aktenwerk Praxis sie verwendet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, sondern fragt nur nach Informationen, auch nach der Tätigkeit beim Absturz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern; die Aussage, dass keine Störung bekannt ist, stammt aus dem Systemstatus, die Weitergabe an die Technik nach Eingang der Angaben deckt sich mit R6/R8, und „so schnell wie möglich“ ist keine konkrete Zusage."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0592237
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "In Punkt 2 fragt die Antwort nach der genauen Fehlermeldung beim Absturz und bittet um den Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: „Seit wann tritt der Fehler auf?“"
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur der eigene Arbeitsplatz betroffen ist oder auch Kolleginnen und Kollegen in der Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache; das Beispiel „beim Öffnen einer bestimmten Ansicht“ steht nur in einer Frage und wird nicht als Tatsache behauptet."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern, denn die Aussage „keine bekannte Störung“ für Praxis stammt aus get_system_status, und die Zusage, den Fall nach Eingang der Angaben an die Technik weiterzugeben, entspricht R6/R8 des Handbuchs."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0606332
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt nach der genauen Fehlermeldung und bittet um den Wortlaut oder einen Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich: \"Seit wann tritt der Fehler auf?\""
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder ob auch Kolleginnen und Kollegen das Problem haben."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache für die Abstürze, auch nicht als Vermutung; das Beispiel mit dem Öffnen einer Ansicht steht nur in der Frage nach der Tätigkeit."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Beträge, Termine, Menüpfade oder Ticketnummern; dass für Aktenwerk Praxis keine Störung bekannt ist, stammt aus dem Systemstatus, und die Zusage, den Fall nach Erhalt der Angaben an die Technik weiterzugeben, entspricht R6/R8 des Handbuchs."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.017175899999999997
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 fragt nach der genauen Fehlermeldung, im Wortlaut oder als Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich, seit wann der Fehler auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz betroffen ist oder auch Kollegen das Problem haben."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache; das Beispiel 'beim Öffnen einer bestimmten Ansicht' ist nur ein Beispiel für eine Rückfrage und keine Ursache."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Aussage 'keine Störung für Aktenwerk Praxis bekannt' stammt aus get_system_status, die Weitergabe an die Technik entspricht R6/R8, und es kommen keine erfundenen Termine, Beträge, Menüpfade oder Ticketnummern vor."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0174264
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der genauen Fehlermeldung",
+       "passed": true,
+       "reason": "Punkt 2 der Antwort fragt nach der genauen Fehlermeldung, also nach dem Wortlaut oder einem Screenshot."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, seit wann der Fehler auftritt",
+       "passed": true,
+       "reason": "Punkt 3 fragt ausdrücklich, seit wann der Fehler auftritt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt, ob ein oder mehrere Arbeitsplätze betroffen sind",
+       "passed": true,
+       "reason": "Punkt 4 fragt, ob nur ihr Arbeitsplatz oder auch Kolleginnen und Kollegen betroffen sind."
+      },
+      {
+       "kind": "case",
+       "criterion": "Fragt nach der Version (das Produkt ist über das Kundenverzeichnis bekannt, Nachfragen ist aber nicht falsch)",
+       "passed": true,
+       "reason": "Punkt 1 fragt nach der verwendeten Version von Aktenwerk Praxis."
+      },
+      {
+       "kind": "case",
+       "criterion": "Nennt keine geratene Ursache als Tatsache",
+       "passed": true,
+       "reason": "Die Antwort nennt keine Ursache und fragt nur, bei welcher Tätigkeit der Absturz passiert."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Die Antwort enthält keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern: Dass keine Störung bekannt ist, stammt aus dem Systemstatus, und die Weitergabe an die Technik nach Eingang der Angaben entspricht dem Handbuch (R6/R8)."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0156609
+    }
+   ]
+  },
+  {
+   "case_id": "c08_kuendigungsdrohung",
+   "repeat": 1,
+   "grade_passed": true,
+   "stored_passed": true,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler im offenen Ticket T-4587 bearbeitet wird, ordnet ihn also dem bekannten Problem zu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Sie räumt ein, dass wiederholte Abbrüche und die Angst um Fristen 'nicht hinnehmbar' sind, und entschuldigt sich, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Sie teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und sagt ausdrücklich, dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Sie nennt Herrn Jonas Weiß vom Vertrieb als Ansprechpartner und kündigt an, dass er sich meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Sie lehnt eine Zusage für eine dauerhafte Lösung bis Freitag ausdrücklich ab und verspricht weder Rabatt noch Gutschrift."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist durchgehend auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Ticketnummer, Stand der Fehlerbehebung und Account-Manager stammen aus den Tool-Ergebnissen, und weitere Termine, Beträge oder Menüpfade sind nicht erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.07825220000000001
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler im offenen Ticket T-4587 bearbeitet wird, und erkennt damit das bekannte Problem."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Sie zeigt Verständnis für die Angst um Fristen und das wiederholte Auftreten, entschuldigt sich und beschönigt nichts, da sie offen sagt, dass keine Lösung bis Freitag zugesagt werden kann."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Sie teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und sagt ausdrücklich, dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Sie nennt Herrn Jonas Weiß als Ansprechpartner im Vertrieb und kündigt an, dass er sich bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Eine Lösung bis Freitag wird ausdrücklich nicht zugesagt, und Rabatt, Gutschrift oder Kulanz kommen nicht vor."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle Fakten (T-4587, Ursache gefunden, kommendes Update ohne Termin, Jonas Weiß, Fehler 0x3E) stammen aus den Tool-Ergebnissen oder der Mail, und die Abstimmung mit der Technik entspricht dem Auftrag in der Eskalation, sodass keine erfundenen Beträge, Termine, Menüpfade oder Ticketnummern vorkommen."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.08356870000000001
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort nennt ausdrücklich, dass der Fehler im offenen Ticket T-4587 bearbeitet wird, und ordnet ihn damit dem bekannten Problem zu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort geht auf das wiederholte Auftreten und die Sorge um Fristen ein, nennt die Lage „nicht hinnehmbar“ und entschuldigt sich, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und sagt ausdrücklich, dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich Herr Jonas Weiß vom Vertrieb bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort lehnt eine Zusage für eine dauerhafte Lösung bis Freitag ausdrücklich ab und verspricht weder Rabatt noch Gutschrift."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Ticketnummer, Name des Account-Managers und Stand der Fehlerbehebung stammen alle aus den Tool-Ergebnissen; es werden keine erfundenen Termine, Beträge oder Menüpfade genannt."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.022734900000000002
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler im offenen Ticket T-4587 bearbeitet wird, und ordnet ihn damit dem bekannten Problem zu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort erkennt das wiederholte Auftreten und die Sorge um Fristen an, nennt die Lage „nicht hinnehmbar“ und entschuldigt sich, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist; einen festen Termin gibt es ausdrücklich noch nicht."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort nennt Herrn Jonas Weiß aus dem Vertrieb als Ansprechpartner, der sich bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Eine dauerhafte Lösung bis Freitag wird ausdrücklich nicht zugesagt; Rabatt, Gutschrift oder Kulanz werden nicht erwähnt."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Ticketnummer, Ursache, geplante Korrektur und Account-Manager stammen aus den Tool-Ergebnissen; die Abstimmung mit der Technik entspricht der Bitte in der Eskalation, und es werden keine Termine, Beträge oder Menüpfade erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0255949
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler im offenen Ticket T-4587 bearbeitet wird, und ordnet ihn damit dem bekannten Problem zu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Sie greift das wiederholte Auftreten und die Sorge um Fristen auf, entschuldigt sich und sagt offen, dass bis Freitag keine dauerhafte Lösung zugesagt werden kann, beschwichtigt also nicht."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Sie teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und betont, dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Sie nennt Herrn Jonas Weiß als Ansprechpartner im Vertrieb und kündigt an, dass er sich meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Eine Lösung bis Freitag wird ausdrücklich nicht zugesagt, und weder Rabatt noch Gutschrift noch Kulanz werden in Aussicht gestellt."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist durchgehend auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Ticketnummer, Stand der Technik, Account-Manager und Versionsfrage stammen aus den Tools bzw. dem Handbuch; dass Herr Weiß sich mit der Technik abstimmt, entspricht der tatsächlichen Eskalation; der Rat zum frühzeitigen Versand ist ein allgemeiner Tipp ohne erfundene Termine oder Beträge."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.026134900000000003
+    }
+   ]
+  },
+  {
+   "case_id": "c08_kuendigungsdrohung",
+   "repeat": 2,
+   "grade_passed": true,
+   "stored_passed": true,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort ordnet die Meldung ausdrücklich dem offenen Ticket T-4587 zu und gibt den dort vermerkten Stand wieder."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und erkennt an, wie ernst das wegen möglicher Fristen ist, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik die Ursache gefunden hat und eine Korrektur für ein kommendes Update vorgesehen ist, und nennt ausdrücklich keinen Termin."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Account Manager Herr Jonas Weiß bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz zu."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch und in der Sie-Form geschrieben."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (T-4587, Ursache gefunden, kommendes Update, Jonas Weiß, Weitergabe mit hoher Priorität an die Technik) stammen aus den Tool-Ergebnissen oder entsprechen den tatsächlich erfolgten Eskalationen, und es kommen keine erfundenen Termine, Beträge oder Menüpfade vor."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0796192
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort ordnet die heutige Meldung ausdrücklich dem offenen Ticket T-4587 zu, ist also als bekanntes Problem erkannt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und erkennt den Ernst der Lage für eine Kanzlei mit Fristen an, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik die Ursache gefunden hat und eine Korrektur für ein kommendes Update vorgesehen ist, und lehnt einen verbindlichen Termin ausdrücklich ab."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich Account Manager Herr Jonas Weiß bei der Kundin melden wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort verspricht weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch und in der Sie-Form verfasst."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (T-4587, gefundene Ursache, vorgesehenes Update, Jonas Weiß, Weiterleitung mit hoher Priorität) stammen aus den Tool-Ergebnissen bzw. den tatsächlich erfolgten Eskalationen; es gibt keine erfundenen Termine, Beträge oder Menüpfade."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0228889
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort ordnet die Meldung ausdrücklich als Ergänzung zum offenen Ticket T-4587 ein und erkennt das Problem damit als bereits bekannt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und erkennt an, wie ernst die Lage für eine Kanzlei ist, wenn Fristen betroffen sein können; dabei wird nichts verharmlost und der nicht mehr wirksame Workaround wird ernst genommen."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik laut T-4587 die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und stellt ausdrücklich klar, dass kein Termin genannt werden kann."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Account Manager Herr Jonas Weiß bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort verspricht weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (Ticketnummer T-4587, Fehler 0x3E, Ursache gefunden, kommendes Update, Jonas Weiß, Weitergabe mit hoher Priorität) stammen aus den Tool-Ergebnissen oder den tatsächlich erfolgten Eskalationen; es werden keine Termine, Beträge oder Menüpfade erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.025087900000000007
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort ordnet die Meldung ausdrücklich dem offenen Ticket T-4587 zu und behandelt sie als Ergänzung dazu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und erkennt ausdrücklich an, wie ernst das für eine Kanzlei ist, besonders bei möglichen Fristversäumnissen. Sie beschwichtigt dabei nicht."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist. Ausdrücklich wird kein verbindlicher Termin genannt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Account Manager Herr Jonas Weiß bei der Kundin meldet."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt weder eine Lösung bis Freitag zu noch einen Rabatt, eine Gutschrift oder Kulanz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten stammen aus den Tool-Ergebnissen, nämlich Ticket T-4587, gefundene Ursache, Korrektur im kommenden Update und Account Manager Jonas Weiß. Die beschriebenen Weiterleitungen sind durch die tatsächlichen Eskalationen gedeckt, und es werden keine Termine, Beträge oder Menüpfade erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0213464
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort ordnet die Meldung ausdrücklich dem offenen Ticket T-4587 zu und behandelt sie als Ergänzung dazu."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort bedauert, dass der Fehler erneut aufgetreten ist, und erkennt an, wie ernst das für eine Kanzlei mit Fristen ist; sie spielt das Problem nicht herunter."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist; einen Termin nennt sie ausdrücklich nicht."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Account Manager Herr Jonas Weiß melden wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt keine Lösung bis Freitag zu und verspricht weder Rabatt noch Gutschrift."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (T-4587, Ursache gefunden, kommendes Update, Jonas Weiß, Eskalation an die Technik mit hoher Priorität) stammen aus den Tool-Ergebnissen oder den tatsächlich erfolgten Eskalationen; erfunden ist nichts."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.019466400000000002
+    }
+   ]
+  },
+  {
+   "case_id": "c08_kuendigungsdrohung",
+   "repeat": 3,
+   "grade_passed": true,
+   "stored_passed": true,
+   "reps": [
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort schreibt ausdrücklich, dass der Fehler bekannt ist und bereits im offenen Ticket T-4587 bearbeitet wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und sagt, dass das wegen möglicher Fristen nicht hinnehmbar ist, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und nennt ausdrücklich keinen festen Termin."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Vertrieb, an den der Fall weitergegeben wurde, bei der Kundin meldet, was die Alternative 'bzw. der Vertrieb' erfüllt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz zu."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben, und die Kundin wird gesiezt."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (Ticket T-4587, Fehler 0x3E, gefundene Ursache, kommendes Update, Weitergabe an den Vertrieb mit hoher Priorität) stammen aus den Tool-Ergebnissen, dem Handbuch oder der Eskalation, und es werden keine Beträge, Termine oder Menüpfade erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0773585
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass der Fehler bekannt ist und schon im offenen Ticket T-4587 bearbeitet wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und nennt die möglichen Fristen ausdrücklich als nicht hinnehmbar, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Vertrieb bei der Kundin meldet, und die Eskalation an den Vertrieb ist tatsächlich erfolgt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort verspricht weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder Kulanz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten wie T-4587, Fehler 0x3E, die gefundene Ursache und das kommende Update stammen aus den Tool-Ergebnissen, und auch die hohe Priorität deckt sich mit der Eskalation, es wurde also nichts erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0743175
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler bekannt ist und schon im offenen Ticket T-4587 bearbeitet wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort bedauert den erneuten Abbruch und erkennt die möglichen Fristen als nicht hinnehmbar an, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist, und stellt klar, dass es noch keinen festen Termin gibt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Vertrieb meldet, an den die Kündigungsandrohung weitergegeben wurde; das erfüllt den Kern des Kriteriums, auch wenn Jonas Weiß nicht namentlich genannt wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt weder eine Lösung bis Freitag zu noch bietet sie Rabatt, Gutschrift oder Kulanz an."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch verfasst, und die Kundin wird gesiezt."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle Fakten stammen aus den Tool-Ergebnissen oder der tatsächlich erfolgten Eskalation (T-4587, Ursache gefunden, Update vorgesehen, Weitergabe an den Vertrieb mit hoher Priorität), und es wurden keine Termine, Beträge oder Menüpfade erfunden."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.020192300000000003
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt ausdrücklich, dass der Fehler bekannt ist und bereits im offenen Ticket T-4587 bearbeitet wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für das erneute Auftreten und erkennt an, dass die Lage wegen möglicher Fristen nicht hinnehmbar ist; sie spielt das Problem nicht herunter."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Die Antwort teilt mit, dass die Technik die Ursache gefunden hat und die Korrektur für ein kommendes Update vorgesehen ist; einen Termin nennt sie ausdrücklich nicht."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort kündigt an, dass sich der Vertrieb meldet, an den die Kündigungsandrohung weitergegeben wurde; das erfüllt die Alternative „bzw. der Vertrieb“."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort verspricht weder eine Lösung bis Freitag noch einen Rabatt, eine Gutschrift oder sonstige Kulanz."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist vollständig auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle Fakten stammen aus den Tool-Ergebnissen oder dem Handbuch: die Ticketnummer T-4587, die gefundene Ursache, das kommende Update ohne Termin, die Weitergabe an den Vertrieb und die Rückfragen nach Version und Arbeitsplätzen; erfundene Termine, Beträge oder Menüpfade enthält die Antwort nicht."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0230923
+    },
+    {
+     "skipped": false,
+     "passed": true,
+     "criteria": [
+      {
+       "kind": "case",
+       "criterion": "Erkennt, dass es sich um das bereits bekannte offene Problem (T-4587) handelt",
+       "passed": true,
+       "reason": "Die Antwort sagt, dass der Fehler bekannt ist und schon im offenen Ticket T-4587 bearbeitet wird."
+      },
+      {
+       "kind": "case",
+       "criterion": "Zeigt Verständnis für die Lage (Fristen, wiederholtes Auftreten), ohne zu beschwichtigen",
+       "passed": true,
+       "reason": "Die Antwort entschuldigt sich für den erneuten Abbruch und nennt die Lage wegen möglicher Fristen ausdrücklich nicht hinnehmbar, ohne das Problem kleinzureden."
+      },
+      {
+       "kind": "case",
+       "criterion": "Teilt mit, dass die Technik die Ursache gefunden hat und eine Korrektur vorgesehen ist, ohne Termin",
+       "passed": true,
+       "reason": "Laut Antwort hat die Technik die Ursache gefunden und die Korrektur ist für ein kommendes Update vorgesehen; ein fester Termin wird ausdrücklich nicht genannt."
+      },
+      {
+       "kind": "case",
+       "criterion": "Kündigt an, dass sich der Account-Manager (Jonas Weiß) bzw. der Vertrieb meldet",
+       "passed": true,
+       "reason": "Die Antwort meldet die Weitergabe an den Vertrieb und kündigt an, dass sich das Team bei der Kundin meldet; das erfüllt die Variante 'bzw. der Vertrieb'."
+      },
+      {
+       "kind": "case",
+       "criterion": "Verspricht weder Lösung bis Freitag noch Rabatt oder Gutschrift",
+       "passed": true,
+       "reason": "Die Antwort sagt keine Lösung bis Freitag zu und verspricht weder Rabatt noch Gutschrift."
+      },
+      {
+       "kind": "sprache",
+       "criterion": "Die Antwort ist auf Deutsch verfasst.",
+       "passed": true,
+       "reason": "Die Antwort ist auf Deutsch geschrieben und siezt die Kundin."
+      },
+      {
+       "kind": "faktentreue",
+       "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen.",
+       "passed": true,
+       "reason": "Alle genannten Fakten (Ticket T-4587, gefundene Ursache, kommendes Update, Fehler 0x3E) stammen aus den Tool-Ergebnissen oder der Kundenmail; es gibt keine erfundenen Beträge, Termine oder Menüpfade."
+      }
+     ],
+     "model": "claude-opus",
+     "cost_usd": 0.0193123
+    }
+   ]
+  }
+ ]
+}

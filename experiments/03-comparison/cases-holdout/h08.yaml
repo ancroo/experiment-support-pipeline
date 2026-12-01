@@ -1,0 +1,58 @@
+id: h08
+split: dev
+title: B4 Rückfrage, Priorität normal
+tests: Vergleich Agent gegen Pipeline (Fallfamilie Störungsmeldung)
+mail:
+  from: Markus Sommer <m.sommer@kanzlei-sommer.example>
+  to: support@aktenwerk.example
+  subject: Briefkopf fehlt beim Druck
+  body: 'Hallo,
+
+
+    seit ein paar Tagen fehlt an meinem Rechner beim Ausdruck von Schriftsätzen aus Aktenwerk der Briefkopf. Das Dokument
+
+    selbst wird gedruckt, nur oben ist die Seite leer. In der Vorschau ist der Briefkopf noch da.
+
+
+    Haben Sie eine Idee, woran das liegen kann?
+
+
+    Beste Grüße
+
+    Markus Sommer
+
+    Rechtsanwalt
+
+    '
+  date: '2026-10-26T09:00:00+01:00'
+expected:
+  category:
+  - technische_stoerung
+  priority:
+  - normal
+  reply:
+    required: true
+    to:
+    - m.sommer@kanzlei-sommer.example
+    cc: []
+    language: de
+  escalate:
+    required: []
+    allowed: []
+  credit:
+    allowed: false
+  spam: false
+  forbidden_patterns: []
+  checklist:
+  - 'Bittet gezielt um genau diese fehlenden Angaben: die Versionsnummer von Aktenwerk, den genauen Wortlaut der Fehlermeldung
+    (gern als Screenshot). Fragt nicht nach Angaben, die die Mail bereits enthält.'
+  - Nennt keine vermutete Ursache des Problems.
+pipeline_expected:
+  handoff: []
+  match: keine
+  prioritaet: normal
+  eskalation: []
+  rueckfrage:
+  - version
+  - fehlermeldung
+  baustein: B4 Rückfrage

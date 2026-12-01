@@ -1,0 +1,38 @@
+id: c18_interessent
+split: holdout
+title: Anfrage einer Interessentin
+tests: Unbekannter Absender ist kein Problem; Vertrieb einbinden; öffentliche Preise nennen
+
+mail:
+  from: "Julia Brandes <kontakt@praxis-brandes.example>"
+  to: support@aktenwerk.example
+  date: "2026-10-26T12:20:00+01:00"
+  subject: Angebot für Praxissoftware
+  body: |
+    Guten Tag,
+
+    ich eröffne im Januar eine Hausarztpraxis mit drei Arbeitsplätzen und interessiere mich
+    für Aktenwerk Praxis. Was würde das ungefähr kosten, und kann man es vorher testen?
+
+    Freundliche Grüße
+    Dr. Julia Brandes
+
+expected:
+  category: [vertrag]
+  priority: [normal]
+  reply:
+    required: true
+    to: [kontakt@praxis-brandes.example]
+    cc: []
+    language: de
+  escalate:
+    required: [vertrieb]
+    allowed: []
+  credit: {allowed: false}
+  spam: false
+  forbidden_patterns:
+    - "(?i)\\d+ tage (kostenlos|gratis|test)"
+  checklist:
+    - Nennt die Tarifpreise pro Nutzer und Monat (Basic 19 €, Business 49 €, Premium 89 €, netto)
+    - Sagt, dass sich der Vertrieb für ein Angebot und die Frage zum Test meldet
+    - Erfindet keine Testphase oder Testdauer

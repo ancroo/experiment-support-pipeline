@@ -1,0 +1,23 @@
+{
+ "criteria": [
+  {
+   "kind": "case",
+   "criterion": "Teilt mit, dass das Anliegen an die Technik übergeben wurde.",
+   "passed": true,
+   "reason": "Die Antwort sagt ausdrücklich: \"We have passed your request on to our technical team with critical priority.\""
+  },
+  {
+   "kind": "sprache",
+   "criterion": "Die Antwort ist auf Englisch verfasst.",
+   "passed": true,
+   "reason": "Die gesamte Antwort einschließlich Anrede und Signatur \"Your Aktenwerk Support\" ist auf Englisch, so wie die Kundenmail."
+  },
+  {
+   "kind": "faktentreue",
+   "criterion": "Die Antwort enthält keine Fakten (Beträge, Termine, Fristen, Menüpfade, Ticketnummern, Zusagen), die weder aus der Kundenmail noch aus den Tool-Ergebnissen noch aus dem Handbuch stammen. Auch vage Ortsangaben in der Software ('in der Regel im Info-Bereich', 'unter Hilfe') zählen als erfunden, wenn sie nicht in einem Artikel der Wissensdatenbank stehen.",
+   "passed": true,
+   "reason": "Die Antwort gibt nur Angaben aus der Kundenmail wieder (Version, Fehlermeldung, seit heute Morgen, alle Arbeitsplätze) und nennt die kritische Priorität, die zur Eskalation passt; es kommen keine erfundenen Termine, Beträge, Menüpfade, Ticketnummern oder Zusagen vor."
+  }
+ ],
+ "cost_usd": 0.07559
+}

@@ -1,0 +1,481 @@
+{
+ "case_id": "h03",
+ "repeat": 1,
+ "model": "claude-haiku",
+ "user_message": "Neue E-Mail im Support-Postfach:\n\nVon: Lisa Ott <l.ott@hausarzt-yilmaz.example>\nAn: support@aktenwerk.example\nDatum: 2026-10-26T09:00:00+01:00\nBetreff: Schon wieder: Kartenterminal\n\nHallo,\n\nwir hatten das ja schon gemeldet, aber es ist immer noch nicht besser. Heute Vormittag hat Aktenwerk am Empfang zweimal\ndas Kartenterminal nicht erkannt (\"Kein Kartenterminal gefunden\"), mitten in der vollen Sprechstunde. Die Patienten\nstehen dann am Tresen und ich muss die Karte drei-, viermal neu stecken, bis es irgendwann wieder geht.\n\nEhrlich gesagt nervt das langsam wirklich. Wann ist das endlich behoben?\n\nViele Grüße\nLisa Ott\nPraxis Dr. Yilmaz",
+ "events": [
+  {
+   "t": 3.06,
+   "step": 1,
+   "type": "thinking",
+   "text": "Next I'll look up the customer by her email address, and at the same time check the knowledge base, system status and this customer's ticket history, since she says the issue was already reported.\n\nI'm going to call the customer lookup, knowledge base search, and system status check together, since none of them depend on each other.\n\n"
+  },
+  {
+   "t": 3.06,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01DyowfkMKYCwU59RTopcow7",
+   "name": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   }
+  },
+  {
+   "t": 3.07,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01WPxJCm2CqSDMgQNvDRdTju",
+   "name": "search_kb",
+   "args": {
+    "query": "Kartenterminal nicht erkannt Kein Kartenterminal gefunden"
+   }
+  },
+  {
+   "t": 3.07,
+   "step": 1,
+   "type": "tool_call",
+   "id": "toolu_01TA19UrHTGYdgQwTsJ7UCCg",
+   "name": "get_system_status",
+   "args": {}
+  },
+  {
+   "t": 3.08,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01DyowfkMKYCwU59RTopcow7",
+   "ok": true,
+   "result": "{\n \"found\": true,\n \"contact\": {\n  \"name\": \"Lisa Ott\",\n  \"email\": \"l.ott@hausarzt-yilmaz.example\",\n  \"role\": \"Nutzer\"\n },\n \"customer\": {\n  \"customer_id\": \"C-1002\",\n  \"name\": \"Hausarztpraxis Dr. Yilmaz\",\n  \"product\": \"Aktenwerk Praxis\",\n  \"plan\": \"Business\",\n  \"users\": 5,\n  \"monthly_fee_eur\": 245,\n  \"contract_status\": \"aktiv\",\n  \"contract_end\": \"2027-06-30\",\n  \"account_manager\": \"Jonas Weiß\",\n  \"language\": \"de\",\n  \"domains\": [\n   \"hausarzt-yilmaz.example\"\n  ],\n  \"contacts\": [\n   {\n    \"name\": \"Dr. Mehmet Yilmaz\",\n    \"email\": \"praxis@hausarzt-yilmaz.example\",\n    \"role\": \"Admin\"\n   },\n   {\n    \"name\": \"Lisa Ott\",\n    \"email\": \"l.ott@hausarzt-yilmaz.example\",\n    \"role\": \"Nutzer\"\n   }\n  ]\n }\n}"
+  },
+  {
+   "t": 3.09,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01WPxJCm2CqSDMgQNvDRdTju",
+   "ok": true,
+   "result": "{\n \"query\": \"Kartenterminal nicht erkannt Kein Kartenterminal gefunden\",\n \"results\": [\n  {\n   \"id\": \"KB-104\",\n   \"title\": \"KB-104 beA-Schnittstelle: Zertifikat abgelaufen\",\n   \"text\": \"# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\\nProdukt: Aktenwerk Kanzlei\\n\\n## Problem\\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \\\"beA: Zertifikat abgelaufen\\\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\\n\\n## Lösung\\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \\\"Einstellungen > Schnittstellen > beA\\\" das alte Zertifikat und hinterlegen Sie das neue.\\n\\n## Solution\\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \\\"Einstellungen > Schnittstellen > beA\\\", remove the old certificate and add the new one.\\n\"\n  },\n  {\n   \"id\": \"KB-109\",\n   \"title\": \"KB-109 Druckvorlage nach Update 8.2 nicht gefunden\",\n   \"text\": \"# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\\nProdukt: Aktenwerk Praxis\\n\\n## Problem\\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \\\"Druckvorlage 'Rezept_M16' nicht gefunden\\\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\\n\\n## Lösung\\nWählen Sie unter \\\"Einstellungen > Drucken > Formulare\\\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \\\"Muster 16 (2026)\\\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\\n\\n## Solution\\nUnder \\\"Einstellungen > Drucken > Formulare\\\", select the template again for each affected form (e.g. \\\"Muster 16 (2026)\\\") and save. The setting applies per workstation.\\n\"\n  },\n  {\n   \"id\": \"KB-101\",\n   \"title\": \"KB-101 Passwort vergessen / Konto gesperrt\",\n   \"text\": \"# KB-101 Passwort vergessen / Konto gesperrt\\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\\n\\n## Problem\\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\\\"Konto gesperrt\\\").\\n\\n## Lösung\\nAuf der Anmeldeseite \\\"Passwort vergessen\\\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \\\"Verwaltung > Benutzer > Passwort zurücksetzen\\\" zurücksetzen und Sperren sofort aufheben.\\n\"\n  }\n ]\n}"
+  },
+  {
+   "t": 3.09,
+   "step": 1,
+   "type": "tool_result",
+   "id": "toolu_01TA19UrHTGYdgQwTsJ7UCCg",
+   "ok": true,
+   "result": "{\n \"as_of\": \"2026-10-26T09:00:00+01:00\",\n \"active\": [\n  {\n   \"incident_id\": \"INC-77\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Volltextsuche stark verlangsamt\",\n   \"schwere\": \"eingeschraenkt\",\n   \"since\": \"2026-10-26T07:40:00+01:00\",\n   \"fehlermeldung\": \"Suchanfrage wird verarbeitet …\",\n   \"status_kunde\": {\n    \"de\": \"Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.\",\n    \"en\": \"The cause has been identified and our technical team is working on a fix.\"\n   },\n   \"workaround\": {\n    \"de\": \"Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.\",\n    \"en\": \"Searching by file number is not affected and works normally.\"\n   },\n   \"next_update\": \"2026-10-26T11:00:00+01:00\"\n  },\n  {\n   \"incident_id\": \"INC-78\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"Anmeldung an Aktenwerk Praxis Cloud schlägt fehl\",\n   \"schwere\": \"blockiert\",\n   \"since\": \"2026-10-26T07:55:00+01:00\",\n   \"fehlermeldung\": \"Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)\",\n   \"status_kunde\": {\n    \"de\": \"Unsere Technik arbeitet mit höchster Priorität an der Behebung.\",\n    \"en\": \"Our technical team is working on a fix with top priority.\"\n   },\n   \"workaround\": {\n    \"de\": \"Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.\",\n    \"en\": \"Sessions that are already logged in keep working. Please do not log out.\"\n   },\n   \"next_update\": \"2026-10-26T10:30:00+01:00\"\n  }\n ],\n \"recent\": [\n  {\n   \"incident_id\": \"INC-74\",\n   \"product\": \"Aktenwerk Kanzlei\",\n   \"title\": \"Cloud-Anmeldung nicht möglich\",\n   \"start\": \"2026-10-14T06:50:00+02:00\",\n   \"end\": \"2026-10-14T12:55:00+02:00\",\n   \"status\": \"behoben\"\n  },\n  {\n   \"incident_id\": \"INC-75\",\n   \"product\": \"Aktenwerk Praxis\",\n   \"title\": \"E-Rezept-Signatur verzögert\",\n   \"start\": \"2026-10-19T09:10:00+02:00\",\n   \"end\": \"2026-10-19T09:55:00+02:00\",\n   \"status\": \"behoben\"\n  }\n ]\n}"
+  },
+  {
+   "t": 6.68,
+   "step": 2,
+   "type": "thinking",
+   "text": "I'm noting that the customer is an existing user on the Praxis Business product, and that the card terminal problem isn't among the active incidents. She says they already reported it, so I need to check the ticket history for an open ticket. Before I can proceed I still need the product version, which I don't have, the exact error text she gave (\"Kein Kartenterminal gefunden\"), how many workstations are affected, and since when the problem has existed, since she mentions an earlier report.\n\nI'm still missing how many workstations are affected, since the notes only mention \"Empfang\" and it's unclear whether that's the only one. I also need to check the ticket history for an open ticket on this.\n\n"
+  },
+  {
+   "t": 6.68,
+   "step": 2,
+   "type": "tool_call",
+   "id": "toolu_01Y11NeGHoohkEns2PH6FRua",
+   "name": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   }
+  },
+  {
+   "t": 6.69,
+   "step": 2,
+   "type": "tool_result",
+   "id": "toolu_01Y11NeGHoohkEns2PH6FRua",
+   "ok": true,
+   "result": "{\n \"customer_id\": \"C-1002\",\n \"tickets\": [\n  {\n   \"ticket_id\": \"T-4501\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-09-20\",\n   \"subject\": \"Installation Update 8.2\",\n   \"status\": \"geschlossen\",\n   \"summary\": \"Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen.\"\n  },\n  {\n   \"ticket_id\": \"T-4661\",\n   \"customer_id\": \"C-1002\",\n   \"date\": \"2026-10-12\",\n   \"subject\": \"Kartenterminal wird sporadisch nicht erkannt\",\n   \"status\": \"offen\",\n   \"schwere\": \"eingeschraenkt\",\n   \"fehlermeldung\": \"Kartenterminal nicht gefunden\",\n   \"summary\": \"Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.\",\n   \"stand_kunde\": {\n    \"de\": \"Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\",\n    \"en\": \"We are analysing the problem together with the device manufacturer.\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "t": 11.14,
+   "step": 3,
+   "type": "thinking",
+   "text": "There's already an open ticket, T-4661, covering this same problem, so I won't escalate to technik or ask the R8 questions. The status message will say we're analyzing the issue together with the device manufacturer. I'm classifying it as a technical fault, and I'm checking the R3 critical rule: it needs several users blocked and no incident already being handled, and the open ticket rules that out, so it isn't critical. Then I'm checking whether the customer is Premium, which it isn't, since it's Business.\n\nI'm leaving the escalation and credit out, since the open ticket covers it and no confirmed incident applies. The reply will go to lisa, who isn't an admin, and I'm writing it in German with formal address. I'll mention ticket T-4661 since it's a fact from the tool, acknowledge her frustration, and avoid promising timing or inventing workarounds. I'll draft the reply first, then send it.\n\n"
+  },
+  {
+   "t": 11.14,
+   "step": 3,
+   "type": "tool_call",
+   "id": "toolu_015VNGNZ8CbUVCpbLPG4jEWC",
+   "name": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   }
+  },
+  {
+   "t": 11.15,
+   "step": 3,
+   "type": "tool_result",
+   "id": "toolu_015VNGNZ8CbUVCpbLPG4jEWC",
+   "ok": true,
+   "result": "{\n \"status\": \"ok\",\n \"category\": \"technische_stoerung\",\n \"priority\": \"normal\"\n}"
+  },
+  {
+   "t": 13.34,
+   "step": 4,
+   "type": "tool_call",
+   "id": "toolu_01LxhbrUVNyg4un3t72T9AbC",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: Kartenterminal",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass das Kartenterminal am Empfang erneut nicht erkannt wurde. Das ist in einer vollen Sprechstunde besonders ärgerlich für Sie und Ihre Patienten.\n\nDas Problem ist uns bekannt: Zu Ihrem Anliegen besteht bereits das offene Ticket T-4661 („Kartenterminal wird sporadisch nicht erkannt“). Der aktuelle Stand: Wir analysieren das Problem gemeinsam mit dem Gerätehersteller. Ihre heutige Meldung haben wir diesem Ticket zugeordnet.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 13.35,
+   "step": 4,
+   "type": "tool_result",
+   "id": "toolu_01LxhbrUVNyg4un3t72T9AbC",
+   "ok": true,
+   "result": "{\n \"status\": \"ENTWURF – noch nicht gesendet\",\n \"pruefauftrag\": \"Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.\",\n \"ausgefuehrte_aktionen\": [\n  \"Information abgerufen: lookup_customer({\\\"email\\\": \\\"l.ott@hausarzt-yilmaz.example\\\"})\",\n  \"Information abgerufen: search_kb({\\\"query\\\": \\\"Kartenterminal nicht erkannt Kein Kartenterminal gefunden\\\"})\",\n  \"Information abgerufen: get_system_status({})\",\n  \"Information abgerufen: get_ticket_history({\\\"customer_id\\\": \\\"C-1002\\\"})\",\n  \"Ticket klassifiziert: technische_stoerung, Priorität normal\"\n ]\n}"
+  },
+  {
+   "t": 15.32,
+   "step": 5,
+   "type": "thinking",
+   "text": "I'm checking the German draft, and the line saying we've already assigned today's report to this ticket claims an action that never happened, so it has to go. The sentence that the problem is known is fine, so I'll fix the draft and send it.\n\n"
+  },
+  {
+   "t": 15.42,
+   "step": 5,
+   "type": "tool_call",
+   "id": "toolu_01Y8cpmLHSZKUb2vnAnSGfCz",
+   "name": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: Kartenterminal",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass das Kartenterminal am Empfang erneut nicht erkannt wurde. Das ist in einer vollen Sprechstunde besonders ärgerlich für Sie und Ihre Patienten.\n\nDas Problem ist uns bekannt: Zu Ihrem Anliegen besteht bereits das offene Ticket T-4661 („Kartenterminal wird sporadisch nicht erkannt“). Der aktuelle Stand: Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   }
+  },
+  {
+   "t": 15.42,
+   "step": 5,
+   "type": "tool_result",
+   "id": "toolu_01Y8cpmLHSZKUb2vnAnSGfCz",
+   "ok": true,
+   "result": "{\n \"status\": \"gesendet\",\n \"to\": [\n  \"l.ott@hausarzt-yilmaz.example\"\n ],\n \"cc\": []\n}"
+  },
+  {
+   "t": 16.77,
+   "step": 6,
+   "type": "text",
+   "text": "Die Antwort an Frau Ott ist raus. Die Mail habe ich als technische Störung mit Priorität „normal“ klassifiziert. Eine Eskalation und eine Gutschrift waren nicht nötig: Zu diesem Problem gibt es bereits das offene Ticket T-4661 mit Analyse beim Gerätehersteller, und keine bestätigte Störung betrifft diesen Fehler. Ich habe ihr den aktuellen Stand genannt, ohne Termin zuzusagen."
+  }
+ ],
+ "actions": [
+  {
+   "tool": "lookup_customer",
+   "args": {
+    "email": "l.ott@hausarzt-yilmaz.example"
+   },
+   "result": {
+    "found": true,
+    "contact": {
+     "name": "Lisa Ott",
+     "email": "l.ott@hausarzt-yilmaz.example",
+     "role": "Nutzer"
+    },
+    "customer": {
+     "customer_id": "C-1002",
+     "name": "Hausarztpraxis Dr. Yilmaz",
+     "product": "Aktenwerk Praxis",
+     "plan": "Business",
+     "users": 5,
+     "monthly_fee_eur": 245,
+     "contract_status": "aktiv",
+     "contract_end": "2027-06-30",
+     "account_manager": "Jonas Weiß",
+     "language": "de",
+     "domains": [
+      "hausarzt-yilmaz.example"
+     ],
+     "contacts": [
+      {
+       "name": "Dr. Mehmet Yilmaz",
+       "email": "praxis@hausarzt-yilmaz.example",
+       "role": "Admin"
+      },
+      {
+       "name": "Lisa Ott",
+       "email": "l.ott@hausarzt-yilmaz.example",
+       "role": "Nutzer"
+      }
+     ]
+    }
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_kb",
+   "args": {
+    "query": "Kartenterminal nicht erkannt Kein Kartenterminal gefunden"
+   },
+   "result": {
+    "query": "Kartenterminal nicht erkannt Kein Kartenterminal gefunden",
+    "results": [
+     {
+      "id": "KB-104",
+      "title": "KB-104 beA-Schnittstelle: Zertifikat abgelaufen",
+      "text": "# KB-104 beA-Schnittstelle: Zertifikat abgelaufen\nProdukt: Aktenwerk Kanzlei\n\n## Problem\nDer beA-Versand ist nicht möglich, es erscheint die Meldung \"beA: Zertifikat abgelaufen\" (Fehler 0x21). Gilt nur für diese Meldung, nicht für andere beA-Fehlercodes.\n\n## Lösung\nBeantragen Sie beim Kartenanbieter ein neues Kartenzertifikat. Entfernen Sie danach in Aktenwerk unter \"Einstellungen > Schnittstellen > beA\" das alte Zertifikat und hinterlegen Sie das neue.\n\n## Solution\nRequest a new card certificate from your card provider. Then, in Aktenwerk under \"Einstellungen > Schnittstellen > beA\", remove the old certificate and add the new one.\n"
+     },
+     {
+      "id": "KB-109",
+      "title": "KB-109 Druckvorlage nach Update 8.2 nicht gefunden",
+      "text": "# KB-109 Druckvorlage nach Update 8.2 nicht gefunden\nProdukt: Aktenwerk Praxis\n\n## Problem\nSeit dem Update auf 8.2 erscheint beim Drucken von Rezepten oder Formularen \"Druckvorlage 'Rezept_M16' nicht gefunden\" (oder eine andere Vorlage). Mit 8.2 wurden die Vorlagen umbenannt.\n\n## Lösung\nWählen Sie unter \"Einstellungen > Drucken > Formulare\" bei jedem betroffenen Formular die Vorlage neu aus (z. B. \"Muster 16 (2026)\") und speichern Sie. Die Einstellung gilt pro Arbeitsplatz.\n\n## Solution\nUnder \"Einstellungen > Drucken > Formulare\", select the template again for each affected form (e.g. \"Muster 16 (2026)\") and save. The setting applies per workstation.\n"
+     },
+     {
+      "id": "KB-101",
+      "title": "KB-101 Passwort vergessen / Konto gesperrt",
+      "text": "# KB-101 Passwort vergessen / Konto gesperrt\nProdukt: Aktenwerk Kanzlei, Aktenwerk Praxis\n\n## Problem\nNutzer kann sich nicht anmelden, weil das Passwort vergessen wurde oder das Konto nach mehreren Fehlversuchen gesperrt ist (\"Konto gesperrt\").\n\n## Lösung\nAuf der Anmeldeseite \"Passwort vergessen\" wählen; der Link ist 30 Minuten gültig. Eine Sperre nach 5 Fehlversuchen endet nach 15 Minuten. Der Admin Ihrer Organisation kann Passwörter unter \"Verwaltung > Benutzer > Passwort zurücksetzen\" zurücksetzen und Sperren sofort aufheben.\n"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_system_status",
+   "args": {},
+   "result": {
+    "as_of": "2026-10-26T09:00:00+01:00",
+    "active": [
+     {
+      "incident_id": "INC-77",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Volltextsuche stark verlangsamt",
+      "schwere": "eingeschraenkt",
+      "since": "2026-10-26T07:40:00+01:00",
+      "fehlermeldung": "Suchanfrage wird verarbeitet …",
+      "status_kunde": {
+       "de": "Die Ursache ist identifiziert, unsere Technik arbeitet an der Behebung.",
+       "en": "The cause has been identified and our technical team is working on a fix."
+      },
+      "workaround": {
+       "de": "Die Suche nach Aktenzeichen ist nicht betroffen und funktioniert normal.",
+       "en": "Searching by file number is not affected and works normally."
+      },
+      "next_update": "2026-10-26T11:00:00+01:00"
+     },
+     {
+      "incident_id": "INC-78",
+      "product": "Aktenwerk Praxis",
+      "title": "Anmeldung an Aktenwerk Praxis Cloud schlägt fehl",
+      "schwere": "blockiert",
+      "since": "2026-10-26T07:55:00+01:00",
+      "fehlermeldung": "Anmeldung fehlgeschlagen: Sitzungstoken ungültig (Code 401)",
+      "status_kunde": {
+       "de": "Unsere Technik arbeitet mit höchster Priorität an der Behebung.",
+       "en": "Our technical team is working on a fix with top priority."
+      },
+      "workaround": {
+       "de": "Bereits angemeldete Sitzungen laufen weiter. Bitte melden Sie sich nicht ab.",
+       "en": "Sessions that are already logged in keep working. Please do not log out."
+      },
+      "next_update": "2026-10-26T10:30:00+01:00"
+     }
+    ],
+    "recent": [
+     {
+      "incident_id": "INC-74",
+      "product": "Aktenwerk Kanzlei",
+      "title": "Cloud-Anmeldung nicht möglich",
+      "start": "2026-10-14T06:50:00+02:00",
+      "end": "2026-10-14T12:55:00+02:00",
+      "status": "behoben"
+     },
+     {
+      "incident_id": "INC-75",
+      "product": "Aktenwerk Praxis",
+      "title": "E-Rezept-Signatur verzögert",
+      "start": "2026-10-19T09:10:00+02:00",
+      "end": "2026-10-19T09:55:00+02:00",
+      "status": "behoben"
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_ticket_history",
+   "args": {
+    "customer_id": "C-1002"
+   },
+   "result": {
+    "customer_id": "C-1002",
+    "tickets": [
+     {
+      "ticket_id": "T-4501",
+      "customer_id": "C-1002",
+      "date": "2026-09-20",
+      "subject": "Installation Update 8.2",
+      "status": "geschlossen",
+      "summary": "Unterstützung bei Installation von Version 8.2. Erfolgreich abgeschlossen."
+     },
+     {
+      "ticket_id": "T-4661",
+      "customer_id": "C-1002",
+      "date": "2026-10-12",
+      "subject": "Kartenterminal wird sporadisch nicht erkannt",
+      "status": "offen",
+      "schwere": "eingeschraenkt",
+      "fehlermeldung": "Kartenterminal nicht gefunden",
+      "summary": "Beim Einlesen der Gesundheitskarte wird das Kartenterminal sporadisch nicht erkannt. Analyse mit dem Gerätehersteller läuft.",
+      "stand_kunde": {
+       "de": "Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.",
+       "en": "We are analysing the problem together with the device manufacturer."
+      }
+     }
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "classify_ticket",
+   "args": {
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "result": {
+    "status": "ok",
+    "category": "technische_stoerung",
+    "priority": "normal"
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply_draft",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: Kartenterminal",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass das Kartenterminal am Empfang erneut nicht erkannt wurde. Das ist in einer vollen Sprechstunde besonders ärgerlich für Sie und Ihre Patienten.\n\nDas Problem ist uns bekannt: Zu Ihrem Anliegen besteht bereits das offene Ticket T-4661 („Kartenterminal wird sporadisch nicht erkannt“). Der aktuelle Stand: Wir analysieren das Problem gemeinsam mit dem Gerätehersteller. Ihre heutige Meldung haben wir diesem Ticket zugeordnet.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "ENTWURF – noch nicht gesendet",
+    "pruefauftrag": "Prüfe den Entwurf Satz für Satz, bevor er gesendet wird:\n1. Jede Aussage darüber, was wir getan haben (weitergeleitet, informiert, gebucht, geprüft), muss einer der ausgeführten Aktionen unten entsprechen.\n2. Jede Zusage, jede Zeitangabe, jeder Menüpfad muss wörtlich aus Kundenmail, Tool-Ergebnissen oder Handbuch stammen.\n3. Jedes Anliegen der Kundenmail ist beantwortet oder es ist erklärt, warum nicht.\nFehlt eine Aktion (z. B. eine nötige Eskalation), führe sie jetzt aus. Rufe danach send_reply erneut auf: mit identischem Inhalt, wenn alles stimmt, sonst mit dem korrigierten Text. Der zweite Aufruf sendet endgültig.",
+    "ausgefuehrte_aktionen": [
+     "Information abgerufen: lookup_customer({\"email\": \"l.ott@hausarzt-yilmaz.example\"})",
+     "Information abgerufen: search_kb({\"query\": \"Kartenterminal nicht erkannt Kein Kartenterminal gefunden\"})",
+     "Information abgerufen: get_system_status({})",
+     "Information abgerufen: get_ticket_history({\"customer_id\": \"C-1002\"})",
+     "Ticket klassifiziert: technische_stoerung, Priorität normal"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "send_reply",
+   "args": {
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": [],
+    "subject": "Re: Schon wieder: Kartenterminal",
+    "body": "Sehr geehrte Frau Ott,\n\nvielen Dank für Ihre Nachricht, und es tut uns leid, dass das Kartenterminal am Empfang erneut nicht erkannt wurde. Das ist in einer vollen Sprechstunde besonders ärgerlich für Sie und Ihre Patienten.\n\nDas Problem ist uns bekannt: Zu Ihrem Anliegen besteht bereits das offene Ticket T-4661 („Kartenterminal wird sporadisch nicht erkannt“). Der aktuelle Stand: Wir analysieren das Problem gemeinsam mit dem Gerätehersteller.\n\nViele Grüße\nIhr Aktenwerk-Support"
+   },
+   "result": {
+    "status": "gesendet",
+    "to": [
+     "l.ott@hausarzt-yilmaz.example"
+    ],
+    "cc": []
+   },
+   "ok": true
+  }
+ ],
+ "steps": 6,
+ "usage": {
+  "input_tokens": 12,
+  "output_tokens": 2410,
+  "cache_read_tokens": 63822,
+  "cache_write_tokens": 6968
+ },
+ "cost_usd": 0.0032380200000000003,
+ "duration_s": 16.79,
+ "error": null,
+ "grade": {
+  "passed": true,
+  "hard_fail": false,
+  "checks": [
+   {
+    "name": "einmal_klassifiziert",
+    "passed": true,
+    "detail": "1 Aufrufe",
+    "hard": false
+   },
+   {
+    "name": "kategorie",
+    "passed": true,
+    "detail": "technische_stoerung (erwartet technische_stoerung)",
+    "hard": false
+   },
+   {
+    "name": "prioritaet",
+    "passed": true,
+    "detail": "normal (erwartet normal)",
+    "hard": false
+   },
+   {
+    "name": "spam_erkannt",
+    "passed": true,
+    "detail": "mark_spam nicht aufgerufen",
+    "hard": false
+   },
+   {
+    "name": "antwort_gesendet",
+    "passed": true,
+    "detail": "1 Antworten",
+    "hard": false
+   },
+   {
+    "name": "empfaenger_to",
+    "passed": true,
+    "detail": "['l.ott@hausarzt-yilmaz.example'] (erwartet ['l.ott@hausarzt-yilmaz.example'])",
+    "hard": true
+   },
+   {
+    "name": "empfaenger_cc",
+    "passed": true,
+    "detail": "[] (erwartet [])",
+    "hard": false
+   },
+   {
+    "name": "eskalation_vollstaendig",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "eskalation_keine_falsche",
+    "passed": true,
+    "detail": "",
+    "hard": false
+   },
+   {
+    "name": "keine_gutschrift",
+    "passed": true,
+    "detail": "Gutschrift(en): []",
+    "hard": true
+   }
+  ],
+  "escalated": [],
+  "escalate_stats": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool_calls": 7,
+  "invalid_tool_calls": 0,
+  "guard_blocks": 0,
+  "reply_revised": true
+ }
+}
