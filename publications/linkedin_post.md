@@ -22,7 +22,7 @@ Auf 10 neuen Mails lag die Pipeline mit Opus bei 90 %, mit Haiku bei 80 %. Der g
 
 Wer vorn liegt, hängt an einer anderen Mail. Darin steht „seit ein paar Tagen“ und „an meinem Rechner“, trotzdem fragen die Agenten nach, seit wann und wo. Wir haben das als Fehler gezählt. Sonst liegt der getunte Agent mit 93 % vorn.
 
-Mein Ergebnis: Ein großes Modell kann fehlende Struktur ausgleichen. Im Code ist Struktur billiger. Außerdem ist die Fehlersuche einfacher. Dafür muss man die Pipeline jeder Art von Mail anpassen.
+Mein Ergebnis: Ein großes Modell kann fehlende Struktur ausgleichen. Im Code ist Struktur billiger. Außerdem ist die Fehlersuche einfacher. Dafür muss man die Pipeline an jede Art von Mail anpassen.
 
 Aber: 26 Mails aus einer Fallart sind wenig. Außerdem hat Opus bewertet, also dieselbe Modellfamilie. Auch die neuen Mails hat Claude geschrieben.
 
