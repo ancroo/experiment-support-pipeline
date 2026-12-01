@@ -254,3 +254,9 @@ each series, including series 1, are in the series READMEs. OpenRouter models ne
 
 - [experiment-llm-determinism](https://github.com/ancroo/experiment-llm-determinism): why the same prompt at
   temperature 0 gives different answers. Background for the 3 repeats per mail here.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Private project, not part of any commercial offering; provided free of charge and as is, without warranty or support commitment.
